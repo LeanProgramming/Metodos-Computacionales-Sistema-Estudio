@@ -1,0 +1,224 @@
+{
+  "preguntas": [
+    {
+      "enunciado": "¿Cuál es la diferencia conceptual entre exactitud y precisión?",
+      "opciones": [
+        "La exactitud mide qué tan cercano está un valor al valor verdadero (sesgo), mientras la precisión mide qué tan cercanos están entre sí varios valores calculados o medidos (dispersión)",
+        "La exactitud mide la cantidad de cifras decimales en punto flotante y la precisión el tiempo de ejecución del algoritmo",
+        "La exactitud se aplica únicamente a datos experimentales y la precisión únicamente a constantes como $\\pi$",
+        "No hay diferencia: un método preciso es automáticamente exacto"
+      ],
+      "correcta": 0,
+      "explicacion": "Una falta de exactitud implica sesgo o desviación sistemática respecto al valor verdadero; una falta de precisión implica incertidumbre o dispersión entre mediciones repetidas."
+    },
+    {
+      "enunciado": "En la analogía de la diana de tiro (Chapra y Canale), ¿cuál es la meta del cálculo numérico?",
+      "opciones": [
+        "Lograr resultados a la vez exactos y precisos (sin sesgo ni dispersión)",
+        "Lograr resultados altamente precisos aunque tengan un sesgo sistemático grande",
+        "Lograr resultados exactos en promedio aunque tengan máxima dispersión",
+        "Evitar el uso de cifras significativas en notación científica"
+      ],
+      "correcta": 0,
+      "explicacion": "La meta del cálculo numérico es minimizar tanto la inexactitud (sesgo) como la imprecisión (dispersión)."
+    },
+    {
+      "enunciado": "¿Por qué se prefiere la notación científica al expresar cifras significativas?",
+      "opciones": [
+        "Porque elimina ambigüedades respecto a cuáles ceros son significativos",
+        "Porque convierte cualquier número irracional en un entero exacto",
+        "Porque elimina por completo el error de redondeo en IEEE 754",
+        "Porque evita tener que definir un criterio de paro"
+      ],
+      "correcta": 0,
+      "explicacion": "La notación científica (ej. $4.53\\times 10^4$ vs $4.5300\\times 10^4$) muestra explícitamente cuáles ceros finales son significativos."
+    },
+    {
+      "enunciado": "Si $X_v$ (o $p$) es el valor verdadero y $X_c$ (o $p^*$) el valor aproximado, ¿qué indica un error con signo $E = X_v - X_c > 0$?",
+      "opciones": [
+        "Que el valor aproximado subestima al valor verdadero",
+        "Que el valor aproximado sobreestima al valor verdadero",
+        "Que el error absoluto es negativo",
+        "Que el valor verdadero es cero"
+      ],
+      "correcta": 0,
+      "explicacion": "Si $E = X_v - X_c > 0$, entonces $X_c < X_v$, por lo que la aproximación subestima al valor verdadero."
+    },
+    {
+      "enunciado": "¿Cuál es la ventaja del error relativo $E_r = \\frac{|p - p^*|}{|p|}$ ($p \\neq 0$) frente al error absoluto $E_a = |p - p^*|$?",
+      "opciones": [
+        "Permite comparar errores en magnitudes de escalas distintas al normalizar respecto al valor verdadero",
+        "Permite calcular el error aun cuando $p = 0$",
+        "Garantiza que el error siempre sea menor que $\\varepsilon$",
+        "Indica si el aproximado subestima o sobreestima el valor real"
+      ],
+      "correcta": 0,
+      "explicacion": "El error relativo normaliza la discrepancia respecto al tamaño de la magnitud verdadera, permitiendo comparar precisiones en escalas diferentes."
+    },
+    {
+      "enunciado": "En métodos iterativos donde el valor verdadero es desconocido, ¿cómo se define el error relativo porcentual aproximado $e_a$?",
+      "opciones": [
+        "$e_a = \\frac{\\text{aproximación actual} - \\text{aproximación anterior}}{\\text{aproximación actual}} \\times 100\\%$",
+        "$e_a = \\frac{\\text{valor verdadero} - \\text{aproximación actual}}{\\text{valor verdadero}} \\times 100\\%$",
+        "$e_a = \\frac{\\text{aproximación anterior}}{\\text{aproximación actual}} \\times 100\\%$",
+        "$e_a = |\\text{aproximación actual} - \\text{aproximación anterior}|$"
+      ],
+      "correcta": 0,
+      "explicacion": "Al desconocer el valor verdadero, se estima el error comparando la aproximación actual con la anterior respecto a la aproximación actual."
+    },
+    {
+      "enunciado": "¿Qué garantiza el criterio de Scarborough $e_s = (0.5 \\times 10^{2-n})\\%$ cuando $|e_a| < e_s$?",
+      "opciones": [
+        "Que el resultado es correcto al menos en $n$ cifras significativas (bajo ciertas condiciones)",
+        "Que el error de redondeo de la máquina es exactamente cero",
+        "Que el método iterativo converge en $n$ pasos exactos",
+        "Que la función está bien condicionada"
+      ],
+      "correcta": 0,
+      "explicacion": "El criterio de Scarborough vincula la tolerancia $e_s$ con la cantidad de cifras significativas correctas $n$."
+    },
+    {
+      "enunciado": "¿Cuál de las cuatro fuentes de error se introduce una sola vez al elegir el modelo matemático simplificado?",
+      "opciones": [
+        "Abstracción (modelado)",
+        "Inherencia",
+        "Truncamiento",
+        "Redondeo"
+      ],
+      "correcta": 0,
+      "explicacion": "La abstracción es la diferencia entre el fenómeno real y su descripción analítica simplificada; ocurre al formular el modelo."
+    },
+    {
+      "enunciado": "¿A qué se debe el error de inherencia y cómo se controla?",
+      "opciones": [
+        "A diferencias entre los datos de entrada y sus valores verdaderos; se controla mediante una cota de error",
+        "Al descarte de términos de orden $n+1$ en una serie infinita; se controla reduciendo el paso $h$",
+        "A la cantidad finita de bits en la mantisa de la computadora",
+        "A la simplificación de fuerzas externas en la segunda ley de Newton"
+      ],
+      "correcta": 0,
+      "explicacion": "Los errores inherentes provienen de la incertidumbre en los datos de entrada (mediciones, constantes) y se acotan mediante $\\Delta x$."
+    },
+    {
+      "enunciado": "¿Cuál es el origen del error de truncamiento?",
+      "opciones": [
+        "La imposibilidad práctica de realizar infinitas operaciones, teniendo que detener una serie o procedimiento exacto en un orden finito $n$",
+        "La representación de números en base binaria con $52$ bits de mantisa",
+        "La resta de dos números casi iguales en punto flotante",
+        "La descalibración sistemática de un instrumento de medición"
+      ],
+      "correcta": 0,
+      "explicacion": "Muchos procedimientos requieren infinitos pasos; al truncarlos tras $n$ términos o con un paso finito $h$, aparece el error de truncamiento $E \\approx O(h^n)$."
+    },
+    {
+      "enunciado": "En la representación normalizada en punto flotante $x = m \\cdot b^e$, ¿qué condición cumple la mantisa $m$?",
+      "opciones": [
+        "$\\frac{1}{b} \\le |m| < 1$",
+        "$0 \\le |m| < \\frac{1}{b}$",
+        "$1 \\le |m| < b^2$",
+        "$|m| = b^e$"
+      ],
+      "correcta": 0,
+      "explicacion": "La normalización exige $\\frac{1}{b} \\le |m| < 1$ (en decimal, primer dígito $d_1 \\neq 0$), maximizando la precisión disponible."
+    },
+    {
+      "enunciado": "¿Qué desventaja presenta el redondeo por corte (truncamiento de dígitos) frente al redondeo aritmético?",
+      "opciones": [
+        "Produce un sesgo sistemático y tiene el doble de cota de error relativo ($\\le 10^{-k+1}$ frente a $\\le 0.5\\times 10^{-k+1}$)",
+        "Es mucho más lento computacionalmente porque requiere evaluar derivadas",
+        "Provoca siempre overflow en números menores a $1$",
+        "Solo puede aplicarse en base hexadecimal"
+      ],
+      "correcta": 0,
+      "explicacion": "El corte descarta dígitos desde $d_{k+1}$ acumulando el error en un mismo sentido, con cota relativa $\\le \\varepsilon$, el doble que el redondeo ($\\le \\varepsilon/2$)."
+    },
+    {
+      "enunciado": "¿Cómo se define el épsilon de la máquina $\\varepsilon$ y qué cuantifica?",
+      "opciones": [
+        "$\\varepsilon = b^{1-t}$; cuantifica la cota superior del error relativo de representación por corte",
+        "$\\varepsilon = b^{t-1}$; cuantifica el mayor número representable antes del overflow",
+        "$\\varepsilon = 2^{-53}$; es el mínimo exponente negativo de IEEE 754",
+        "$\\varepsilon = \\frac{x f'(x)}{f(x)}$; mide el condicionamiento de una matriz"
+      ],
+      "correcta": 0,
+      "explicacion": "Para base $b$ y $t$ dígitos en la mantisa, $\\varepsilon = b^{1-t}$ acota el error relativo por corte ($\\le \\varepsilon$) y por redondeo ($\\le \\varepsilon/2$)."
+    },
+    {
+      "enunciado": "En el estándar IEEE 754 de precisión doble ($64$ bits), ¿cuántos bits se destinan a signo, exponente y mantisa respectivamente?",
+      "opciones": [
+        "$1$ bit de signo, $11$ bits de exponente y $52$ bits de mantisa",
+        "$1$ bit de signo, $8$ bits de exponente y $23$ bits de mantisa",
+        "$2$ bits de signo, $10$ bits de exponente y $52$ bits de mantisa",
+        "$1$ bit de signo, $15$ bits de exponente y $48$ bits de mantisa"
+      ],
+      "correcta": 0,
+      "explicacion": "IEEE 754 doble precisión ($64$ bits) usa $1+11+52$ bits, brindando $\\sim 15$-$16$ cifras decimales y rango $\\approx 10^{-308}$ a $10^{308}$."
+    },
+    {
+      "enunciado": "¿Qué ocurre cuando se restan dos números casi iguales en aritmética de punto flotante?",
+      "opciones": [
+        "Cancelación (pérdida de cifras significativas y aumento drástico del error relativo)",
+        "Underflow inmediato a cero en el exponente",
+        "Aumento automático de la precisión a $128$ bits",
+        "Eliminación del error de truncamiento de Taylor"
+      ],
+      "correcta": 0,
+      "explicacion": "Los dígitos iniciales coincidentes se anulan, dejando menos cifras significativas válidas y disparando el error relativo."
+    },
+    {
+      "enunciado": "¿Cuál de las siguientes estrategias mitiga problemas aritméticos como la cancelación y los errores al evaluar polinomios?",
+      "opciones": [
+        "Reformular expresiones (ej. racionalización) y evaluar polinomios en forma anidada (Horner)",
+        "Sumar primero los números más grandes y al final los más pequeños",
+        "Comparar valores en punto flotante usando igualdad exacta (`==`)",
+        "Reducir la precisión de doble a simple"
+      ],
+      "correcta": 0,
+      "explicacion": "Se mitigan mediante precisión extendida, reformulación (como la cuadrática racionalizada), regla de Horner y sumando de menor a mayor."
+    },
+    {
+      "enunciado": "¿Cuándo se considera que un algoritmo o método numérico es 'estable'?",
+      "opciones": [
+        "Cuando los errores propagados se mantienen acotados dentro de límites aceptables (ej. crecimiento lineal $K\\,n\\,E_0$ o decreciente) y no crecen exponencialmente",
+        "Cuando el número de condición del problema es infinito",
+        "Cuando la función que resuelve es discontinua en todo su dominio",
+        "Cuando realiza exactamente un paso sin iteraciones"
+      ],
+      "correcta": 0,
+      "explicacion": "Un algoritmo es estable si el error se mantiene acotado ($K\\,n\\,E_0$ o $K < 1$); si crece exponencialmente ($K^n E_0$ con $K > 1$), es inestable."
+    },
+    {
+      "enunciado": "¿Qué distingue al 'condicionamiento' frente a la 'estabilidad'?",
+      "opciones": [
+        "El condicionamiento es una propiedad del problema matemático (sensibilidad a perturbaciones en los datos), mientras la estabilidad es una propiedad del algoritmo",
+        "El condicionamiento depende del lenguaje de programación y la estabilidad de los datos de entrada",
+        "Son sinónimos exactos que se calculan ambos como $K^n E_0$",
+        "El condicionamiento solo existe en métodos gráficos"
+      ],
+      "correcta": 0,
+      "explicacion": "El condicionamiento mide la sensibilidad inherente del problema frente a cambios en los datos; la estabilidad evalúa cómo propaga errores el algoritmo."
+    },
+    {
+      "enunciado": "¿Qué indica un número de condición $\\frac{x f'(x)}{f(x)}$ muy grande en magnitud?",
+      "opciones": [
+        "Que el problema está mal condicionado, ya que amplifica fuertemente el error relativo de los datos de entrada",
+        "Que el error relativo de los datos se atenúa casi a cero",
+        "Que el algoritmo converge de forma cuadrática",
+        "Que no hay error de redondeo posible"
+      ],
+      "correcta": 0,
+      "explicacion": "El número de condición actúa como factor de amplificación del error relativo; valores muy grandes (como $\\tan x$ cerca de $\\pi/2$) indican mal condicionamiento."
+    },
+    {
+      "enunciado": "¿En qué consiste el 'problema inverso' en la propagación de errores?",
+      "opciones": [
+        "Dado un error máximo tolerable $T$ en el resultado, determinar la precisión requerida (cotas $\\Delta x_i$) en los datos de entrada",
+        "Dadas las cotas $\\Delta x_i$ de los datos, calcular el error resultante $|\\Delta y|$",
+        "Invertir una matriz mal condicionada para hallar su determinante",
+        "Calcular el valor verdadero $p$ a partir del error relativo porcentual"
+      ],
+      "correcta": 0,
+      "explicacion": "El problema directo estima $\\Delta y$ dadas las cotas de entrada; el problema inverso determina qué precisión deben tener los datos para garantizar $|\\Delta y| \\le T$."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "formulas": [
+    {
+      "nombre": "Newton-Gregory: polinomio interpolante y derivada general",
+      "latex": "P(x)=f_0+u\\,\\Delta f_0+\\dfrac{u(u-1)}{2!}\\,\\Delta^2 f_0+\\dfrac{u(u-1)(u-2)}{3!}\\,\\Delta^3 f_0+\\cdots,\\qquad u=\\dfrac{x-x_0}{h};\\qquad f'(x)\\approx P'(x)=\\dfrac{1}{h}\\left[\\Delta f_0+\\dfrac{2u-1}{2}\\Delta^2 f_0+\\dfrac{3u^2-6u+2}{6}\\Delta^3 f_0+\\cdots\\right]",
+      "descripcion": "Nodos equiespaciados $x_i=x_0+ih$ con $u=(x-x_0)/h$. Como $\\dfrac{du}{dx}=\\dfrac{1}{h}$, derivar el polinomio en diferencias genera todas las fórmulas de diferenciación de la unidad."
+    },
+    {
+      "nombre": "Diferencia hacia adelante de 2 y 3 puntos",
+      "latex": "f'(x_0)\\approx\\dfrac{\\Delta f_0}{h}=\\dfrac{f_1-f_0}{h},\\qquad f'(x_0)=\\dfrac{-3f_0+4f_1-f_2}{2h}-\\dfrac{h^2}{3}f^{(3)}(\\xi),\\qquad \\xi\\in(x_0,x_2)",
+      "descripcion": "En $x_0$ ($u=0$) la diferencia simple es de orden $O(h)$. Tomando un término más se obtiene la de tres puntos, exacta hasta grado $2$, con error $-\\dfrac{h^2}{3}f^{(3)}(\\xi)$ (Burden, ec. 4.4)."
+    },
+    {
+      "nombre": "Diferencia hacia atrás de 3 puntos con error",
+      "latex": "f'(x_n)=\\dfrac{3f_n-4f_{n-1}+f_{n-2}}{2h}+\\dfrac{h^2}{3}f^{(3)}(\\xi)",
+      "descripcion": "En el extremo derecho se usa la diferencia hacia atrás $\\nabla f_n=f_n-f_{n-1}$; la versión de tres puntos es exacta hasta grado $2$ y su error principal es $+\\dfrac{h^2}{3}f^{(3)}(\\xi)$ (Burden, ec. 4.5)."
+    },
+    {
+      "nombre": "Diferencia centrada de 3 puntos con error",
+      "latex": "f'(x_i)=\\dfrac{f_{i+1}-f_{i-1}}{2h}-\\dfrac{h^2}{6}f^{(3)}(\\xi)",
+      "descripcion": "Fórmula para puntos interiores, exacta hasta grado $2$; su error $-\\dfrac{h^2}{6}f^{(3)}(\\xi)=O(h^2)$ la hace más precisa que la diferencia simple para igual $h$ (Burden, ec. 4.6)."
+    },
+    {
+      "nombre": "Diferencia centrada de 5 puntos con error",
+      "latex": "f'(x_i)=\\dfrac{f_{i-2}-8f_{i-1}+8f_{i+1}-f_{i+2}}{12h}+\\dfrac{h^4}{30}f^{(5)}(\\xi)",
+      "descripcion": "Usa cinco nodos centrados en $x_i$; es exacta hasta grado $4$ y su error es $+\\dfrac{h^4}{30}f^{(5)}(\\xi)=O(h^4)$ (Burden, ec. 4.7)."
+    },
+    {
+      "nombre": "Diferencias de 5 puntos hacia adelante y hacia atrás",
+      "latex": "f'(x_0)=\\dfrac{-25f_0+48f_1-36f_2+16f_3-3f_4}{12h}+O(h^4),\\qquad f'(x_n)=\\dfrac{3f_{n-4}-16f_{n-3}+36f_{n-2}-48f_{n-1}+25f_n}{12h}+O(h^4)",
+      "descripcion": "Fórmulas para los extremos izquierdo y derecho con cinco nodos consecutivos (Burden ecs. 4.8-4.9; Chapra ec. 23.4); ambas tienen error de truncamiento $O(h^4)$."
+    },
+    {
+      "nombre": "Segunda derivada hacia adelante",
+      "latex": "f''(x_0)=\\dfrac{2f_0-5f_1+4f_2-f_3}{h^2}-h\\,f^{(3)}(\\xi)",
+      "descripcion": "Tres nodos en el extremo izquierdo (Burden, ec. 4.10); su error es $-h f^{(3)}(\\xi)=O(h)$."
+    },
+    {
+      "nombre": "Segunda derivada centrada con error",
+      "latex": "f''(x_i)=\\dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}-\\dfrac{h^2}{12}f^{(4)}(\\xi)",
+      "descripcion": "Punto interior (Burden, ec. 4.11; Chapra, ec. 23.7); error $-\\dfrac{h^2}{12}f^{(4)}(\\xi)=O(h^2)$. El denominador $h^2$ amplifica el error de redondeo como $\\varepsilon/h^2$."
+    },
+    {
+      "nombre": "Segunda derivada hacia atrás",
+      "latex": "f''(x_n)=\\dfrac{-f_{n-3}+4f_{n-2}-5f_{n-1}+2f_n}{h^2}+h\\,f^{(3)}(\\xi)",
+      "descripcion": "Tres nodos en el extremo derecho (Burden, ec. 4.12); su error es $+h f^{(3)}(\\xi)=O(h)$."
+    },
+    {
+      "nombre": "Error de truncamiento más redondeo",
+      "latex": "E(h)\\approx\\underbrace{\\dfrac{\\varepsilon}{h}}_{\\text{redondeo}}+\\underbrace{C h^{p}}_{\\text{truncamiento}}\\quad (\\text{1.ª derivada}),\\qquad E(h)\\approx\\dfrac{\\varepsilon}{h^{2}}+C h^{p}\\quad (\\text{2.ª derivada})",
+      "descripcion": "El truncamiento $C h^p$ baja al achicar $h$, pero el redondeo $\\varepsilon/h$ (o $\\varepsilon/h^2$ en segunda derivada) crece: existe un $h$ óptimo y debajo de él aparece cancelación catastrófica."
+    },
+    {
+      "nombre": "Extrapolación de Richardson general",
+      "latex": "N_j(h)=N_{j-1}\\!\\left(\\dfrac{h}{2}\\right)+\\dfrac{N_{j-1}(h/2)-N_{j-1}(h)}{4^{\\,j}-1},\\qquad j=2,3,\\ldots",
+      "descripcion": "Si $N(h)$ tiene error principal $O(h^p)$, se combinan dos cálculos con pasos $h$ y $h/2$; la recurrencia general de Burden cancela sucesivamente los términos de orden $h^p$, $h^{p+1}$, ..."
+    },
+    {
+      "nombre": "Richardson caso p=2 para diferenciación centrada",
+      "latex": "D_{\\text{mej}}(h/2)=D(h/2)+\\dfrac{D(h/2)-D(h)}{4-1}=\\dfrac{4D(h/2)-D(h)}{3}=O(h^4)",
+      "descripcion": "Caso usual $p=2$ (Chapra, ec. 23.8) aplicado a la diferencia centrada $D(h)$: la combinación cancela el término $O(h^2)$ y eleva el orden a $O(h^4)$."
+    },
+    {
+      "nombre": "Trapecio simple con error",
+      "latex": "\\int_a^b f(x)\\,dx\\approx\\dfrac{h}{2}\\bigl[f(a)+f(b)\\bigr],\\qquad h=b-a,\\qquad E_t=-\\dfrac{(b-a)^3}{12}f''(\\xi)=-\\dfrac{h^3}{12}f''(\\xi)",
+      "descripcion": "Regla de Newton-Cotes de grado $1$, exacta para rectas; el error depende de la segunda derivada en un punto $\\xi\\in(a,b)$."
+    },
+    {
+      "nombre": "Trapecio compuesto con error",
+      "latex": "\\int_a^b f(x)\\,dx=\\dfrac{h}{2}\\left[f(a)+2\\sum_{j=1}^{n-1}f(x_j)+f(b)\\right]-\\dfrac{(b-a)}{12}h^{2}f''(\\mu),\\qquad h=\\dfrac{b-a}{n},\\;\\mu\\in(a,b)",
+      "descripcion": "Burden, teorema 4.5: con $h=(b-a)/n$ el error es $-\\dfrac{(b-a)}{12}h^2 f''(\\mu)$. Chapra lo escribe $-\\dfrac{(b-a)^3}{12n^2}\\overline{f''}$, es decir $O(h^2)$: duplicar $n$ reduce el error cerca de un factor $4$."
+    },
+    {
+      "nombre": "Recurrencia de Romberg",
+      "latex": "R_{i,1}=T\\!\\left(\\dfrac{h}{2^{i-1}}\\right),\\qquad R_{i,j}=R_{i,j-1}+\\dfrac{R_{i,j-1}-R_{i-1,j-1}}{4^{\\,j-1}-1},\\qquad 2\\le j\\le i",
+      "descripcion": "Romberg aplica extrapolación de Richardson al trapecio compuesto, cuya expansión $I=I(h)+a_1h^2+a_2h^4+a_3h^6+\\cdots$ tiene solo potencias pares. La tabla se llena por filas (algoritmo 4.2 de Burden)."
+    },
+    {
+      "nombre": "Romberg: combinaciones de la tabla triangular superior",
+      "latex": "\\text{Col. 2:}\\quad\\dfrac{4I_m-I_l}{3}=\\dfrac{4I(h/2)-I(h)}{3},\\qquad \\text{Col. 3:}\\quad\\dfrac{16I_m-I_l}{15},\\qquad \\text{Col. 4:}\\quad\\dfrac{64I_m-I_l}{63}",
+      "descripcion": "Arreglo triangular superior de cátedra y Chapra: $I_m$ es la entrada de la columna anterior calculada con el paso más fino, e $I_l$ la de la misma fila con paso el doble. Órdenes por columna: $O(h^2)$, $O(h^4)$, $O(h^6)$, $O(h^8)$."
+    },
+    {
+      "nombre": "Simpson 1/3 simple con error",
+      "latex": "\\int_{x_0}^{x_2} f(x)\\,dx\\approx\\dfrac{h}{3}\\bigl[f(x_0)+4f(x_1)+f(x_2)\\bigr],\\qquad E_t=-\\dfrac{h^5}{90}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{2880}f^{(4)}(\\xi)=O(h^4)",
+      "descripcion": "Newton-Cotes de grado $2$ con pesos $1-4-1$; con $b-a=2h$ también se escribe $(b-a)\\dfrac{f(x_0)+4f(x_1)+f(x_2)}{6}$. Es exacta hasta grado $3$."
+    },
+    {
+      "nombre": "Simpson 1/3 compuesta con error",
+      "latex": "\\int_a^b f(x)\\,dx\\approx\\dfrac{h}{3}\\left[f(x_0)+4\\sum_{i\\ \\text{impar}}f(x_i)+2\\sum_{\\substack{i\\ \\text{par}\\\\ i\\ne 0,n}}f(x_i)+f(x_n)\\right],\\qquad E_a=-\\dfrac{(b-a)^5}{180\\,n^4}\\overline{f^{(4)}}=O(h^4),\\; n\\ \\text{par}",
+      "descripcion": "Exige $n$ par: peso $4$ en los índices impares (puntos medios de cada doblete) y peso $2$ en los pares internos. Error global de Chapra, ec. 21.19, de orden $O(h^4)$."
+    },
+    {
+      "nombre": "Simpson 3/8 con error",
+      "latex": "\\int_{x_0}^{x_3} f(x)\\,dx\\approx\\dfrac{3h}{8}\\bigl[f(x_0)+3f(x_1)+3f(x_2)+f(x_3)\\bigr],\\qquad h=\\dfrac{b-a}{3},\\qquad E_t=-\\dfrac{3h^5}{80}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{6480}f^{(4)}(\\xi)=O(h^4)",
+      "descripcion": "Newton-Cotes de grado $3$ con pesos $1-3-3-1$; requiere que el número de segmentos sea múltiplo de $3$. El error corregido es $-\\dfrac{3h^5}{80}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{6480}f^{(4)}(\\xi)$ (Burden, ec. 4.27; Chapra, ec. 21.21)."
+    },
+    {
+      "nombre": "Esquema combinado Simpson 1/3 + 3/8",
+      "latex": "I\\approx\\dfrac{h}{3}\\bigl[f(x_0)+4f(x_1)+f(x_2)\\bigr]+\\dfrac{3h}{8}\\bigl[f(x_{n-3})+3f(x_{n-2})+3f(x_{n-1})+f(x_n)\\bigr],\\qquad h=\\dfrac{b-a}{n},\\; n\\ \\text{impar y no divisible por }3",
+      "descripcion": "Si el número de segmentos es impar y no múltiplo de $3$, se aplica Simpson 1/3 a los primeros dos segmentos y Simpson 3/8 a los últimos tres (Chapra, fig. 21.12 y ej. 21.6); así se mantiene $O(h^4)$ en todo el intervalo."
+    },
+    {
+      "nombre": "Grado de precisión de Newton-Cotes cerradas",
+      "latex": "n\\ \\text{par}:\\qquad \\text{grado de precisión}=n+1\\qquad (\\text{interpolante de grado}\\le n)",
+      "descripcion": "Para $n$ par, las fórmulas cerradas de Newton-Cotes tienen grado de precisión $n+1$ aunque el polinomio interpolante sea de grado a lo sumo $n$; por eso Simpson 1/3 ($n=2$) es exacta hasta grado $3$."
+    },
+    {
+      "nombre": "Reglas abiertas: punto medio y dos puntos",
+      "latex": "\\int_a^b f(x)\\,dx\\approx(b-a)f\\!\\left(\\dfrac{a+b}{2}\\right)\\quad(\\text{punto medio}),\\qquad \\int_a^b f(x)\\,dx\\approx\\dfrac{b-a}{2}\\left[f\\!\\left(a+\\dfrac{h}{3}\\right)+f\\!\\left(b-\\dfrac{h}{3}\\right)\\right],\\qquad h=\\dfrac{b-a}{3}",
+      "descripcion": "Reglas abiertas de Newton-Cotes: no usan los extremos del intervalo, útiles cuando $f$ no está definida en $a$ o $b$ (Burden). Se citan la regla del punto medio y la abierta de dos puntos."
+    }
+  ]
+}

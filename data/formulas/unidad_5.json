@@ -1,0 +1,114 @@
+﻿{
+  "formulas": [
+    {
+      "nombre": "Condición de interpolación",
+      "latex": "\\Phi(x_i) = y_i, \\quad i = 0,1,\\dots,n, \\quad x_i \\ne x_j \\; (i \\ne j)",
+      "descripcion": "La función interpolante $\\Phi$ debe coincidir exactamente con los $n+1$ valores tabulados en nodos distintos."
+    },
+    {
+      "nombre": "Teorema de aproximación de Weierstrass",
+      "latex": "\\forall\\,\\varepsilon > 0 \\; \\exists\\, P(x): \\; \\max_{x\\in[a,b]} |f(x)-P(x)| < \\varepsilon, \\quad f\\in C[a,b]",
+      "descripcion": "Toda función continua en $[a,b]$ puede aproximarse uniformemente por un polinomio con error menor que $\\varepsilon$."
+    },
+    {
+      "nombre": "Polinomio de Taylor",
+      "latex": "P_n(x) = \\sum_{k=0}^{n} \\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k",
+      "descripcion": "Aproximación local que concentra toda la información en un único punto y requiere derivadas; Contrasta con la interpolación repartida en varios nodos."
+    },
+    {
+      "nombre": "Nodos equidistantes",
+      "latex": "x_i = x_0 + i\\,h, \\qquad h = x_{i+1}-x_i = \\text{cte} > 0, \\quad i=0,1,\\dots,n",
+      "descripcion": "Muestreo uniforme con paso $h$ constante: habilita el uso de diferencias finitas y de las fórmulas de Newton-Gregory."
+    },
+    {
+      "nombre": "Variable normalizada $u$ (ascendente y descendente)",
+      "latex": "u_{\\text{asc}} = \\dfrac{x-x_0}{h} \\iff x = x_0 + u_{\\text{asc}}\\,h, \\qquad u_{\\text{desc}} = \\dfrac{x-x_n}{h} \\iff x = x_n + u_{\\text{desc}}\\,h",
+      "descripcion": "Parámetro adimensional: con origen en $x_0$ se usa hacia adelante ($u=0,1$ en los primeros nodos); con origen en $x_n$ se usa hacia atrás ($u=0,-1$ en el tramo final)."
+    },
+    {
+      "nombre": "Diferencia hacia adelante $\\Delta$ (recursiva)",
+      "latex": "\\Delta y_i = y_{i+1}-y_i, \\qquad \\Delta^k y_i = \\Delta^{k-1}y_{i+1}-\\Delta^{k-1}y_i",
+      "descripcion": "Operador avanzado: sus valores sobre $x_0$ recorren la diagonal superior de la tabla y alimentan Newton-Gregory ascendente."
+    },
+    {
+      "nombre": "Diferencia hacia atrás $\\nabla$ (recursiva)",
+      "latex": "\\nabla y_i = y_i-y_{i-1}, \\qquad \\nabla^k y_i = \\nabla^{k-1}y_i-\\nabla^{k-1}y_{i-1}",
+      "descripcion": "Operador regresivo: sus valores sobre $x_n$ recorren la diagonal inferior de la tabla y alimentan Newton-Gregory descendente."
+    },
+    {
+      "nombre": "Relación entre $\\nabla$ y $\\Delta$",
+      "latex": "\\nabla y_i = \\Delta y_{i-1}, \\qquad \\nabla^k y_n = \\Delta^k y_{n-k}",
+      "descripcion": "Ambos operadores efectúan las mismas restas referidas desde extremos opuestos de la tabla."
+    },
+    {
+      "nombre": "Diferencias nulas para polinomio de grado $m$",
+      "latex": "\\Delta^m y_i = \\text{cte} \\ne 0, \\qquad \\Delta^k y_i = 0 \\quad \\forall\\, k > m",
+      "descripcion": "Si los datos provienen de un polinomio de grado $m$, la columna de orden $m$ es constante y todas las superiores se anulan: permite detectar el grado."
+    },
+    {
+      "nombre": "Newton-Gregory ascendente (desarrollada y compacta)",
+      "latex": "P_n(x) = y_0 + u\\Delta y_0 + \\dfrac{u(u-1)}{2!}\\Delta^2 y_0 + \\dots + \\dfrac{u(u-1)\\dots(u-n+1)}{n!}\\Delta^n y_0 = \\sum_{k=0}^{n}\\binom{u}{k}\\Delta^k y_0",
+      "descripcion": "Usa la diagonal superior con $u=(x-x_0)/h$; es óptima cerca del inicio de la tabla ($x\\approx x_0$). La forma compacta emplea binomios generalizados $\\binom{u}{k}$."
+    },
+    {
+      "nombre": "Newton-Gregory descendente (desarrollada y compacta)",
+      "latex": "P_n(x) = y_n + u\\nabla y_n + \\dfrac{u(u+1)}{2!}\\nabla^2 y_n + \\dots + \\dfrac{u(u+1)\\dots(u+n-1)}{n!}\\nabla^n y_n = \\sum_{k=0}^{n}(-1)^k\\binom{-u}{k}\\nabla^k y_n",
+      "descripcion": "Usa la diagonal inferior con $u=(x-x_n)/h$; conviene cerca del final ($x\\approx x_n$) o para extrapolar. La forma compacta usa $(-1)^k\\binom{-u}{k}$."
+    },
+    {
+      "nombre": "Interpolación lineal",
+      "latex": "P_1(x) = y_0 + \\dfrac{y_1-y_0}{x_1-x_0}(x-x_0) = y_0 + u\\,\\Delta y_0",
+      "descripcion": "Recta secante entre dos nodos contiguos; de costo mínimo, ignora la curvatura de la función."
+    },
+    {
+      "nombre": "Interpolación cuadrática",
+      "latex": "P_2(x) = y_0 + u\\Delta y_0 + \\dfrac{u(u-1)}{2!}\\Delta^2 y_0",
+      "descripcion": "Parábola ajustada con tres nodos consecutivos: el término en $\\Delta^2 y_0$ aporta la corrección por concavidad."
+    },
+    {
+      "nombre": "Polinomios base de Lagrange y delta de Kronecker",
+      "latex": "L_{n,k}(x) = \\prod_{\\substack{j=0 \\\\ j\\ne k}}^{n} \\dfrac{x-x_j}{x_k-x_j}, \\qquad L_{n,k}(x_i) = \\delta_{ki}",
+      "descripcion": "Cada base es de grado $n$ y cumple $\\delta_{ki}=1$ si $i=k$ y $0$ en el resto de los nodos."
+    },
+    {
+      "nombre": "Fórmula de Lagrange",
+      "latex": "P_n(x) = \\sum_{k=0}^{n} y_k L_{n,k}(x) = \\sum_{k=0}^{n} y_k\\left[\\prod_{\\substack{j=0 \\\\ j\\ne k}}^{n} \\dfrac{x-x_j}{x_k-x_j}\\right]",
+      "descripcion": "Polinomio interpolador para nodos arbitrarios no equidistantes; al agregar un nodo hay que recalcular todas las bases."
+    },
+    {
+      "nombre": "Forma operativa de Lagrange",
+      "latex": "\\dfrac{P_n(x)}{\\prod_{j=0}^{n}(x-x_j)} = \\sum_{k=0}^{n} \\dfrac{y_k}{(x-x_k)\\prod_{\\substack{j=0 \\\\ j\\ne k}}^{n}(x_k-x_j)}",
+      "descripcion": "Forma de cálculo de cátedra: divide por $\\Pi(x)=\\prod_{j=0}^{n}(x-x_j)$ y evalúa una suma de términos numéricos sin expander polinomios."
+    },
+    {
+      "nombre": "Error exacto de interpolación de Lagrange",
+      "latex": "E_n(x) = f(x)-P_n(x) = \\dfrac{f^{(n+1)}(\\xi(x))}{(n+1)!}\\prod_{i=0}^{n}(x-x_i)",
+      "descripcion": "Para $f\\in C^{n+1}[a,b]$ existe $\\xi(x)\\in(a,b)$: el error depende de la derivada de orden $n+1$ y del producto de distancias nodales."
+    },
+    {
+      "nombre": "Cota del error de interpolación",
+      "latex": "|f(x)-P_n(x)| \\le \\dfrac{M}{(n+1)!}\\max_{x\\in[a,b]}\\left|\\prod_{i=0}^{n}(x-x_i)\\right|, \\qquad |f^{(n+1)}(\\xi)| \\le M",
+      "descripcion": "Cota superior del error cuando la derivada $(n+1)$-ésima está acotada por $M$ en el intervalo."
+    },
+    {
+      "nombre": "Interpolación parabólica progresiva (recurrencia y coeficiente)",
+      "latex": "P_r(x) = P_{r-1}(x) + a_r\\prod_{j=0}^{r-1}(x-x_j), \\qquad a_r = \\dfrac{y_r-P_{r-1}(x_r)}{\\prod_{j=0}^{r-1}(x_r-x_j)}",
+      "descripcion": "Construcción incremental para nodos arbitrarios: el numerador $y_r-P_{r-1}(x_r)$ cuantifica exactamente el error corregido en cada etapa."
+    },
+    {
+      "nombre": "Interpolación inversa lineal",
+      "latex": "x(y) = x_0 + \\dfrac{x_1-x_0}{y_1-y_0}(y-y_0)",
+      "descripcion": "Intercambia los roles de $x$ e $y$ para hallar $x^*$ dado $y^*$; exige que $f$ sea estrictamente monótona en el intervalo."
+    },
+    {
+      "nombre": "Interpolación inversa por búsqueda de raíces",
+      "latex": "P_n(x) - y^* = 0 \\;\\Longrightarrow\\; x^*",
+      "descripcion": "Ajusta el polinomio directo y resuelve la ecuación con bisección, falsa posición o Newton-Raphson; no requiere monotonía."
+    },
+    {
+      "nombre": "Error relativo porcentual",
+      "latex": "\\varepsilon_t = \\left| \\dfrac{y_{\\text{exacto}}-y_{\\text{aprox}}}{y_{\\text{exacto}}} \\right| \\times 100\\%",
+      "descripcion": "Mide el error verdadero de la estimación interpolada frente al valor analítico conocido."
+    }
+  ]
+}

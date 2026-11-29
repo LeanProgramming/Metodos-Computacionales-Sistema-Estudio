@@ -1,0 +1,114 @@
+﻿{
+  "formulas": [
+    {
+      "nombre": "Sistema lineal y matriz ampliada",
+      "latex": "Ax = b, \\qquad [A|b] = \\left(\\begin{array}{ccc|c} a_{11} & \\dots & a_{1m} & b_1 \\\\ \\vdots & \\ddots & \\vdots & \\vdots \\\\ a_{n1} & \\dots & a_{nm} & b_n \\end{array}\\right)",
+      "descripcion": "Representación matricial del sistema y de la matriz orlada usada para la discusión."
+    },
+    {
+      "nombre": "Teorema de Rouché-Frobenius",
+      "latex": "r = \\text{rg}(A), \\; r' = \\text{rg}([A|b]); \\quad r < r' \\Rightarrow \\text{incompatible}; \\; r = r' = m \\Rightarrow \\text{determinado}; \\; r = r' < m \\Rightarrow \\text{indeterminado}",
+      "descripcion": "Criterio de compatibilidad y unicidad según los rangos."
+    },
+    {
+      "nombre": "Número de condición de una matriz",
+      "latex": "\\text{cond}(A) = \\|A\\| \\cdot \\|A^{-1}\\|",
+      "descripcion": "Medida de sensibilidad del sistema a perturbaciones; valores grandes indican mal condicionamiento."
+    },
+    {
+      "nombre": "Multiplicador gaussiano",
+      "latex": "m_{ik} = \\frac{a_{ik}^{(k)}}{a_{kk}^{(k)}}",
+      "descripcion": "Factor usado en la eliminación para anular los coeficientes subdiagonales."
+    },
+    {
+      "nombre": "Sustitución regresiva",
+      "latex": "x_i = \\frac{b_i^{(i)} - \\sum_{j=i+1}^{n} a_{ij}^{(i)} x_j}{a_{ii}^{(i)}}, \\quad i = n-1,\\dots,1",
+      "descripcion": "Resolución del sistema triangular superior obtenido en la eliminación de Gauss."
+    },
+    {
+      "nombre": "Costo computacional de Gauss",
+      "latex": "\\text{Eliminación} \\approx \\frac{2}{3}n^3 \\text{ flops}, \\qquad \\text{Sustitución} \\approx n^2 \\text{ flops}",
+      "descripcion": "Órdenes de magnitud del costo de cada fase."
+    },
+    {
+      "nombre": "Pivoteo parcial",
+      "latex": "|a_{pk}^{(k)}| = \\max_{k \\le i \\le n} |a_{ik}^{(k)}| \\;\\Rightarrow\\; |m_{ik}| \\le 1",
+      "descripcion": "Selección del mayor pivote de la columna para controlar el error de redondeo."
+    },
+    {
+      "nombre": "Reducción de Gauss-Jordan",
+      "latex": "[A|b] \\longrightarrow [I|x], \\qquad [A|I] \\longrightarrow [I|A^{-1}]",
+      "descripcion": "Reducción completa a la identidad; la segunda forma calcula la matriz inversa."
+    },
+    {
+      "nombre": "Descomposición LU",
+      "latex": "A = LU, \\qquad Ly = b, \\quad Ux = y",
+      "descripcion": "Factorización en triangulares inferior y superior y resolución en dos sustituciones."
+    },
+    {
+      "nombre": "Factorización de Cholesky",
+      "latex": "A = LL^T, \\qquad l_{ii} = \\sqrt{a_{ii} - \\sum_{k=1}^{i-1} l_{ik}^2}",
+      "descripcion": "Caso simétrico definido positivo; ahorra memoria y operaciones."
+    },
+    {
+      "nombre": "Iteración de Jacobi",
+      "latex": "x_i^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{\\substack{j=1 \\\\ j \\ne i}}^{n} a_{ij}x_j^{(k)}\\right)",
+      "descripcion": "Actualización usando exclusivamente los valores de la iteración anterior."
+    },
+    {
+      "nombre": "Iteración de Gauss-Seidel",
+      "latex": "x_i^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j=1}^{i-1} a_{ij}x_j^{(k+1)} - \\sum_{j=i+1}^{n} a_{ij}x_j^{(k)}\\right)",
+      "descripcion": "Actualización que reutiliza inmediatamente las componentes ya calculadas."
+    },
+    {
+      "nombre": "Matriz de iteración y radio espectral",
+      "latex": "x^{(k+1)} = T x^{(k)} + c, \\qquad \\rho(T) = \\max_i |\\lambda_i(T)| < 1",
+      "descripcion": "Condición necesaria y suficiente de convergencia de un método iterativo estacionario."
+    },
+    {
+      "nombre": "Diagonal dominante estricta",
+      "latex": "|a_{ii}| > \\sum_{\\substack{j=1 \\\\ j \\ne i}}^{n} |a_{ij}|, \\quad \\forall i",
+      "descripcion": "Condición suficiente para la convergencia de Jacobi y Gauss-Seidel."
+    },
+    {
+      "nombre": "Ecuación y polinomio característico",
+      "latex": "\\det(A - \\lambda I) = 0, \\qquad P(\\lambda) = (-1)^n\\lambda^n + c_{n-1}\\lambda^{n-1} + \\dots + c_0",
+      "descripcion": "Condición de singularidad que define los autovalores."
+    },
+    {
+      "nombre": "Traza y determinante en función de autovalores",
+      "latex": "\\sum_{i=1}^{n} \\lambda_i = \\text{tr}(A), \\qquad \\prod_{i=1}^{n} \\lambda_i = \\det(A)",
+      "descripcion": "Propiedades algebraicas fundamentales del espectro."
+    },
+    {
+      "nombre": "Círculos de Gershgorin",
+      "latex": "R_i = \\left\\{ z \\in \\mathbb{C} : |z - a_{ii}| \\le \\sum_{\\substack{j=1 \\\\ j \\ne i}}^{n} |a_{ij}| \\right\\}",
+      "descripcion": "Discos que contienen a todos los autovalores de la matriz."
+    },
+    {
+      "nombre": "Faddeev-Leverrier",
+      "latex": "B_1 = A, \\; b_1 = \\text{tr}(B_1); \\qquad B_k = A(B_{k-1} - b_{k-1}I), \\; b_k = \\frac{1}{k}\\text{tr}(B_k)",
+      "descripcion": "Recurrencia que genera los coeficientes del polinomio característico."
+    },
+    {
+      "nombre": "Polinomio e inversa por Faddeev-Leverrier",
+      "latex": "\\lambda^n - b_1\\lambda^{n-1} - \\dots - b_n = 0, \\qquad A^{-1} = \\frac{1}{b_n}(B_{n-1} - b_{n-1}I)",
+      "descripcion": "Coeficientes característicos y obtención directa de la matriz inversa."
+    },
+    {
+      "nombre": "Método de las potencias",
+      "latex": "y^{(k+1)} = A x^{(k)}, \\quad c_{k+1} = \\|y^{(k+1)}\\|_\\infty, \\quad x^{(k+1)} = \\frac{y^{(k+1)}}{c_{k+1}}",
+      "descripcion": "Iteración con escalamiento que converge al autovalor dominante."
+    },
+    {
+      "nombre": "Cociente de Rayleigh",
+      "latex": "\\mu^{(k)} = \\frac{(x^{(k)})^T A x^{(k)}}{(x^{(k)})^T x^{(k)}}",
+      "descripcion": "Estimación del autovalor con convergencia cuadrática para matrices simétricas."
+    },
+    {
+      "nombre": "Potencias inversas",
+      "latex": "\\lambda_n = \\frac{1}{c_{\\text{final}}}",
+      "descripcion": "Autovalor de menor magnitud obtenido aplicando potencias a $A^{-1}$."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Métodos Computacionales - UNNE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Métodos Computacionales</h1>
+    <p class="subtitle">Lic. en Sistemas de Información — UNNE</p>
+  </header>
+  <nav id="main-menu">
+    <button data-section="teoria">Compilado Teórico</button>
+    <button data-section="preguntas-teoricas">Preguntero - Teoría</button>
+    <button data-section="preguntas-practicas">Preguntero - Práctica</button>
+    <button data-section="formulas">Formulero</button>
+  </nav>
+  <main id="content">
+    <section id="home">
+      <h2>Menú principal</h2>
+      <p>Seleccioná una sección arriba para comenzar a estudiar.</p>
+    </section>
+  </main>
+  <script>
+    // Carga diferida de scripts de sección
+    function loadSectionScript(name) {
+      if (document.querySelector(`script[data-section="${name}"]`)) return;
+      const s = document.createElement('script');
+      s.src = `js/${name}.js`;
+      s.dataset.section = name;
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>

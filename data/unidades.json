@@ -1,0 +1,49 @@
+{
+  "materia": "Métodos Computacionales",
+  "carrera": "Licenciatura en Sistemas de Información - UNNE",
+  "anio": 2025,
+  "unidades": [
+    {
+      "id": 1,
+      "titulo": "INTRODUCCIÓN",
+      "descripcion": "Los métodos numéricos como herramienta. Métodos exactos y aproximados. Forma de resolución de problemas. Análisis. Modelos. Optimización. Procesamiento. Tipos de algoritmos. Métodos de enumeración, tanteos, discretización y simulación. Procesos iterativos y recursivos. Algoritmos y convergencia.",
+      "tieneFormulario": false
+    },
+    {
+      "id": 2,
+      "titulo": "Aproximación y error",
+      "descripcion": "Exactitud y precisión. Definición de error. Fuentes y tipos de errores. Truncamiento y redondeo. Tipos de redondeo. Cotas. Errores en las operaciones aritméticas. Estabilidad en los métodos numéricos. Error total. Propagación de los errores.",
+      "tieneFormulario": true
+    },
+    {
+      "id": 3,
+      "titulo": "RAÍCES DE ECUACIONES",
+      "descripcion": "Teorema de Ruffini-Abel. Acotación de raíces. Comportamiento de las ecuaciones. Intervalos de acotación y separación. Métodos de tanteos, intervalo medio, interpolación lineal, Newton-Raphson e iteración. Teoría general de la iteración. Aceleración de Aitken. Condiciones de convergencia y error.",
+      "tieneFormulario": true
+    },
+    {
+      "id": 4,
+      "titulo": "SOLUCIÓN DE SISTEMAS DE ECUACIONES",
+      "descripcion": "Sistemas no homogéneos. Discusión. Métodos de eliminación de Gauss, Gauss-Jordan, descomposición LU, Jacobi y Gauss-Seidel. Sistemas homogéneos. Autovalores, ecuación característica y autovectores. Método de Faddeev-Leverrier y método de las potencias.",
+      "tieneFormulario": true
+    },
+    {
+      "id": 5,
+      "titulo": "INTERPOLACIÓN NUMÉRICA",
+      "descripcion": "El problema general. Valores equidistantes. Tablas de diferencias. Diferencias avanzadas y atrasadas. Fórmulas de Newton-Gregory ascendente y descendente. Interpolación lineal y cuadrática. Valores no equidistantes. Fórmula de Lagrange. Interpolación parabólica progresiva. Problema inverso.",
+      "tieneFormulario": true
+    },
+    {
+      "id": 6,
+      "titulo": "DIFERENCIACIÓN NUMÉRICA / INTEGRACIÓN NUMÉRICA",
+      "descripcion": "Diferenciación y derivación a partir de las fórmulas de interpolación de Newton-Gregory. Estimación de errores. Fórmula de los trapecios. Fórmulas de Romberg. Fórmula de Simpson. Regla de los tres octavos de Simpson.",
+      "tieneFormulario": true
+    },
+    {
+      "id": 7,
+      "titulo": "INTEGRACIÓN NUMÉRICA DE ECUACIONES DIFERENCIALES ORDINARIAS",
+      "descripcion": "Métodos que no empiezan por sí mismos. Método de Milne. Ecuaciones de predicción y corrección. Error. Estabilidad y estabilidad relativa de los métodos.",
+      "tieneFormulario": true
+    }
+  ]
+}

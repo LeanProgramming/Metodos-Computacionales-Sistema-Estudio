@@ -1,0 +1,224 @@
+{
+  "preguntas": [
+    {
+      "enunciado": "Un sensor registra mediciones de $10.02$, $10.03$ y $10.01\\ \\text{kg}$ para un objeto cuyo peso verdadero es $12.00\\ \\text{kg}$. ¿Cómo se clasifican estas mediciones?",
+      "opciones": [
+        "Precisas (baja dispersión entre sí) pero inexactas (sesgo cercano a $2\\ \\text{kg}$)",
+        "Exactas y precisas",
+        "Exactas pero imprecisas",
+        "Inexactas e imprecisas"
+      ],
+      "correcta": 0,
+      "explicacion": "Los valores están muy agrupados (alta precisión), pero alejados del valor verdadero $12.00\\ \\text{kg}$ (baja exactitud por sesgo sistemático)."
+    },
+    {
+      "enunciado": "¿Cuántas cifras significativas tiene el número $0.00001845$?",
+      "opciones": [
+        "$4$ cifras significativas",
+        "$8$ cifras significativas",
+        "$9$ cifras significativas",
+        "$5$ cifras significativas"
+      ],
+      "correcta": 0,
+      "explicacion": "Los ceros a la izquierda solo ubican el punto decimal y no son significativos; en notación científica es $1.845\\times 10^{-5}$ ($4$ cifras significativas)."
+    },
+    {
+      "enunciado": "Sea $p = 3.14159$ y su aproximación $p^* = 3.14$. ¿Cuáles son el error con signo $E = p - p^*$ y el error absoluto $E_a$?",
+      "opciones": [
+        "$E = 0.00159$ (subestima) y $E_a = 0.00159$",
+        "$E = -0.00159$ (sobreestima) y $E_a = 0.00159$",
+        "$E = 0.00159$ y $E_a = -0.00159$",
+        "$E = 0.00051$ y $E_a = 0.00051$"
+      ],
+      "correcta": 0,
+      "explicacion": "$E = 3.14159 - 3.14 = 0.00159 > 0$ (el aproximado subestima al real) y $E_a = |E| = 0.00159$."
+    },
+    {
+      "enunciado": "Si una aproximación tiene un error relativo porcentual aproximado $|e_a| = 0.03\\%$, ¿para qué valor máximo de $n$ cifras significativas se cumple el criterio de Scarborough $|e_a| < e_s$ donde $e_s = (0.5\\times 10^{2-n})\\%$?",
+      "opciones": [
+        "$n = 3$ ($e_s = 0.05\\%$)",
+        "$n = 4$ ($e_s = 0.005\\%$)",
+        "$n = 2$ ($e_s = 0.5\\%$)",
+        "$n = 5$ ($e_s = 0.0005\\%$)"
+      ],
+      "correcta": 0,
+      "explicacion": "Para $n=3$: $e_s = 0.5\\times 10^{-1}\\% = 0.05\\%$. Como $0.03\\% < 0.05\\%$, se cumple. Para $n=4$, $e_s = 0.005\\%$ ya no se cumple."
+    },
+    {
+      "enunciado": "Aproximando $e^{0.5}$ con la serie de Maclaurin truncada a orden $n = 3$ ($1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!}$), ¿qué valor numérico se obtiene?",
+      "opciones": [
+        "$1.645833$",
+        "$1.625000$",
+        "$1.648438$",
+        "$1.500000$"
+      ],
+      "correcta": 0,
+      "explicacion": "$1 + 0.5 + \\frac{0.25}{2} + \\frac{0.125}{6} = 1 + 0.5 + 0.125 + 0.020833 = 1.645833$."
+    },
+    {
+      "enunciado": "En la aproximación de $e^{0.5}$ a orden $n=3$, ¿cuál es la estimación del primer término despreciado $\\frac{x^{n+1}}{(n+1)!}$?",
+      "opciones": [
+        "$0.002604$",
+        "$0.020833$",
+        "$0.000217$",
+        "$0.005208$"
+      ],
+      "correcta": 0,
+      "explicacion": "El término $n+1 = 4$ es $\\frac{0.5^4}{4!} = \\frac{0.0625}{24} \\approx 0.002604$."
+    },
+    {
+      "enunciado": "Al representar $\\pi = 3.14159265\\dots$ con $5$ cifras significativas por corte (truncamiento) y por redondeo, se obtienen respectivamente:",
+      "opciones": [
+        "Corte: $3.1415$; Redondeo: $3.1416$",
+        "Corte: $3.1416$; Redondeo: $3.1415$",
+        "Corte: $3.14159$; Redondeo: $3.14160$",
+        "Corte: $3.141$; Redondeo: $3.142$"
+      ],
+      "correcta": 0,
+      "explicacion": "El corte descarta a partir de la 6ª cifra ($9265\\dots$) dejando $3.1415$. Como el dígito descartado es $9 \\ge 5$, el redondeo da $3.1416$."
+    },
+    {
+      "enunciado": "Para una computadora decimal ($b = 10$) que almacena $t = 4$ dígitos significativos en su mantisa, ¿cuál es el épsilon de la máquina $\\varepsilon = b^{1-t}$ y la cota del error relativo por redondeo?",
+      "opciones": [
+        "$\\varepsilon = 10^{-3}$ y cota por redondeo $\\le 0.5\\times 10^{-3}$",
+        "$\\varepsilon = 10^{-4}$ y cota por redondeo $\\le 0.5\\times 10^{-4}$",
+        "$\\varepsilon = 10^{-3}$ y cota por redondeo $\\le 10^{-3}$",
+        "$\\varepsilon = 10^{-5}$ y cota por redondeo $\\le 0.5\\times 10^{-5}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\varepsilon = 10^{1-4} = 10^{-3}$. La cota para corte es $\\le \\varepsilon$ y para redondeo es $\\le \\varepsilon/2 = 0.5\\times 10^{-3}$."
+    },
+    {
+      "enunciado": "En un sistema de punto flotante con $4$ dígitos significativos, ¿qué resultado produce la operación $4000 + 0.0010$?",
+      "opciones": [
+        "$4000$ (pérdida total del sumando pequeño)",
+        "$4000.0010$",
+        "$4000.1$",
+        "Overflow"
+      ],
+      "correcta": 0,
+      "explicacion": "Al alinear exponentes ($0.4000\\times 10^4 + 0.00000010\\times 10^4$), los dígitos de $0.0010$ quedan fuera de los $4$ dígitos disponibles."
+    },
+    {
+      "enunciado": "Para $x^2 + 62.10x + 1 = 0$ con redondeo a $4$ cifras, la fórmula cuadrática tradicional sufre cancelación en una raíz. ¿Qué reformulación evita dicha cancelación?",
+      "opciones": [
+        "$x_1 = \\frac{-2c}{b + \\sqrt{b^2 - 4ac}}$",
+        "$x_1 = \\frac{-b + \\sqrt{b^2 - 4ac}}{2a}$",
+        "$x_1 = \\frac{b^2 - 4ac}{2a}$",
+        "$x_1 = -\\frac{c}{b} - \\sqrt{b^2}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Racionalizando el numerador se reemplaza la resta $-b + \\sqrt{b^2-4ac}$ por una suma en el denominador $b + \\sqrt{b^2-4ac}$, evitando cancelación."
+    },
+    {
+      "enunciado": "Evaluando el polinomio $f(x) = x^3 - 6.1x^2 + 3.2x + 1.5$ en forma anidada (Horner), ¿cuál es su expresión equivalente?",
+      "opciones": [
+        "$((x - 6.1)x + 3.2)x + 1.5$",
+        "$(x^2 - 6.1)(x + 3.2) + 1.5$",
+        "$x(x^2 - 6.1x) + 4.7$",
+        "$(x - 6.1)^3 + 3.2x + 1.5$"
+      ],
+      "correcta": 0,
+      "explicacion": "La forma anidada de Horner factoriza sucesivamente $x$: $((x - 6.1)x + 3.2)x + 1.5$, reduciendo multiplicaciones y errores de redondeo."
+    },
+    {
+      "enunciado": "Sean $\\tilde{x} = 2.00$ con cota $\\alpha = 0.01$ e $\\tilde{y} = 3.00$ con cota $\\beta = 0.02$. ¿Cuál es la cota del error para la resta $x - y$?",
+      "opciones": [
+        "$0.03$",
+        "$0.01$",
+        "$0.02$",
+        "$0.07$"
+      ],
+      "correcta": 0,
+      "explicacion": "Para suma y resta las cotas absolutas se suman: $|\\Delta(x - y)| \\le \\alpha + \\beta = 0.01 + 0.02 = 0.03$."
+    },
+    {
+      "enunciado": "Con los mismos datos ($\\tilde{x} = 2.00$, $\\alpha = 0.01$; $\\tilde{y} = 3.00$, $\\beta = 0.02$), ¿cuál es la cota aproximada del error del producto $xy$ usando $|x|\\beta + |y|\\alpha$?",
+      "opciones": [
+        "$0.07$",
+        "$0.03$",
+        "$0.08$",
+        "$0.05$"
+      ],
+      "correcta": 0,
+      "explicacion": "$|x|\\beta + |y|\\alpha = 2.00(0.02) + 3.00(0.01) = 0.04 + 0.03 = 0.07$."
+    },
+    {
+      "enunciado": "Con $\\tilde{x} = 2.00$ ($\\alpha = 0.01$) y $\\tilde{y} = 3.00$ ($\\beta = 0.02$), ¿qué cota se obtiene para el cociente $x/y$ aplicando $\\frac{|y|\\alpha + |x|\\beta}{|y|^2 - |y|\\beta}$?",
+      "opciones": [
+        "$\\frac{0.07}{8.94} \\approx 0.00783$",
+        "$\\frac{0.07}{9.00} \\approx 0.00778$",
+        "$\\frac{0.03}{8.94} \\approx 0.00336$",
+        "$\\frac{0.08}{8.94} \\approx 0.00895$"
+      ],
+      "correcta": 0,
+      "explicacion": "Numerador: $3(0.01) + 2(0.02) = 0.07$. Denominador: $3^2 - 3(0.02) = 9 - 0.06 = 8.94$. Cociente $\\approx 0.00783$."
+    },
+    {
+      "enunciado": "Si un algoritmo tiene un error inicial $E_0 = 10^{-4}$ y factor de amplificación $K = 1.05$, ¿cuál es el error estimado tras $n = 50$ pasos suponiendo crecimiento lineal $|\\varepsilon(n)| \\approx K\\,n\\,E_0$?",
+      "opciones": [
+        "$5.25\\times 10^{-3}$",
+        "$5.25\\times 10^{-4}$",
+        "$1.15\\times 10^{-3}$",
+        "$1.05\\times 10^{-2}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$1.05 \\times 50 \\times 10^{-4} = 52.5 \\times 10^{-4} = 5.25\\times 10^{-3}$."
+    },
+    {
+      "enunciado": "Con $E_0 = 10^{-6}$ y $K = 1.1$, tras $n = 100$ pasos el crecimiento exponencial $|\\varepsilon(n)| \\approx K^n E_0$ alcanza aproximadamente $1.38\\times 10^4$, mientras el lineal da $1.1\\times 10^{-4}$. ¿Qué indica esto sobre el caso exponencial?",
+      "opciones": [
+        "Que el algoritmo es inestable porque el error crece sin control",
+        "Que el algoritmo es estable porque el error decrece",
+        "Que el error es puramente de abstracción",
+        "Que la función tiene número de condición igual a $1$"
+      ],
+      "correcta": 0,
+      "explicacion": "Un crecimiento exponencial con $K > 1$ dispara el error en varios órdenes de magnitud, caracterizando a un algoritmo inestable."
+    },
+    {
+      "enunciado": "Si en un algoritmo de propagación exponencial $|\\varepsilon(n)| \\approx K^n E_0$ se tiene $K = 0.9$ y $E_0 = 10^{-6}$, ¿qué sucede con el error al avanzar $n = 100$ pasos?",
+      "opciones": [
+        "Decrece hasta aproximadamente $2.66\\times 10^{-11}$",
+        "Crece exponencialmente hasta $10^4$",
+        "Se mantiene constante en $10^{-6}$",
+        "Crece linealmente hasta $9\\times 10^{-5}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Como $0 < K < 1$, el factor $0.9^{100} \\approx 2.66\\times 10^{-5}$ atenúa el error inicial: $2.66\\times 10^{-5} \\times 10^{-6} = 2.66\\times 10^{-11}$."
+    },
+    {
+      "enunciado": "Calculá el número de condición de $f(x) = \\sqrt{x}$ ($x > 0$) mediante $\\frac{x f'(x)}{f(x)}$:",
+      "opciones": [
+        "$0.5$ (atenúa el error relativo a la mitad)",
+        "$2.0$ (duplica el error relativo)",
+        "$1.0$ (conserva el error relativo)",
+        "$\\infty$ (mal condicionada en todo $x > 0$)"
+      ],
+      "correcta": 0,
+      "explicacion": "$f'(x) = \\frac{1}{2\\sqrt{x}}$, luego $\\frac{x \\cdot \\frac{1}{2\\sqrt{x}}}{\\sqrt{x}} = \\frac{1}{2} = 0.5$."
+    },
+    {
+      "enunciado": "Para la función $y = 3x^2$ evaluada en $x = 2$ con una cota de error $h = \\Delta x = 0.01$, ¿cuál es la estimación de propagación lineal del error $|\\Delta y| \\approx |f'(x)|\\,|h|$?",
+      "opciones": [
+        "$0.12$",
+        "$0.06$",
+        "$0.01$",
+        "$1.20$"
+      ],
+      "correcta": 0,
+      "explicacion": "$f'(x) = 6x$. En $x=2$, $f'(2) = 12$. Por lo tanto, $|\\Delta y| \\approx 12 \\times 0.01 = 0.12$."
+    },
+    {
+      "enunciado": "En la fórmula de deflexión de un mástil $y = \\frac{F L^4}{8 E I}$, ¿respecto a qué variable es más sensible el error absoluto $\\Delta y$ frente a un mismo error relativo en los datos?",
+      "opciones": [
+        "Respecto a $L$ (por estar elevada a la cuarta potencia)",
+        "Respecto a $F$ (por estar en el numerador linealmente)",
+        "Respecto a $E$ (por estar en el denominador linealmente)",
+        "Todas contribuyen exactamente igual sin importar los exponentes"
+      ],
+      "correcta": 0,
+      "explicacion": "Al derivar parcialmente, $\\frac{\\partial y}{\\partial L} = 4\\frac{F L^3}{8 E I} = 4\\frac{y}{L}$, por lo que un error relativo en $L$ se multiplica por $4$ en $y$."
+    }
+  ]
+}

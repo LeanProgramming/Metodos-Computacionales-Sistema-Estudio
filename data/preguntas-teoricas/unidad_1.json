@@ -1,0 +1,224 @@
+﻿{
+  "preguntas": [
+    {
+      "enunciado": "Según Chapra y Canale (cátedra), ¿qué son los métodos numéricos o computacionales?",
+      "opciones": [
+        "Técnicas mediante las cuales es posible formular problemas matemáticos de tal forma que puedan resolverse utilizando operaciones aritméticas",
+        "Procedimientos exclusivamente gráficos para estimar áreas bajo una curva sin usar computadoras",
+        "Métodos analíticos deductivos provistos por la matemática pura para hallar soluciones exactas",
+        "Lenguajes de programación especializados en el cálculo simbólico de ecuaciones diferenciales"
+      ],
+      "correcta": 0,
+      "explicacion": "La definición de la cátedra basada en Chapra y Canale establece que los métodos numéricos permiten reformular problemas matemáticos para resolverlos mediante operaciones aritméticas."
+    },
+    {
+      "enunciado": "¿En cuál de las siguientes situaciones se recurre a los métodos numéricos?",
+      "opciones": [
+        "Cuando la matemática pura no provee un método analítico o su aplicación es tan compleja que resulta poco práctica",
+        "Únicamente cuando no se dispone de una computadora para realizar el cálculo",
+        "Solo cuando las ecuaciones del modelo son lineales y tienen solución cerrada simple",
+        "Cuando se desea obtener siempre una solución simbólica libre de todo tipo de error"
+      ],
+      "correcta": 0,
+      "explicacion": "Se emplean métodos numéricos cuando no existe solución analítica, cuando esta es demasiado compleja o extensa, o cuando las características del problema requieren resolverlo con computadoras."
+    },
+    {
+      "enunciado": "En la modelación matemática $\\text{variable dependiente} = f(\\text{variables independientes}, \\text{parámetros}, \\text{funciones de fuerza})$, ¿qué representan los parámetros?",
+      "opciones": [
+        "Las propiedades o composición del sistema",
+        "Las dimensiones respecto a las cuales cambia el sistema, como el tiempo o el espacio",
+        "Las influencias externas que actúan sobre el sistema",
+        "El comportamiento o estado final que refleja el sistema"
+      ],
+      "correcta": 0,
+      "explicacion": "En un modelo matemático, la variable dependiente refleja el estado del sistema, las independientes son dimensiones (tiempo, espacio), los parámetros reflejan propiedades o composición, y las funciones de fuerza son influencias externas."
+    },
+    {
+      "enunciado": "¿Cuál es la diferencia fundamental entre un método exacto y un método aproximado?",
+      "opciones": [
+        "El método exacto da una solución analítica precisa provista por la matemática pura, mientras el aproximado alcanza el grado de aproximación deseado satisfaciendo condiciones particulares",
+        "El método exacto siempre requiere una computadora y el aproximado se resuelve únicamente con papel y lápiz",
+        "El método exacto solo sirve para problemas no lineales y el aproximado para problemas lineales",
+        "No existe diferencia práctica, ambos producen exactamente los mismos resultados sin error"
+      ],
+      "correcta": 0,
+      "explicacion": "Los métodos exactos (analíticos) proveen la solución precisa mediante deducción matemática, mientras que los métodos aproximados (numéricos y gráficos) ofrecen una solución cercana con un grado de aproximación controlado."
+    },
+    {
+      "enunciado": "¿Cuál es la secuencia correcta de las cuatro etapas de resolución de un problema según la cátedra?",
+      "opciones": [
+        "1. Estudio y formulación precisa del problema, 2. Desarrollo de un modelo, 3. Validación del modelo y análisis de optimización, 4. Codificación y procesamiento",
+        "1. Codificación, 2. Desarrollo de un modelo, 3. Formulación del problema, 4. Validación y optimización",
+        "1. Análisis de optimización, 2. Codificación, 3. Estudio del problema, 4. Desarrollo del modelo",
+        "1. Desarrollo de un modelo, 2. Codificación, 3. Formulación del problema, 4. Validación"
+      ],
+      "correcta": 0,
+      "explicacion": "La cátedra establece el orden lógico: primero estudiar y formular el problema, luego desarrollar el modelo, validarlo y optimizarlo, y finalmente codificarlo y procesarlo."
+    },
+    {
+      "enunciado": "¿Cómo se clasifican los modelos aproximados según la cátedra?",
+      "opciones": [
+        "Gráficos y numéricos (enumeración, tanteos, discretización, simulación, iterativos y recursivos)",
+        "Exactos, analíticos y simbólicos",
+        "Lineales, cuadráticos y logarítmicos únicamente",
+        "Deterministas, estocásticos y algebraicos exclusivamente"
+      ],
+      "correcta": 0,
+      "explicacion": "Los modelos aproximados se dividen en métodos gráficos (dibujos a escala) y métodos numéricos (enumeración, tanteos, discretización, simulación, iterativos y recursivos)."
+    },
+    {
+      "enunciado": "¿Qué caracteriza a los métodos gráficos como técnica aproximada?",
+      "opciones": [
+        "Son dibujos a escala rápidos, pero de poca precisión",
+        "Son los métodos más precisos disponibles para sistemas de gran escala",
+        "Garantizan convergencia cuadrática sin necesidad de escala",
+        "Requieren obligatoriamente el uso de números aleatorios"
+      ],
+      "correcta": 0,
+      "explicacion": "Los métodos gráficos utilizan dibujos a escala (como gráficos logarítmicos para $y=cx^n$); son rápidos para visualizar, pero tienen poca precisión."
+    },
+    {
+      "enunciado": "En el análisis basado en leyes de conservación, ¿cuándo se encuentra un sistema en estado estacionario?",
+      "opciones": [
+        "Cuando $\\text{incremento} = \\text{decremento}$, es decir, el cambio neto es cero",
+        "Cuando el incremento es estrictamente mayor que el decremento en todo instante",
+        "Cuando todas las variables independientes tienden a infinito",
+        "Cuando el modelo matemático deja de ser lineal"
+      ],
+      "correcta": 0,
+      "explicacion": "De la relación $\\text{Cambio} = \\text{incremento} - \\text{decremento}$, el estado estacionario ocurre cuando el cambio es nulo ($\\text{incremento} = \\text{decremento}$)."
+    },
+    {
+      "enunciado": "¿Cómo define la cátedra el concepto de 'modelo'?",
+      "opciones": [
+        "Abstracción de un fenómeno real que se emplea para comprensión, predicción y control con cierto grado de aproximación",
+        "Un programa compilado en lenguaje C o MATLAB listo para ejecutarse",
+        "La representación exacta e indivisible de todos los detalles microscópicos de un fenómeno",
+        "Una tabla de datos experimentales sin relación matemática entre variables"
+      ],
+      "correcta": 0,
+      "explicacion": "Un modelo es una abstracción o idealización de un fenómeno real que descarta detalles irrelevantes para facilitar comprensión, predicción y control."
+    },
+    {
+      "enunciado": "¿Qué significa 'optimización' dentro del proceso computacional según la cátedra?",
+      "opciones": [
+        "Reducir el modelo a una forma más simple o breve mediante reglas matemáticas y de programación para un mejor y más rápido procesamiento, tras validar el modelo",
+        "Aumentar la cantidad de términos y divisiones dentro del bucle principal para mayor complejidad",
+        "Elegir el lenguaje de programación más reciente sin modificar el modelo matemático",
+        "Reemplazar el modelo matemático por un dibujo a escala"
+      ],
+      "correcta": 0,
+      "explicacion": "La optimización busca simplificar expresiones, descartar términos insignificantes, equilibrar exactitud frente a número de cálculos y evitar operaciones redundantes antes de codificar."
+    },
+    {
+      "enunciado": "En la etapa de diseño o 'problema inverso' (Chapra, Tabla 1.2), ¿qué se busca determinar?",
+      "opciones": [
+        "Los parámetros del sistema dado el comportamiento requerido",
+        "El comportamiento del sistema a partir de parámetros fijos sin iteración",
+        "La sintaxis del lenguaje de programación antes de formular el problema",
+        "El error de redondeo de la unidad aritmética del procesador"
+      ],
+      "correcta": 0,
+      "explicacion": "A diferencia del análisis directo (dados los parámetros, hallar la respuesta), el diseño o problema inverso determina qué parámetros producen el comportamiento deseado."
+    },
+    {
+      "enunciado": "¿Cuál de las siguientes NO es una propiedad de un algoritmo según la cátedra?",
+      "opciones": [
+        "Ejecución infinita sin condición de parada",
+        "Orden estricto",
+        "Decisiones y operaciones libres de ambigüedad",
+        "Final cierto"
+      ],
+      "correcta": 0,
+      "explicacion": "Las propiedades de un algoritmo son: instrucciones cuantificables/ejecutables, orden estricto, ausencia de ambigüedad y final cierto."
+    },
+    {
+      "enunciado": "¿Cómo se clasifican los algoritmos en la Unidad 1 según su cantidad de pasos?",
+      "opciones": [
+        "Directos, indirectos e infinitos",
+        "Exactos, gráficos y aleatorios",
+        "Lineales, exponenciales y logarítmicos",
+        "Simbólicos, compilados e interpretados"
+      ],
+      "correcta": 0,
+      "explicacion": "La cátedra clasifica los algoritmos en directos (número fijo de pasos), indirectos (pasos desconocidos de antemano con repeticiones) e infinitos (no alcanzan el resultado final exacto pero producen aproximaciones convergentes)."
+    },
+    {
+      "enunciado": "¿Cuándo conviene utilizar el método de enumeración frente al de tanteos?",
+      "opciones": [
+        "Cuando el espacio de soluciones es finito y pequeño (problemas combinatorios como PERT), en lugar de buscar raíces en un continuo",
+        "Cuando se busca la raíz de una ecuación trascendente en un intervalo continuo",
+        "Cuando se requiere simular un fenómeno estocástico con números aleatorios",
+        "Cuando se necesita aproximar una derivada mediante diferencias finitas"
+      ],
+      "correcta": 0,
+      "explicacion": "La enumeración realiza un estudio sistemático y exhaustivo de un conjunto finito y reducido de posibilidades (por ejemplo, camino crítico en PERT), mientras que los tanteos barren un dominio continuo discretizado para localizar raíces."
+    },
+    {
+      "enunciado": "¿En qué consiste el método de discretización?",
+      "opciones": [
+        "En reemplazar variables continuas por valores discretos y funciones por poligonales de segmentos finitos",
+        "En generar números pseudoaleatorios para imitar un proceso estocástico",
+        "En probar todas las combinaciones posibles de un grafo finito",
+        "En despejar analíticamente una variable en una ecuación lineal"
+      ],
+      "correcta": 0,
+      "explicacion": "La discretización transforma problemas continuos en discretos (por ejemplo, aproximando derivadas con diferencias finitas $\\Delta v / \\Delta t$ o integrales mediante trapecios)."
+    },
+    {
+      "enunciado": "¿Qué distingue principalmente al método de simulación (como Monte Carlo) de la discretización?",
+      "opciones": [
+        "La simulación emplea números aleatorios o pseudoaleatorios para imitar sistemas estocásticos o muy complejos",
+        "La simulación solo se aplica a ecuaciones lineales de primer grado",
+        "La simulación no puede ejecutarse en computadoras",
+        "La simulación garantiza siempre la solución exacta en un solo paso"
+      ],
+      "correcta": 0,
+      "explicacion": "Mientras la discretización es determinista sobre una malla o paso finito, la simulación (método de Monte Carlo) utiliza aleatoriedad para imitar un estado real."
+    },
+    {
+      "enunciado": "En un proceso iterativo $x_{k+1} = f(x_k)$, ¿cuál es el criterio habitual para detener las iteraciones?",
+      "opciones": [
+        "Cuando la diferencia entre soluciones sucesivas es menor o igual a una tolerancia previamente fijada",
+        "Cuando el valor de $x_k$ se hace negativo por primera vez",
+        "Exactamente después de realizar $3$ iteraciones sin importar el error",
+        "Cuando la función $f(x)$ deja de ser continua"
+      ],
+      "correcta": 0,
+      "explicacion": "Las etapas de un proceso iterativo establecen detener la reaplicación sistemática cuando la diferencia entre aproximaciones sucesivas es $\\le$ tolerancia prefijada."
+    },
+    {
+      "enunciado": "Al comparar Fibonacci recursivo e iterativo, ¿qué papel cumple el 'caso base' en la versión recursiva?",
+      "opciones": [
+        "Garantiza la propiedad de 'final cierto' del algoritmo evitando llamadas infinitas",
+        "Multiplica la complejidad temporal hasta hacerla $O(2^n)$",
+        "Elimina la necesidad de usar variables en el método iterativo",
+        "Convierte un algoritmo directo en un algoritmo infinito"
+      ],
+      "correcta": 0,
+      "explicacion": "Sin los casos base ($F_0=0, F_1=1$), la función recursiva se llamaría indefinidamente. El caso base asegura el final cierto."
+    },
+    {
+      "enunciado": "Respecto al costo computacional en Fibonacci, ¿por qué suele preferirse la implementación iterativa frente a la recursiva ingenua?",
+      "opciones": [
+        "Porque la iterativa tiene costo $O(n)$ en tiempo y $O(1)$ en espacio, mientras la recursiva ingenua tiene costo exponencial $O(2^n)$",
+        "Porque la iterativa tiene costo $O(2^n)$ y la recursiva $O(1)$",
+        "Porque la iterativa no requiere condición de parada",
+        "Porque la recursiva ingenua solo funciona para $n < 2$"
+      ],
+      "correcta": 0,
+      "explicacion": "La recursión ingenua de Fibonacci recomputa múltiples veces los mismos subproblemas ($O(2^n)$), mientras que la versión iterativa con variables acumuladoras tarda $O(n)$."
+    },
+    {
+      "enunciado": "Según la definición formal de convergencia de la cátedra, ¿cuándo converge una sucesión de aproximaciones $x_k$ a la respuesta correcta $v$?",
+      "opciones": [
+        "Cuando para todo $\\varepsilon > 0$ existe $d = d(\\varepsilon)$ tal que para todo $k > d$ se cumple $|x_k - v| < \\varepsilon$",
+        "Cuando la diferencia $|x_k - v|$ crece exponencialmente al aumentar $k$",
+        "Cuando $|x_k - v| > \\varepsilon$ para todo $k$ finito",
+        "Cuando el algoritmo termina en un único paso directo sin error"
+      ],
+      "correcta": 0,
+      "explicacion": "La definición formal establece que $\\lim_{k\\to\\infty} x_k = v$ si para cualquier tolerancia $\\varepsilon > 0$ existe un índice $d(\\varepsilon)$ a partir del cual $|x_k - v| < \\varepsilon$."
+    }
+  ]
+}

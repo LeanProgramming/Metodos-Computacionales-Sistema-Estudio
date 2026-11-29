@@ -1,0 +1,224 @@
+﻿{
+  "preguntas": [
+    {
+      "enunciado": "¿Qué establece el teorema de Abel-Ruffini en su formulación general?",
+      "opciones": [
+        "Que no existe una fórmula general por radicales para resolver ecuaciones polinómicas de grado $n \\ge 5$",
+        "Que toda ecuación polinómica de grado $n$ tiene exactamente $n$ raíces reales",
+        "Que toda ecuación de grado $5$ puede resolverse con la fórmula de Ferrari",
+        "Que las ecuaciones trascendentes siempre admiten solución exacta"
+      ],
+      "correcta": 0,
+      "explicacion": "Abel-Ruffini demuestra la imposibilidad de resolver por radicales la ecuación general de grado $n \\ge 5$. Esto no impide resolver casos particulares ni aproximar raíces numéricamente."
+    },
+    {
+      "enunciado": "¿Qué permite el esquema de Horner-Ruffini al evaluar un polinomio $P(x)$ en $x_0$?",
+      "opciones": [
+        "Calcular $P(x_0)$ y los coeficientes del cociente de dividir $P(x)$ por $(x-x_0)$ con un costo del orden de $n$ operaciones",
+        "Obtener directamente todas las raíces complejas del polinomio",
+        "Calcular la integral definida de $P(x)$ en $[a,b]$",
+        "Determinar el número exacto de raíces reales positivas"
+      ],
+      "correcta": 0,
+      "explicacion": "La división sintética permite evaluar $P(x_0)=b_0$ y obtener $Q(x)$ tal que $P(x)=(x-x_0)Q(x)+b_0$, con costo lineal en el grado."
+    },
+    {
+      "enunciado": "En el algoritmo de Horner, si $b_n=a_n$ y $b_k=a_k+b_{k+1}x_0$, ¿qué representa $b_0$?",
+      "opciones": [
+        "El valor del polinomio evaluado en $x_0$, es decir $P(x_0)$",
+        "El coeficiente principal del polinomio original",
+        "La derivada segunda $P''(x_0)$",
+        "El resto de dividir $P(x)$ por $(x-x_0)^2$"
+      ],
+      "correcta": 0,
+      "explicacion": "La recurrencia desciende desde el coeficiente principal hasta $b_0$, que coincide con $P(x_0)$; además $P'(x_0)=Q(x_0)$."
+    },
+    {
+      "enunciado": "¿Qué se entiende por acotación de raíces?",
+      "opciones": [
+        "Determinar un conjunto o región que contenga las raíces de interés antes de aproximarlas",
+        "Calcular la raíz con la precisión final requerida",
+        "Demostrar que la función es derivable en todo su dominio",
+        "Sustituir la ecuación por un polinomio de grado menor"
+      ],
+      "correcta": 0,
+      "explicacion": "La acotación delimita dónde pueden estar las raíces; es una etapa previa a la separación y a la aproximación numérica."
+    },
+    {
+      "enunciado": "¿Para qué se utiliza la regla de los signos de Descartes?",
+      "opciones": [
+        "Para estimar la cantidad posible de raíces reales positivas y negativas de un polinomio",
+        "Para calcular el valor numérico exacto de cada raíz",
+        "Para garantizar que la función es continua en un intervalo",
+        "Para determinar el orden de convergencia de Newton-Raphson"
+      ],
+      "correcta": 0,
+      "explicacion": "Los cambios de signo de $P(x)$ acotan el número de raíces positivas y los de $P(-x)$ el de negativas, considerando diferencias de dos en dos."
+    },
+    {
+      "enunciado": "Si $f$ es continua en $[a,b]$ y $f(a)f(b)<0$, ¿qué garantiza el Teorema del Valor Intermedio?",
+      "opciones": [
+        "Que existe al menos una raíz en $(a,b)$",
+        "Que existe exactamente una raíz en $(a,b)$",
+        "Que no existe ninguna raíz en $(a,b)$",
+        "Que la derivada se anula en $(a,b)$"
+      ],
+      "correcta": 0,
+      "explicacion": "El cambio de signo con continuidad asegura al menos una raíz; para garantizar unicidad se necesita además monotonía o una condición adicional."
+    },
+    {
+      "enunciado": "Si $f$ es monótona en $(a,b)$ y $f(a)f(b)<0$, ¿cuántas raíces hay en el intervalo?",
+      "opciones": [
+        "Exactamente una",
+        "Al menos dos",
+        "Ninguna, porque la monotonía impide el cruce por cero",
+        "No se puede afirmar nada sin conocer $f'$"
+      ],
+      "correcta": 0,
+      "explicacion": "La monotonía impide que la función vuelva a cruzar el eje $x$; combinada con el cambio de signo, garantiza una única raíz."
+    },
+    {
+      "enunciado": "¿Qué es el intervalo de acotación de las raíces?",
+      "opciones": [
+        "El intervalo concreto, resultado del proceso de acotación, que contiene todas las raíces de interés",
+        "El subintervalo que contiene exactamente una raíz",
+        "El intervalo donde la derivada es positiva",
+        "El conjunto de todas las raíces complejas de la ecuación"
+      ],
+      "correcta": 0,
+      "explicacion": "La acotación es el proceso de análisis; el intervalo de acotación es el resultado: el dominio inicial de búsqueda que encierra las raíces de interés."
+    },
+    {
+      "enunciado": "¿Qué caracteriza a una separación de raíces correcta?",
+      "opciones": [
+        "Cada subintervalo cerrado contiene una y solamente una raíz",
+        "Cada subintervalo contiene al menos dos raíces",
+        "Los subintervalos tienen todos la misma longitud",
+        "La función cambia de signo en todos los puntos del intervalo"
+      ],
+      "correcta": 0,
+      "explicacion": "Separar consiste en particionar el intervalo de acotación de modo que cada subintervalo aísle una única raíz, evitando omisiones y confusiones."
+    },
+    {
+      "enunciado": "¿Qué información utiliza el método de bisección para decidir el nuevo subintervalo?",
+      "opciones": [
+        "Solamente el signo de la función en los extremos y en el punto medio",
+        "La magnitud de $f$ en los extremos",
+        "El valor de la derivada en el punto medio",
+        "Los autovalores de la matriz asociada"
+      ],
+      "correcta": 0,
+      "explicacion": "Bisección solo compara signos, lo que la hace robusta pero relativamente lenta frente a métodos que usan las magnitudes de $f$."
+    },
+    {
+      "enunciado": "¿Cuál es la cota teórica del error de la aproximación $p_n$ en bisección sobre $[a,b]$?",
+      "opciones": [
+        "$|p_n-p| \\le \\dfrac{b-a}{2^n}$",
+        "$|p_n-p| \\le \\dfrac{b-a}{n}$",
+        "$|p_n-p| \\le (b-a)^2$",
+        "$|p_n-p| \\le |f(p_n)|$"
+      ],
+      "correcta": 0,
+      "explicacion": "El error del punto medio está acotado por el semiancho del intervalo actual: $|p_n-p| \\le (b_n-a_n)/2 = (b-a)/2^n$."
+    },
+    {
+      "enunciado": "¿Cuál es la principal desventaja del método de interpolación lineal (regula falsi) frente a bisección?",
+      "opciones": [
+        "Puede estancarse cuando uno de los extremos queda fijo, haciendo poco confiable el error aproximado",
+        "No garantiza el encierro de la raíz en ningún caso",
+        "Requiere evaluar la derivada de la función",
+        "Solo funciona con polinomios de grado par"
+      ],
+      "correcta": 0,
+      "explicacion": "La regula falsi conserva el encierro, pero en funciones de fuerte curvatura un extremo puede permanecer fijo muchas iteraciones y el $\\varepsilon_a$ deja de reflejar el error real."
+    },
+    {
+      "enunciado": "¿En qué consiste la falsa posición modificada?",
+      "opciones": [
+        "En detectar el estancamiento y dividir a la mitad el valor de la función en el extremo que queda fijo",
+        "En cambiar la fórmula de la secante por la de la tangente",
+        "En duplicar el intervalo de búsqueda en cada iteración",
+        "En usar la derivada segunda para acelerar la convergencia"
+      ],
+      "correcta": 0,
+      "explicacion": "Al reducir artificialmente $f$ en el extremo estancado se fuerza que la secante se desplace y se evita la convergencia unilateral muy lenta."
+    },
+    {
+      "enunciado": "¿Cuál es la fórmula de iteración de Newton-Raphson?",
+      "opciones": [
+        "$x_{n+1}=x_n-\\dfrac{f(x_n)}{f'(x_n)}$",
+        "$x_{n+1}=x_n+\\dfrac{f'(x_n)}{f(x_n)}$",
+        "$x_{n+1}=\\dfrac{x_n f(x_{n-1})-x_{n-1}f(x_n)}{f(x_{n-1})-f(x_n)}$",
+        "$x_{n+1}=g(x_n)$ con $g$ arbitraria"
+      ],
+      "correcta": 0,
+      "explicacion": "Newton linealiza $f$ con su tangente en $x_n$ y toma la intersección de esa recta con el eje $x$ como nueva aproximación."
+    },
+    {
+      "enunciado": "Según la observación de Fourier para Newton-Raphson, ¿qué condición debe cumplir el punto inicial $x_0$?",
+      "opciones": [
+        "Que $f(x_0)f''(x_0)>0$",
+        "Que $f(x_0)=0$",
+        "Que $f'(x_0)=0$",
+        "Que $f(x_0)f'(x_0)<0$"
+      ],
+      "correcta": 0,
+      "explicacion": "Junto con $f(a)f(b)<0$ y $f'(x)\\neq 0$ en $(a,b)$, la condición $f(x_0)f''(x_0)>0$ garantiza la convergencia a la única raíz del intervalo."
+    },
+    {
+      "enunciado": "¿Qué orden de convergencia tiene Newton-Raphson en una raíz simple?",
+      "opciones": [
+        "Cuadrático, con $E_{n+1} \\approx C E_n^2$",
+        "Lineal, con $E_{n+1} \\approx C E_n$",
+        "Cúbico en todos los casos",
+        "No converge nunca en raíces simples"
+      ],
+      "correcta": 0,
+      "explicacion": "Si $f'(r)\\neq 0$, el error se comporta como $E_{t,i+1}\\approx -\\frac{f''(r)}{2f'(r)}E_{t,i}^2$, duplicando aproximadamente las cifras correctas."
+    },
+    {
+      "enunciado": "¿Qué ocurre con la convergencia de Newton-Raphson en una raíz múltiple y cómo se corrige?",
+      "opciones": [
+        "Se degrada a lineal; el método modificado de Newton restaura la convergencia cuadrática evaluando $f''$",
+        "Sigue siendo cuadrática sin necesidad de cambios",
+        "Diverge siempre y no existe corrección posible",
+        "Se vuelve cúbica de forma automática"
+      ],
+      "correcta": 0,
+      "explicacion": "En raíces múltiples $f'(r)=0$ y Newton pierde el orden cuadrático. La variante $g(x)=x-\\frac{f f'}{(f')^2-ff''}$ recupera la convergencia cuadrática."
+    },
+    {
+      "enunciado": "¿Qué condición garantiza la convergencia de la iteración de punto fijo $x_{n+1}=g(x_n)$ en un entorno de la raíz?",
+      "opciones": [
+        "Que $|g'(x)|<1$ en dicho entorno",
+        "Que $|g'(x)|>1$ en dicho entorno",
+        "Que $g''(x)=0$ en todo el intervalo",
+        "Que $g(x)$ sea un polinomio de grado par"
+      ],
+      "correcta": 0,
+      "explicacion": "Si $|g'(x)|\\le k<1$, la aplicación es contractiva y la sucesión converge; el signo de $g'$ determina el patrón escalera u oscilatorio."
+    },
+    {
+      "enunciado": "¿Qué hace el método $\\Delta^2$ de Aitken?",
+      "opciones": [
+        "Acelera una sucesión linealmente convergente combinando tres términos consecutivos",
+        "Convierte cualquier método abierto en un método cerrado",
+        "Calcula la derivada de $g$ numéricamente",
+        "Garantiza convergencia cuadrática para cualquier $g$"
+      ],
+      "correcta": 0,
+      "explicacion": "Aitken supone errores en progresión geométrica y construye $\\hat{x}=x_{n+1}-\\frac{(x_{n+1}-x_n)^2}{x_{n+1}-2x_n+x_{n-1}}$, que converge más rápido que la sucesión original."
+    },
+    {
+      "enunciado": "¿Qué ventaja principal ofrece el método de Steffensen frente a Newton-Raphson?",
+      "opciones": [
+        "Logra convergencia cuadrática sin necesidad de evaluar derivadas",
+        "Tiene convergencia cúbica garantizada",
+        "No requiere ningún punto de partida",
+        "Es un método cerrado que siempre encierra la raíz"
+      ],
+      "correcta": 0,
+      "explicacion": "Steffensen combina punto fijo con la aceleración de Aitken y, bajo hipótesis adecuadas ($g(p)=p$, $g'(p)\\neq 1$, $g\\in C^3$), alcanza orden cuadrático sin calcular $f'$."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+﻿{
+  "preguntas": [
+    {
+      "enunciado": "Según el programa del Tema 6 y su idea unificadora, ¿cuál afirmación describe correctamente la relación entre la diferenciación y la integración numérica?",
+      "opciones": [
+        "Ambas reemplazan la función por un polinomio interpolante: derivarlo produce las fórmulas en diferencias de Newton-Gregory e integrarlo produce las fórmulas de Newton-Cotes.",
+        "La diferenciación integra el polinomio interpolante y la integración lo deriva, por lo que comparten el mismo error de redondeo.",
+        "La diferenciación usa polinomios de Newton-Cotes y la integración polinomios de Newton-Gregory, según el número de nodos.",
+        "Son procesos independientes: la diferenciación sólo usa diferencias finitas y la integración sólo promedia alturas, sin recurrir a un polinomio interpolante."
+      ],
+      "correcta": 0,
+      "explicacion": "El compilado señala que ambos bloques parten del mismo principio: interpolar y operar sobre ese polinomio. Derivar da las fórmulas de diferencias (Newton-Gregory); integrar da las reglas de Newton-Cotes (trapecio y Simpson)."
+    },
+    {
+      "enunciado": "Al derivar el polinomio de Newton-Gregory $P(x)=f_0+u\\,\\Delta f_0+\\dfrac{u(u-1)}{2!}\\Delta^2 f_0+\\cdots$, con $u=\\dfrac{x-x_0}{h}$, ¿qué factor aparece por la regla de la cadena al calcular $P'(x)$?",
+      "opciones": [
+        "$\\dfrac{du}{dx}=\\dfrac{1}{h}$, por lo que $P'(x)=\\dfrac{1}{h}\\left[\\Delta f_0+\\dfrac{2u-1}{2}\\Delta^2 f_0+\\cdots\\right]$.",
+        "$\\dfrac{du}{dx}=h$, de modo que $P'(x)=h\\left[\\Delta f_0+\\dfrac{2u-1}{2}\\Delta^2 f_0+\\cdots\\right]$.",
+        "$\\dfrac{du}{dx}=0$ porque $u$ es independiente de $x$, así que $P'(x)$ no puede obtenerse de esta forma.",
+        "$\\dfrac{du}{dx}=\\dfrac{1}{h^2}$, lo que explica directamente el denominador $h^2$ de la segunda derivada centrada."
+      ],
+      "correcta": 0,
+      "explicacion": "Como $u=(x-x_0)/h$, su derivada respecto de $x$ es $1/h$; ese factor multiplica a la derivada respecto de $u$ y de ahí surgen los denominadores $h$ de las fórmulas de diferenciación."
+    },
+    {
+      "enunciado": "En una tabla con nodos igualmente espaciados, ¿qué diferencia conviene usar según la posición del nodo?",
+      "opciones": [
+        "$\\Delta f_i=f_{i+1}-f_i$ en el extremo izquierdo, $\\nabla f_i=f_i-f_{i-1}$ en el derecho y la centrada $\\dfrac{f_{i+1}-f_{i-1}}{2h}$ en puntos interiores.",
+        "$\\nabla f_i$ en el extremo izquierdo, $\\Delta f_i$ en el derecho y la centrada sólo en los extremos.",
+        "La centrada $\\dfrac{f_{i+1}-f_{i-1}}{2h}$ en cualquier nodo, incluidos los extremos, porque no requiere puntos vecinos.",
+        "$\\Delta f_i=f_i-f_{i-1}$ y $\\nabla f_i=f_{i+1}-f_i$; la elección depende del valor de $f$, no de la posición del nodo."
+      ],
+      "correcta": 0,
+      "explicacion": "Las diferencias hacia adelante se usan en $x_0$, las hacia atrás en $x_n$ y las centradas en nodos interiores, donde hay vecinos a ambos lados y se gana precisión para igual $h$."
+    },
+    {
+      "enunciado": "Una fórmula de diferenciación con $m$ puntos es exacta para polinomios de grado $\\le m-1$. ¿Cuál par de términos de error es correcto?",
+      "opciones": [
+        "Centrada de tres puntos: $-\\dfrac{h^2}{6}f^{(3)}(\\xi)$; centrada de cinco puntos: $+\\dfrac{h^4}{30}f^{(5)}(\\xi)$, es decir $O(h^4)$.",
+        "Centrada de tres puntos: $-\\dfrac{h^2}{3}f^{(3)}(\\xi)$; centrada de cinco puntos: $O(h^2)$.",
+        "Centrada de tres puntos: $-\\dfrac{h^2}{6}f^{(3)}(\\xi)$; centrada de cinco puntos: $-\\dfrac{h^5}{90}f^{(5)}(\\xi)$.",
+        "Ambas son $O(h^2)$, porque aumentar el número de puntos no cambia el orden del error."
+      ],
+      "correcta": 0,
+      "explicacion": "Burden ec. 4.6 da $-\\dfrac{h^2}{6}f^{(3)}(\\xi)$ para la centrada de tres puntos y la ec. 4.7 da $+\\dfrac{h^4}{30}f^{(5)}(\\xi)$ para la de cinco puntos. El término $-\\dfrac{h^2}{3}f^{(3)}(\\xi)$ corresponde a la fórmula hacia adelante de tres puntos."
+    },
+    {
+      "enunciado": "¿Cuál es la expresión correcta de la diferencia hacia adelante de tres puntos para $f'(x_0)$ junto con su término de error?",
+      "opciones": [
+        "$f'(x_0)=\\dfrac{-3f_0+4f_1-f_2}{2h}-\\dfrac{h^2}{3}f^{(3)}(\\xi)$, con $\\xi\\in(x_0,x_2)$.",
+        "$f'(x_0)=\\dfrac{3f_0-4f_1+f_2}{2h}+\\dfrac{h^2}{3}f^{(3)}(\\xi)$.",
+        "$f'(x_0)=\\dfrac{-f_0+4f_1-3f_2}{2h}-\\dfrac{h^2}{6}f^{(3)}(\\xi)$.",
+        "$f'(x_0)=\\dfrac{f_2-f_0}{2h}-\\dfrac{h^2}{3}f^{(3)}(\\xi)$."
+      ],
+      "correcta": 0,
+      "explicacion": "Es la ecuación 4.4 de Burden. La variante hacia atrás es $\\dfrac{3f_n-4f_{n-1}+f_{n-2}}{2h}+\\dfrac{h^2}{3}f^{(3)}(\\xi)$ y la centrada es $\\dfrac{f_{i+1}-f_{i-1}}{2h}-\\dfrac{h^2}{6}f^{(3)}(\\xi)$."
+    },
+    {
+      "enunciado": "Para la segunda derivada, ¿cuál comparación entre las formulaciones centrada, hacia adelante y hacia atrás es correcta?",
+      "opciones": [
+        "$f''(x_i)=\\dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}-\\dfrac{h^2}{12}f^{(4)}(\\xi)$: la centrada es $O(h^2)$, mientras que las de tres puntos hacia adelante y hacia atrás tienen términos $-h f^{(3)}(\\xi)$ y $+h f^{(3)}(\\xi)$, es decir $O(h)$.",
+        "$f''(x_i)=\\dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}-h f^{(3)}(\\xi)$: la centrada y la hacia adelante son igualmente precisas, ambas $O(h)$.",
+        "$f''(x_0)=\\dfrac{2f_0-5f_1+4f_2-f_3}{h^2}-\\dfrac{h^2}{12}f^{(4)}(\\xi)$: la hacia adelante es más precisa que la centrada.",
+        "$f''(x_n)=\\dfrac{-f_{n-3}+4f_{n-2}-5f_{n-1}+2f_n}{h^2}+\\dfrac{h^4}{30}f^{(5)}(\\xi)$."
+      ],
+      "correcta": 0,
+      "explicacion": "La centrada (Burden 4.11) tiene error $-\\dfrac{h^2}{12}f^{(4)}(\\xi)$; la hacia adelante (4.10), $-h f^{(3)}(\\xi)$; y la hacia atrás (4.12), $+h f^{(3)}(\\xi)$. A igual $h$, la centrada es más precisa."
+    },
+    {
+      "enunciado": "Si los valores tabulados de $f$ tienen un error $\\varepsilon$, ¿cómo se propaga ese error al calcular una primera derivada con denominador $h$?",
+      "opciones": [
+        "Se amplifica como $\\dfrac{\\varepsilon}{h}$: al achicar $h$, el error de redondeo crece aunque el de truncamiento baje.",
+        "Se atenúa como $\\varepsilon h$: al achicar $h$, el error de redondeo tiende a $0$.",
+        "Se amplifica como $\\dfrac{\\varepsilon}{h^2}$ en la primera derivada y como $\\dfrac{\\varepsilon}{h}$ en la segunda.",
+        "No se propaga, porque la diferenciación elimina el error de redondeo al derivar el polinomio interpolante."
+      ],
+      "correcta": 0,
+      "explicacion": "El error de redondeo se divide por el paso: $\\varepsilon/h$ para la primera derivada y $\\varepsilon/h^2$ para la segunda. Por eso existe un tamaño de paso óptimo que equilibra truncamiento y redondeo."
+    },
+    {
+      "enunciado": "¿Por qué, en diferenciación numérica, seguir reduciendo $h$ por debajo de cierto valor empeora la estimación (caso $f(x)=e^x$ en $x=1$)?",
+      "opciones": [
+        "Porque el truncamiento baja como $O(h^p)$ pero el redondeo crece como $\\dfrac{\\varepsilon}{h}$ (o $\\dfrac{\\varepsilon}{h^2}$ en segunda derivada), apareciendo cancelación catastrófica; hay un $h$ óptimo.",
+        "Porque el truncamiento crece al achicar $h$, mientras que el error de redondeo permanece constante.",
+        "Porque las fórmulas de cinco puntos dejan de ser exactas cuando $h$ es muy pequeño.",
+        "Porque la precisión de la máquina mejora con pasos grandes, de modo que conviene usar siempre el mayor $h$ posible."
+      ],
+      "correcta": 0,
+      "explicacion": "Los dos efectos son opuestos: truncamiento $O(h^p)$ y redondeo $\\varepsilon/h$. Al reducir demasiado $h$ domina el redondeo y la cancelación catastrófica reemplaza a la ganancia de precisión."
+    },
+    {
+      "enunciado": "La extrapolación de Richardson combina cálculos con pasos $h$ y $h/2$. ¿Cuál es la recurrencia general correcta para cancelar sucesivamente los términos principales del error?",
+      "opciones": [
+        "$N_j(h)=N_{j-1}\\!\\left(\\dfrac{h}{2}\\right)+\\dfrac{N_{j-1}(h/2)-N_{j-1}(h)}{4^{j}-1},\\qquad j=2,3,\\ldots$",
+        "$N_j(h)=N_{j-1}(h)+\\dfrac{N_{j-1}(h)-N_{j-1}(h/2)}{4^{j}-1}$",
+        "$N_j(h)=N_{j-1}\\!\\left(\\dfrac{h}{2}\\right)+\\dfrac{N_{j-1}(h)-N_{j-1}(h/2)}{2^{j}-1}$",
+        "$N_j(h)=N_{j-1}\\!\\left(\\dfrac{h}{2}\\right)-\\dfrac{N_{j-1}(h/2)+N_{j-1}(h)}{4^{j}+1}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Burden enuncia esa recurrencia con denominador $4^{j}-1$; para $j=2$ se obtiene el caso usual con denominador $3$."
+    },
+    {
+      "enunciado": "Aplicando Richardson al caso usual ($p=2$) sobre la diferencia centrada, con $D(0.5)=-1.0$ y $D(0.25)=-0.934375$, ¿qué resultado se obtiene y qué orden tiene?",
+      "opciones": [
+        "$D_{\\text{mej}}=\\dfrac{4D(h/2)-D(h)}{3}=\\dfrac{4(-0.934375)-(-1.0)}{3}=-0.9125$, de orden $O(h^4)$.",
+        "$D_{\\text{mej}}=\\dfrac{D(h/2)-D(h)}{3}=-0.021875$, de orden $O(h^4)$.",
+        "$D_{\\text{mej}}=\\dfrac{2D(h/2)-D(h)}{3}=-0.889584$, de orden $O(h^2)$.",
+        "$D_{\\text{mej}}=\\dfrac{4D(h)-D(h/2)}{3}=-1.050417$, de orden $O(h^3)$."
+      ],
+      "correcta": 0,
+      "explicacion": "Se cancela el término $O(h^2)$ y el resultado $-0.9125$ coincide con el valor verdadero; el orden sube a $O(h^4)$."
+    },
+    {
+      "enunciado": "Burden destaca que, para $n$ par, las fórmulas cerradas de Newton-Cotes tienen grado de precisión $n+1$. ¿Qué consecuencia directa tiene esto para Simpson $1/3$?",
+      "opciones": [
+        "Con $n=2$ es exacta para polinomios de grado $\\le 3$, aunque integre un polinomio interpolante de grado $2$.",
+        "Con $n=2$ es exacta sólo para polinomios de grado $\\le 2$, porque el interpolante es cuadrático.",
+        "Con $n=2$ es exacta para polinomios de grado $\\le 1$, igual que el trapecio.",
+        "Con $n=2$ es exacta para polinomios de cualquier grado, por ser $n$ par."
+      ],
+      "correcta": 0,
+      "explicacion": "El grado de precisión supera en $1$ al del interpolante cuando $n$ es par: Simpson $1/3$ ($n=2$) integra exactamente cúbicos. El trapecio ($n=1$, impar) llega sólo a grado $1$."
+    },
+    {
+      "enunciado": "Para el trapecio simple en $[a,b]$, con $h=b-a$, ¿cuáles son la expresión y el error correctos?",
+      "opciones": [
+        "$\\displaystyle\\int_a^b f(x)\\,dx\\approx\\dfrac{h}{2}[f(a)+f(b)]$, con $E_t=-\\dfrac{(b-a)^3}{12}f''(\\xi)$.",
+        "$\\displaystyle\\int_a^b f(x)\\,dx\\approx h[f(a)+f(b)]$, con $E_t=-\\dfrac{(b-a)^3}{12}f''(\\xi)$.",
+        "$\\displaystyle\\int_a^b f(x)\\,dx\\approx\\dfrac{h}{2}[f(a)+f(b)]$, con $E_t=+\\dfrac{(b-a)^5}{2880}f^{(4)}(\\xi)$.",
+        "$\\displaystyle\\int_a^b f(x)\\,dx\\approx\\dfrac{h}{3}\\left[f(a)+4f\\!\\left(\\dfrac{a+b}{2}\\right)+f(b)\\right]$, con $E_t=-\\dfrac{h^3}{12}f''(\\xi)$."
+      ],
+      "correcta": 0,
+      "explicacion": "El trapecio integra el polinomio de grado $1$ que pasa por los extremos: $\\dfrac{h}{2}(f_0+f_1)$, con error $-\\dfrac{h^3}{12}f''(\\xi)$. Es exacto para rectas."
+    },
+    {
+      "enunciado": "En el trapecio compuesto con $h=\\dfrac{b-a}{n}$, ¿cómo se escribe la fórmula y cómo escala su error al duplicar $n$?",
+      "opciones": [
+        "$\\dfrac{h}{2}\\left[f(x_0)+2\\displaystyle\\sum_{j=1}^{n-1}f(x_j)+f(x_n)\\right]$, con error $-\\dfrac{(b-a)}{12}h^2 f''(\\mu)=O(h^2)$: duplicar $n$ reduce el error cerca de un factor $4$.",
+        "$\\dfrac{h}{2}\\left[f(x_0)+\\displaystyle\\sum_{j=1}^{n-1}f(x_j)+f(x_n)\\right]$, con error $O(h)$: duplicar $n$ reduce el error a la mitad.",
+        "$\\dfrac{h}{3}\\left[f(x_0)+4\\displaystyle\\sum_{j\\ \\text{impar}}f(x_j)+2\\displaystyle\\sum_{\\substack{j\\ \\text{par}\\\\ j\\ne 0,n}}f(x_j)+f(x_n)\\right]$, con error $O(h^4)$.",
+        "$\\dfrac{h}{2}\\left[f(x_0)+2\\displaystyle\\sum_{j=1}^{n-1}f(x_j)+f(x_n)\\right]$, con error $-\\dfrac{(b-a)^3}{12n}f''(\\mu)$."
+      ],
+      "correcta": 0,
+      "explicacion": "Los nodos interiores pesan $2$ por ser compartidos; el error global de Burden (teorema 4.5) es $-\\dfrac{(b-a)}{12}h^2f''(\\mu)$, equivalente a $-\\dfrac{(b-a)^3}{12n^2}\\overline{f''}$."
+    },
+    {
+      "enunciado": "¿En qué consiste la tabla de Romberg y cuál es su recurrencia?",
+      "opciones": [
+        "Aplica Richardson al trapecio compuesto, cuya expansión del error tiene potencias pares de $h$; $R_{i,1}=T\\!\\left(\\dfrac{h}{2^{i-1}}\\right)$ y $R_{i,j}=R_{i,j-1}+\\dfrac{R_{i,j-1}-R_{i-1,j-1}}{4^{j-1}-1}$.",
+        "Aplica Richardson a Simpson $1/3$, cuya expansión del error tiene potencias impares de $h$; $R_{i,j}=R_{i,j-1}+\\dfrac{R_{i,j-1}-R_{i-1,j-1}}{2^{j-1}-1}$.",
+        "Promedia trapecios con distintos pasos sin extrapolación: $R_{i,j}=\\dfrac{R_{i,j-1}+R_{i-1,j-1}}{2}$.",
+        "Deriva el polinomio de Newton-Gregory: $R_{i,j}=\\dfrac{4R_{i,j-1}-R_{i-1,j-1}}{3}$ para toda columna."
+      ],
+      "correcta": 0,
+      "explicacion": "El error del trapecio es $I=I(h)+a_1h^2+a_2h^4+\\cdots$; al combinar $h$ y $h/2$ se cancelan $h^2$, $h^4$, etc. La recurrencia general usa el denominador $4^{j-1}-1$."
+    },
+    {
+      "enunciado": "En el arreglo triangular superior de la tabla de Romberg, ¿cómo se interpretan $I_m$ e $I_l$ y cuáles son los órdenes por columna?",
+      "opciones": [
+        "$I_m$ es la entrada de la columna anterior situada debajo (paso más fino) e $I_l$ la de la misma fila (paso el doble de grande); las columnas son $O(h^2), O(h^4), O(h^6), O(h^8)$, las combinaciones son $\\dfrac{4I_m-I_l}{3}$, $\\dfrac{16I_m-I_l}{15}$ y $\\dfrac{64I_m-I_l}{63}$, y el llenado se hace por filas.",
+        "$I_m$ es la entrada de arriba (paso grueso) e $I_l$ la de abajo; las columnas son $O(h), O(h^2), O(h^3), O(h^4)$.",
+        "Las combinaciones son $\\dfrac{2I_m-I_l}{1}$, $\\dfrac{4I_m-I_l}{3}$ y $\\dfrac{8I_m-I_l}{7}$, con órdenes $O(h^2), O(h^3), O(h^4)$.",
+        "La tabla se llena por columnas, comenzando por las superiores; los órdenes son $O(h^4), O(h^6), O(h^8), O(h^{10})$."
+      ],
+      "correcta": 0,
+      "explicacion": "En ese arreglo (Chapra, fig. 22.3) la primera fila reúne la mejor estimación de cada orden. El algoritmo de Burden llena la tabla por filas, calculando primero la columna $1$ completa y después las columnas sucesivas."
+    },
+    {
+      "enunciado": "Para el polinomio $f(x)=0.2+25x-200x^2+675x^3-900x^4+400x^5$ en $[0,0.8]$, con valor exacto $1.640533$, ¿qué filas de la tabla de Romberg (arreglo triangular superior) son correctas?",
+      "opciones": [
+        "Fila $1$ ($n=1$): $0.172800,\\;1.367467,\\;1.640533,\\;1.640533$; fila $2$ ($n=2$): $1.068800,\\;1.623467,\\;1.640533$.",
+        "Fila $1$: $0.172800,\\;1.623467,\\;1.640533,\\;1.640533$; fila $2$: $1.068800,\\;1.367467,\\;1.640533$.",
+        "Fila $1$: $1.068800,\\;1.367467,\\;1.640533,\\;1.640533$; fila $2$: $0.172800,\\;1.623467,\\;1.640533$.",
+        "Fila $1$: $0.172800,\\;1.367467,\\;1.623467,\\;1.640533$; fila $2$: $1.068800,\\;1.484800,\\;1.640533$."
+      ],
+      "correcta": 0,
+      "explicacion": "La tabla correcta es: fila $1$ ($n=1$) $0.172800$, $1.367467$, $1.640533$, $1.640533$; fila $2$ ($n=2$) $1.068800$, $1.623467$, $1.640533$; fila $3$ ($n=4$) $1.484800$, $1.639467$; fila $4$ ($n=8$) $1.600800$."
+    },
+    {
+      "enunciado": "Sobre la regla de Simpson $1/3$, ¿cuál afirmación es correcta?",
+      "opciones": [
+        "Simple: $\\dfrac{h}{3}(f_0+4f_1+f_2)$ con $h=\\dfrac{b-a}{2}$ y error $-\\dfrac{(b-a)^5}{2880}f^{(4)}(\\xi)$; la compuesta exige $n$ par y repite los pesos $1$-$4$-$1$ ($4$ en índices impares, $2$ en pares internos).",
+        "Simple: $\\dfrac{3h}{8}(f_0+3f_1+3f_2+f_3)$ con $h=\\dfrac{b-a}{3}$; la compuesta exige $n$ múltiplo de $3$.",
+        "Simple: $\\dfrac{h}{3}(f_0+4f_1+f_2)$ con error $-\\dfrac{(b-a)^5}{6480}f^{(4)}(\\xi)$; la compuesta admite cualquier $n$.",
+        "Simple: $\\dfrac{h}{2}(f_0+f_1)$; la compuesta exige $n$ impar para que los puntos medios tengan peso $4$."
+      ],
+      "correcta": 0,
+      "explicacion": "Simpson $1/3$ integra un cuadrático con pesos $1$-$4$-$1$, es exacta hasta grado $3$ y su error es $-\\dfrac{h^5}{90}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{2880}f^{(4)}(\\xi)$. En la compuesta, $n$ debe ser par."
+    },
+    {
+      "enunciado": "¿Cuáles son la expresión, el error y la restricción correctos de la regla de los tres octavos de Simpson?",
+      "opciones": [
+        "$\\displaystyle\\int_{x_0}^{x_3} f\\,dx\\approx\\dfrac{3h}{8}[f(x_0)+3f(x_1)+3f(x_2)+f(x_3)]$, con $h=\\dfrac{b-a}{3}$, error $-\\dfrac{3h^5}{80}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{6480}f^{(4)}(\\xi)$ y $n$ múltiplo de $3$.",
+        "$\\dfrac{3h}{8}[f_0+3f_1+3f_2+f_3]$, con error $-\\dfrac{3(b-a)^5}{71680}f^{(4)}(\\xi)$ y $n$ par.",
+        "$\\dfrac{h}{3}[f_0+4f_1+f_2]$, con error $-\\dfrac{(b-a)^5}{2880}f^{(4)}(\\xi)$ y $n$ múltiplo de $3$.",
+        "$\\dfrac{3h}{8}[f_0+2f_1+2f_2+f_3]$, con error $-\\dfrac{h^5}{90}f^{(4)}(\\xi)$ y $n$ múltiplo de $3$."
+      ],
+      "correcta": 0,
+      "explicacion": "Es el polinomio cúbico con pesos $1$-$3$-$3$-$1$. El error correcto es $-\\dfrac{3h^5}{80}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{6480}f^{(4)}(\\xi)$, de orden $O(h^4)$; la expresión $-\\dfrac{3(b-a)^5}{71680}f^{(4)}(\\xi)$ es incorrecta."
+    },
+    {
+      "enunciado": "Con $5$ segmentos en $[0,0.8]$ se aplica Simpson $1/3$ a los primeros $2$ segmentos y Simpson $3/8$ a los últimos $3$. ¿Por qué se elige esa combinación y qué resultado da para el polinomio de Romberg?",
+      "opciones": [
+        "Se elige por la paridad del número de segmentos (impar y no múltiplo de $3$) para mantener $O(h^4)$; da $I=1.645077$, con error $-0.004544$ ($-0.28\\%$), porque el integrando es de grado $5$ y Simpson sólo es exacto hasta grado $3$.",
+        "Se elige porque así la combinación resulta exacta para el polinomio de grado $5$; da $I=1.640533$ con error nulo.",
+        "Se elige por exactitud polinómica: Simpson $3/8$ es exacta sólo hasta grado $2$, por eso se reserva para el final; da $I=1.645077$ con error $+0.004544$.",
+        "Se elige porque con $5$ segmentos el trapecio compuesto es de orden $O(h^4)$; da $I=1.645077$ con error $-0.004544$."
+      ],
+      "correcta": 0,
+      "explicacion": "La combinación responde a la paridad: Simpson $1/3$ necesita $n$ par y Simpson $3/8$, múltiplo de $3$. El error no se anula porque el integrando tiene grado $5$, superior al grado $3$ de exactitud de Simpson; el resultado es $1.645077$ y el error $-0.004544$ ($-0.28\\%$)."
+    },
+    {
+      "enunciado": "¿Cuál diferencia entre fórmulas cerradas y abiertas de Newton-Cotes es correcta?",
+      "opciones": [
+        "Las cerradas incluyen los extremos como nodos (trapecio, Simpson $1/3$, Simpson $3/8$, regla de Boole) y se escriben como «ancho × altura promedio»; las abiertas no usan los extremos y sirven cuando $f$ no está definida en ellos, como la regla del punto medio $\\displaystyle\\int_a^b f\\,dx\\approx(b-a)f\\!\\left(\\dfrac{a+b}{2}\\right)$.",
+        "Las cerradas no incluyen los extremos y las abiertas sí los incluyen; por eso la regla del punto medio es cerrada.",
+        "Las abiertas sólo pueden aplicarse cuando $f$ es polinómica; las cerradas exigen que $f$ no esté definida en los extremos.",
+        "Todas las fórmulas de Newton-Cotes son cerradas; la regla del punto medio pertenece a la extrapolación de Richardson."
+      ],
+      "correcta": 0,
+      "explicacion": "Las cerradas usan los extremos; las abiertas los evitan, entre ellas la del punto medio y la abierta de dos puntos con nodos en $a+\\dfrac{h}{3}$ y $b-\\dfrac{h}{3}$, con $h=\\dfrac{b-a}{3}$."
+    }
+  ]
+}

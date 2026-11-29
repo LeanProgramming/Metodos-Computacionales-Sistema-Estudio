@@ -1,0 +1,225 @@
+{
+  "unidad": 6,
+  "preguntas": [
+    {
+      "enunciado": "Para $f(x)=x^2$, con $x_0=x_n=1$ y $h=0{,}1$, calcule $f'(1)$ con la fórmula hacia adelante de tres puntos $\\dfrac{-3f_0+4f_1-f_2}{2h}$ y con la hacia atrás $\\dfrac{3f_n-4f_{n-1}+f_{n-2}}{2h}$.",
+      "opciones": [
+        "$2$ con ambas fórmulas, con error $0$ frente a $f'(1)=2$",
+        "$2{,}1$ con ambas fórmulas",
+        "Adelante $2$ y atrás $2{,}1$",
+        "Adelante $1{,}9$ y atrás $2$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con $h=0{,}1$: $f(0{,}8)=0{,}64$, $f(0{,}9)=0{,}81$, $f(1)=1$, $f(1{,}1)=1{,}21$ y $f(1{,}2)=1{,}44$. Adelante: $\\dfrac{-3(1)+4(1{,}21)-1{,}44}{2(0{,}1)}=\\dfrac{-3+4{,}84-1{,}44}{0{,}2}=\\dfrac{0{,}4}{0{,}2}=2$. Atrás: $\\dfrac{3(1)-4(0{,}81)+0{,}64}{0{,}2}=\\dfrac{3-3{,}24+0{,}64}{0{,}2}=\\dfrac{0{,}4}{0{,}2}=2$. Como $f'(x)=2x$, en $x=1$ el valor exacto es $2$: ambas son exactas para polinomios de grado $\\le 2$."
+    },
+    {
+      "enunciado": "Para $f(x)=x^2$ en $x_i=1$ con $h=0{,}1$, aplique la diferencia centrada de tres puntos $\\dfrac{f_{i+1}-f_{i-1}}{2h}$ y determine su error.",
+      "opciones": [
+        "$2$, con error $0$ porque $f^{(3)}(\\xi)=0$",
+        "$2{,}1$, con error $0{,}1$",
+        "$1{,}9$, con error $-0{,}1$",
+        "$2{,}005$, con error $0{,}005$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los valores son $f(0{,}9)=0{,}81$, $f(1{,}1)=1{,}21$. Entonces $f'(1)\\approx\\dfrac{1{,}21-0{,}81}{2(0{,}1)}=\\dfrac{0{,}4}{0{,}2}=2$. El término de error es $-\\dfrac{h^2}{6}f^{(3)}(\\xi)$; como $f$ es cuadrática, $f^{(3)}(\\xi)=0$ y el resultado coincide con $f'(1)=2$."
+    },
+    {
+      "enunciado": "Use la diferencia centrada de cinco puntos $\\dfrac{f_{i-2}-8f_{i-1}+8f_{i+1}-f_{i+2}}{12h}$ para derivar $f(x)=x^2$ en $x_i=1$ con $h=0{,}1$. ¿Qué obtiene?",
+      "opciones": [
+        "$2$, con error $0$",
+        "$2{,}4$ (se omitió dividir por $12h$)",
+        "$1{,}92$, con error $-0{,}08$",
+        "$2{,}08$, con error $0{,}08$"
+      ],
+      "correcta": 0,
+      "explicacion": "Se necesitan $f(0{,}8)=0{,}64$, $f(0{,}9)=0{,}81$, $f(1{,}1)=1{,}21$ y $f(1{,}2)=1{,}44$. El numerador es $0{,}64-8(0{,}81)+8(1{,}21)-1{,}44=0{,}64-6{,}48+9{,}68-1{,}44=2{,}4$. Como $12h=1{,}2$, resulta $\\dfrac{2{,}4}{1{,}2}=2$. El error $\\dfrac{h^4}{30}f^{(5)}(\\xi)$ es $0$ porque $f^{(5)}(\\xi)=0$."
+    },
+    {
+      "enunciado": "Calcule $f''(1)$ para $f(x)=x^2$ con la segunda derivada centrada $\\dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}$, usando $h=0{,}1$.",
+      "opciones": [
+        "$2$, igual a $f''(x)=2$",
+        "$0{,}02$, porque solo se calculó el numerador",
+        "$20$, por usar $h$ en lugar de $h^2$",
+        "$1{,}98$, con error $-0{,}02$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con $f(0{,}9)=0{,}81$, $f(1)=1$ y $f(1{,}1)=1{,}21$: $f''(1)\\approx\\dfrac{1{,}21-2(1)+0{,}81}{(0{,}1)^2}=\\dfrac{0{,}02}{0{,}01}=2$. El error $-\\dfrac{h^2}{12}f^{(4)}(\\xi)$ es nulo porque $f^{(4)}(\\xi)=0$; coincide con $f''(x)=2$."
+    },
+    {
+      "enunciado": "Con $f(x)=\\ln x$, $x_0=1{,}8$ y $h=0{,}1$, calcule $f'(1{,}8)$ mediante diferencia hacia adelante de tres puntos, centrada de tres puntos y centrada de cinco puntos.",
+      "opciones": [
+        "$0{,}554542$; $0{,}556128$; $0{,}555551$",
+        "$0{,}556128$; $0{,}554542$; $0{,}555551$",
+        "$0{,}555551$; $0{,}556128$; $0{,}554542$",
+        "$0{,}554542$; $0{,}555551$; $0{,}556128$"
+      ],
+      "correcta": 0,
+      "explicacion": "Valores: $f(1{,}6)=0{,}47000363$, $f(1{,}7)=0{,}53062825$, $f(1{,}8)=0{,}58778666$, $f(1{,}9)=0{,}64185389$, $f(2{,}0)=0{,}69314718$. Adelante: $\\dfrac{-3(0{,}58778666)+4(0{,}64185389)-0{,}69314718}{0{,}2}=\\dfrac{0{,}11090837}{0{,}2}=0{,}554542$. Centrada: $\\dfrac{0{,}64185389-0{,}53062825}{0{,}2}=\\dfrac{0{,}11122564}{0{,}2}=0{,}556128$. Cinco puntos: $\\dfrac{0{,}47000363-8(0{,}53062825)+8(0{,}64185389)-0{,}69314718}{1{,}2}=\\dfrac{0{,}66666157}{1{,}2}=0{,}555551$. El valor exacto es $1/1{,}8=0{,}555556$: la centrada de cinco puntos es la más precisa."
+    },
+    {
+      "enunciado": "Aproxime $\\cos 0$ derivando $\\sin x$ en $x=0$ con la diferencia centrada y $h=0{,}1$. Compare el error con la cota $|E|\\le \\dfrac{h^2}{6}\\max|f^{(3)}(\\xi)|$.",
+      "opciones": [
+        "$0{,}9983342$; error $-0{,}0016658$, dentro de la cota $1{,}6667\\times10^{-3}$",
+        "$1$; error $0$, porque la centrada siempre es exacta",
+        "$0{,}9983342$; error $0{,}0016658$, fuera de la cota",
+        "$0{,}99$; error $-0{,}01$, fuera de la cota"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\dfrac{\\sin(0{,}1)-\\sin(-0{,}1)}{2h}=\\dfrac{0{,}09983342-(-0{,}09983342)}{0{,}2}=\\dfrac{0{,}19966683}{0{,}2}=0{,}99833417$. El valor exacto es $\\cos 0=1$, luego el error es $0{,}99833417-1=-0{,}00166583$. Como $f^{(3)}(x)=-\\cos x$ y $|f^{(3)}|\\le 1$, la cota es $\\dfrac{(0{,}1)^2}{6}=1{,}6667\\times10^{-3}$; se cumple $|-0{,}00166583|<1{,}6667\\times10^{-3}$."
+    },
+    {
+      "enunciado": "En el ejemplo $23{,}2$ se conocen $D(0{,}5)=-1{,}0$ y $D(0{,}25)=-0{,}934375$ para estimar $f'(0{,}5)$. Aplique extrapolación de Richardson y calcule el error frente al valor verdadero $-0{,}9125$.",
+      "opciones": [
+        "$-0{,}9125$; error $0$",
+        "$-0{,}945833$; error $-0{,}033333$",
+        "$-0{,}9125$; error $0{,}004$",
+        "$-0{,}934375$; error $-0{,}021875$"
+      ],
+      "correcta": 0,
+      "explicacion": "La fórmula es $D_{\\text{mej}}=\\dfrac{4D(h/2)-D(h)}{3}=\\dfrac{4(-0{,}934375)-(-1{,}0)}{3}=\\dfrac{-3{,}7375+1{,}0}{3}=\\dfrac{-2{,}7375}{3}=-0{,}9125$. Coincide exactamente con el valor verdadero $-0{,}9125$, luego el error es $0$: Richardson cancela el término $O(h^2)$ y eleva el orden a $O(h^4)$."
+    },
+    {
+      "enunciado": "Para $f(x)=x^3$ en $x=1$, la diferencia centrada da $D(0{,}5)=3{,}25$ y $D(0{,}25)=3{,}0625$. ¿Qué estimación da Richardson y cuál es su error respecto de $f'(1)$?",
+      "opciones": [
+        "$3$, con error $0$",
+        "$3{,}0625$, con error $0{,}0625$",
+        "$3{,}041667$, con error $0{,}041667$",
+        "$3{,}125$, con error $0{,}125$"
+      ],
+      "correcta": 0,
+      "explicacion": "$D_{\\text{mej}}=\\dfrac{4(3{,}0625)-3{,}25}{3}=\\dfrac{12{,}25-3{,}25}{3}=\\dfrac{9}{3}=3$. Como $f'(x)=3x^2$, se tiene $f'(1)=3$ y el error es $0$. Comprobación: $\\dfrac{(1+h)^3-(1-h)^3}{2h}=\\dfrac{6h+2h^3}{2h}=3+h^2$, de modo que Richardson cancela exactamente el término $h^2$."
+    },
+    {
+      "enunciado": "Para $f(x)=0{,}2+25x-200x^2+675x^3-900x^4+400x^5$ en $[0,0{,}8]$, calcule la integral con el trapecio simple y su error frente a $I_{\\text{exacta}}=1{,}640533$.",
+      "opciones": [
+        "$0{,}172800$; error $1{,}467733$",
+        "$0{,}172800$; error $-1{,}467733$",
+        "$0{,}432$; error $1{,}208533$",
+        "$1{,}640533$; error $0$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los extremos son $f(0)=0{,}2$ y $f(0{,}8)=0{,}232$, con $h=b-a=0{,}8$. Entonces $T=\\dfrac{0{,}8}{2}(0{,}2+0{,}232)=0{,}4(0{,}432)=0{,}172800$. El error es $E_t=1{,}640533-0{,}172800=1{,}467733$ (subestima, error relativo $\\approx 89{,}5\\%$), congruente con una regla exacta solo para polinomios de grado $\\le 1$."
+    },
+    {
+      "enunciado": "Con el mismo polinomio, calcule el trapecio compuesto de $n=4$ ($h=0{,}2$) y su error. Datos: $f(0)=0{,}2$, $f(0{,}2)=1{,}288$, $f(0{,}4)=2{,}456$, $f(0{,}6)=3{,}464$ y $f(0{,}8)=0{,}232$.",
+      "opciones": [
+        "$1{,}484800$; error $0{,}155733$",
+        "$1{,}484800$; error $-0{,}155733$",
+        "$1{,}068800$; error $0{,}571733$",
+        "$1{,}640533$; error $0$"
+      ],
+      "correcta": 0,
+      "explicacion": "$T=\\dfrac{h}{2}\\left[f(x_0)+2\\sum_{j=1}^{n-1}f(x_j)+f(x_n)\\right]=\\dfrac{0{,}2}{2}[0{,}2+2(1{,}288+2{,}456+3{,}464)+0{,}232]$. Como $1{,}288+2{,}456+3{,}464=7{,}208$, resulta $T=0{,}1(0{,}432+14{,}416)=0{,}1(14{,}848)=1{,}484800$. El error es $1{,}640533-1{,}484800=0{,}155733$. Al duplicar a $n=8$ se obtiene $1{,}600800$ y el error baja a $0{,}039733$ (factor $\\approx 3{,}92$), como corresponde a $O(h^2)$."
+    },
+    {
+      "enunciado": "En la tabla de Romberg del polinomio anterior, la primera columna da $T(h)=0{,}172800$ y $T(h/2)=1{,}068800$. Calcule $R_{2,2}$.",
+      "opciones": [
+        "$1{,}367467$",
+        "$1{,}068800$",
+        "$1{,}623467$",
+        "$0{,}620800$"
+      ],
+      "correcta": 0,
+      "explicacion": "$R_{2,2}=R_{2,1}+\\dfrac{R_{2,1}-R_{1,1}}{4^{1}-1}=\\dfrac{4T(h/2)-T(h)}{3}=\\dfrac{4(1{,}0688)-0{,}1728}{3}=\\dfrac{4{,}2752-0{,}1728}{3}=\\dfrac{4{,}1024}{3}=1{,}3674667\\ldots\\approx1{,}367467$. Esta combinación cancela el término principal $O(h^2)$ del trapecio."
+    },
+    {
+      "enunciado": "Continúe la tabla de Romberg: con $R_{2,2}=1{,}3674667$, $R_{3,2}=1{,}6234667$ y $R_{4,2}=1{,}6394667$, calcule $R_{2,3}$ y $R_{3,3}$ (columna $O(h^6)$).",
+      "opciones": [
+        "$1{,}640533$ en ambos casos",
+        "$1{,}640533$ y $1{,}639467$",
+        "$1{,}623467$ y $1{,}640533$",
+        "$1{,}367467$ y $1{,}623467$"
+      ],
+      "correcta": 0,
+      "explicacion": "$R_{2,3}=\\dfrac{16R_{3,2}-R_{2,2}}{15}=\\dfrac{16(1{,}6234667)-1{,}3674667}{15}=\\dfrac{25{,}9754672-1{,}3674667}{15}=\\dfrac{24{,}6080005}{15}\\approx1{,}640533$. Análogamente, $R_{3,3}=\\dfrac{16(1{,}6394667)-1{,}6234667}{15}=\\dfrac{26{,}2314672-1{,}6234667}{15}=\\dfrac{24{,}6080005}{15}\\approx1{,}640533$. La columna $O(h^6)$ ya alcanza el valor exacto $1{,}640533$ y la combinación $\\dfrac{64I_m-I_l}{63}$ lo conserva en $O(h^8)$."
+    },
+    {
+      "enunciado": "Aplique Simpson $1/3$ compuesta con $n=4$ ($h=0{,}2$) al polinomio de Romberg y calcule el error porcentual frente a $1{,}640533$.",
+      "opciones": [
+        "$1{,}623467$; $e_t\\approx1{,}04\\%$",
+        "$1{,}484800$; $e_t\\approx9{,}5\\%$",
+        "$1{,}640533$; $e_t=0$",
+        "$1{,}600800$; $e_t\\approx2{,}42\\%$"
+      ],
+      "correcta": 0,
+      "explicacion": "$I\\approx\\dfrac{0{,}2}{3}[f(0)+4(f(0{,}2)+f(0{,}6))+2f(0{,}4)+f(0{,}8)]=\\dfrac{1}{15}[0{,}2+4(1{,}288+3{,}464)+2(2{,}456)+0{,}232]$. El corchete vale $0{,}432+19{,}008+4{,}912=24{,}352$, luego $I=\\dfrac{24{,}352}{15}=1{,}623467$. El error absoluto es $1{,}640533-1{,}623467=0{,}017066$ y el relativo es $\\dfrac{0{,}017066}{1{,}640533}\\times100\\%\\approx1{,}04\\%$."
+    },
+    {
+      "enunciado": "Aproxime $\\int_0^{\\pi/2}\\sin x\\,dx$ con Simpson $1/3$ compuesta de $n=4$ y estime la cota $|E|\\le\\dfrac{(b-a)^5}{2880}\\max|f^{(4)}(\\xi)|$.",
+      "opciones": [
+        "$1{,}0001346$; error $I_{\\text{aprox}}-I_{\\text{exacta}}=1{,}3458\\times10^{-4}$, dentro de la cota $3{,}3205\\times10^{-3}$",
+        "$1$; error $0$, con cota $0$",
+        "$1{,}0022799$; error $2{,}28\\times10^{-3}$, dentro de la cota",
+        "$1{,}0001346$; error $-1{,}3458\\times10^{-4}$, fuera de la cota"
+      ],
+      "correcta": 0,
+      "explicacion": "Con $h=\\dfrac{\\pi}{8}$, los nodos son $0$, $\\dfrac{\\pi}{8}$, $\\dfrac{\\pi}{4}$, $\\dfrac{3\\pi}{8}$, $\\dfrac{\\pi}{2}$, con $\\sin\\left(\\dfrac{\\pi}{8}\\right)=0{,}3826834$, $\\sin\\left(\\dfrac{\\pi}{4}\\right)=0{,}7071068$ y $\\sin\\left(\\dfrac{3\\pi}{8}\\right)=0{,}9238795$. Entonces $I=\\dfrac{\\pi/8}{3}[0+4(0{,}3826834+0{,}9238795)+2(0{,}7071068)+1]=1{,}0001346$. Como $I_{\\text{exacta}}=1$, el error es $+1{,}3458\\times10^{-4}$. Como $f^{(4)}=\\sin x$ y $|f^{(4)}|\\le1$, la cota es $\\dfrac{(\\pi/2)^5}{2880}=\\dfrac{9{,}563115}{2880}=3{,}3205\\times10^{-3}$, mayor que el error real."
+    },
+    {
+      "enunciado": "Calcule $\\int_0^1 x^2\\,dx$ con el trapecio simple y verifique la cota $E_t=-\\dfrac{(b-a)^3}{12}f''(\\xi)$ sabiendo que $f''=2$.",
+      "opciones": [
+        "$0{,}5$; error $-\\dfrac{1}{6}$, igual a la cota $-\\dfrac{1}{6}$",
+        "$0{,}5$; error $\\dfrac{1}{6}$",
+        "$0{,}25$; error $-\\dfrac{1}{12}$",
+        "$\\dfrac{1}{3}$; error $0$"
+      ],
+      "correcta": 0,
+      "explicacion": "$T=\\dfrac{b-a}{2}[f(0)+f(1)]=\\dfrac{1}{2}(0+1)=0{,}5$. El valor exacto es $\\displaystyle\\int_0^1x^2\\,dx=\\left.\\dfrac{x^3}{3}\\right|_0^1=\\dfrac{1}{3}$, por lo que $E_t=\\dfrac{1}{3}-\\dfrac{1}{2}=-\\dfrac{1}{6}$. La cota da $-\\dfrac{(1-0)^3}{12}(2)=-\\dfrac{1}{6}$: coincide porque $f''$ es constante."
+    },
+    {
+      "enunciado": "Aplique la regla abierta del punto medio $\\displaystyle\\int_a^b f(x)\\,dx\\approx(b-a)f\\!\\left(\\dfrac{a+b}{2}\\right)$ a $\\int_0^1 x^2\\,dx$ y calcule su error.",
+      "opciones": [
+        "$0{,}25$; error $\\dfrac{1}{12}\\approx0{,}083333$",
+        "$0{,}5$; error $-\\dfrac{1}{6}$",
+        "$0{,}25$; error $-\\dfrac{1}{12}$",
+        "$\\dfrac{1}{3}$; error $0$"
+      ],
+      "correcta": 0,
+      "explicacion": "El punto medio es $\\dfrac{0+1}{2}=0{,}5$ y $f(0{,}5)=(0{,}5)^2=0{,}25$, con $b-a=1$; por tanto $I\\approx1(0{,}25)=0{,}25$. Como $I_{\\text{exacta}}=\\dfrac{1}{3}$, el error $I_{\\text{exacta}}-I_{\\text{aprox}}=\\dfrac{1}{3}-\\dfrac{1}{4}=\\dfrac{1}{12}\\approx0{,}083333$. La regla no usa los extremos, pero para esta función subestima la integral."
+    },
+    {
+      "enunciado": "Calcule $\\int_0^3 x^3\\,dx$ con Simpson $3/8$ simple ($h=1$, nodos $0$, $1$, $2$, $3$) y determine su error.",
+      "opciones": [
+        "$20{,}25$; error $0$ porque $f^{(4)}(\\xi)=0$",
+        "$20{,}25$; error $0{,}75$",
+        "$18$; error $2{,}25$",
+        "$20$; error $0{,}25$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con pesos $1-3-3-1$: $I\\approx\\dfrac{3h}{8}[f(0)+3f(1)+3f(2)+f(3)]=\\dfrac{3}{8}[0+3(1)+3(8)+27]=\\dfrac{3(54)}{8}=20{,}25$. El valor exacto es $\\dfrac{3^4}{4}=\\dfrac{81}{4}=20{,}25$. El término de error $-\\dfrac{3h^5}{80}f^{(4)}(\\xi)$ se anula porque $f^{(4)}(\\xi)=0$: la regla es exacta para polinomios de grado $\\le3$."
+    },
+    {
+      "enunciado": "Para $\\int_0^{\\pi/2}\\sin x\\,dx$ con Simpson $3/8$ de $n=3$ ($h=\\dfrac{\\pi}{6}$), ¿cuál es la expresión correcta del error y su cota numérica?",
+      "opciones": [
+        "$|E|\\le\\dfrac{3h^5}{80}=\\dfrac{(b-a)^5}{6480}\\approx1{,}476\\times10^{-3}$",
+        "$|E|\\le\\dfrac{(b-a)^5}{12960}\\approx7{,}38\\times10^{-4}$",
+        "$|E|\\le\\dfrac{(b-a)^5}{2880}\\approx3{,}321\\times10^{-3}$",
+        "$|E|\\le\\dfrac{h^5}{90}\\approx4{,}37\\times10^{-4}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Como $h=\\dfrac{b-a}{3}$, se tiene $-\\dfrac{3h^5}{80}f^{(4)}(\\xi)=-\\dfrac{3((b-a)/3)^5}{80}f^{(4)}(\\xi)=-\\dfrac{(b-a)^5}{6480}f^{(4)}(\\xi)$: el denominador correcto es $6480$, no $12960$. Con $f^{(4)}=\\sin x$ y $|f^{(4)}|\\le1$, la cota es $\\dfrac{(\\pi/2)^5}{6480}=\\dfrac{9{,}563115}{6480}\\approx1{,}476\\times10^{-3}$, igual a $\\dfrac{3(\\pi/6)^5}{80}$. La expresión $\\dfrac{(b-a)^5}{2880}$ corresponde a Simpson $1/3$."
+    },
+    {
+      "enunciado": "En el ejemplo $21{,}6$, el polinomio de Romberg se integra en $[0,0{,}8]$ con $5$ segmentos ($h=0{,}16$). Los valores son $f(0)=0{,}2$, $f(0{,}16)=1{,}296919$, $f(0{,}32)=1{,}743393$, $f(0{,}48)=3{,}186015$, $f(0{,}64)=3{,}181929$ y $f(0{,}8)=0{,}232$. Aplique Simpson $1/3$ a los primeros $2$ segmentos y $3/8$ a los últimos $3$, y calcule el error frente a $1{,}640533$.",
+      "opciones": [
+        "$I=1{,}645077$; $E_t=-0{,}004544$ ($-0{,}28\\%$)",
+        "$I=1{,}645077$; $E_t=+0{,}004544$ ($+0{,}28\\%$)",
+        "$I=1{,}640533$; $E_t=0$",
+        "$I=1{,}623467$; $E_t=0{,}017066$"
+      ],
+      "correcta": 0,
+      "explicacion": "Para los dos primeros segmentos, el ancho es $2h=0{,}32$: $I_{1/3}=0{,}32\\cdot\\dfrac{0{,}2+4(1{,}296919)+1{,}743393}{6}=0{,}32\\cdot\\dfrac{7{,}131069}{6}=0{,}3803237$. Para los últimos tres, el ancho es $3h=0{,}48$: $I_{3/8}=0{,}48\\cdot\\dfrac{1{,}743393+3(3{,}186015+3{,}181929)+0{,}232}{8}=0{,}48\\cdot\\dfrac{21{,}079225}{8}=1{,}264754$. Entonces $I=0{,}3803237+1{,}264754=1{,}645077$ y $E_t=1{,}640533-1{,}645077=-0{,}004544$, es decir $\\dfrac{-0{,}004544}{1{,}640533}\\times100\\%\\approx-0{,}28\\%$. No es exacto: el integrando es de grado $5$ y Simpson es exacta solo hasta grado $3$."
+    },
+    {
+      "enunciado": "En diferenciación centrada, modele el error total como $|E|\\approx\\dfrac{h^2}{6}|f^{(3)}(\\xi)|+\\dfrac{\\varepsilon}{h}$. Si $|f^{(3)}|\\approx1$ y $\\varepsilon=10^{-8}$, estime el paso que equilibra ambos términos y diga qué sucede si $h$ se reduce más.",
+      "opciones": [
+        "$h\\approx3{,}9\\times10^{-3}$; por debajo domina el error de redondeo",
+        "$h\\approx10^{-8}$; por debajo domina el error de truncamiento",
+        "$h\\approx3{,}9\\times10^{-2}$; el error sigue disminuyendo indefinidamente",
+        "$h\\approx6\\times10^{-8}$; el error de redondeo desaparece"
+      ],
+      "correcta": 0,
+      "explicacion": "Igualando los dos términos: $\\dfrac{h^2}{6}=\\dfrac{10^{-8}}{h}$, de donde $h^3=6\\times10^{-8}$ y $h=\\sqrt[3]{6\\times10^{-8}}\\approx3{,}915\\times10^{-3}$. Para $h$ mayor domina el truncamiento $O(h^2)$; para $h$ menor, la amplificación $\\varepsilon/h$ del error de redondeo domina y la aproximación empeora por cancelación catastrófica. Por eso existe un $h$ óptimo."
+    }
+  ]
+}

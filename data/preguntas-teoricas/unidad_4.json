@@ -1,0 +1,224 @@
+﻿{
+  "preguntas": [
+    {
+      "enunciado": "¿Cuándo un sistema lineal $Ax = b$ se clasifica como no homogéneo?",
+      "opciones": [
+        "Cuando al menos uno de los términos independientes del vector $b$ es no nulo",
+        "Cuando todos los elementos de la matriz $A$ son distintos de cero",
+        "Cuando el número de ecuaciones es mayor que el de incógnitas",
+        "Cuando la matriz $A$ es simétrica y definida positiva"
+      ],
+      "correcta": 0,
+      "explicacion": "Un sistema es no homogéneo si $b \\ne 0$, es decir, si algún término independiente es distinto de cero. Si todos fueran nulos, sería homogéneo."
+    },
+    {
+      "enunciado": "Según el Teorema de Rouché-Frobenius, ¿qué condición indica que un sistema es incompatible?",
+      "opciones": [
+        "Que el rango de $A$ sea menor que el rango de la matriz ampliada $[A|b]$",
+        "Que el rango de $A$ sea igual al rango de $[A|b]$ e igual al número de incógnitas",
+        "Que el rango de $A$ sea igual al rango de $[A|b]$ pero menor que el número de incógnitas",
+        "Que el determinante de $A$ sea distinto de cero"
+      ],
+      "correcta": 0,
+      "explicacion": "Si $r = \\text{rg}(A) < r' = \\text{rg}([A|b])$, aparece una contradicción del tipo $0 = c \\ne 0$ y el sistema no tiene solución."
+    },
+    {
+      "enunciado": "En un sistema compatible indeterminado con $m$ incógnitas y rango común $r = r' < m$, ¿cuántos grados de libertad posee la solución?",
+      "opciones": [
+        "$m - r$ grados de libertad",
+        "$r - m$ grados de libertad",
+        "$m + r$ grados de libertad",
+        "Ninguno, la solución es única"
+      ],
+      "correcta": 0,
+      "explicacion": "El conjunto solución es un subespacio afín de dimensión $m - r$; se eligen $m - r$ variables libres y las restantes quedan determinadas."
+    },
+    {
+      "enunciado": "¿Cuál es la principal diferencia entre los métodos directos y los iterativos para resolver sistemas lineales?",
+      "opciones": [
+        "Los directos terminan en un número finito y preestablecido de pasos; los iterativos generan una sucesión que converge asintóticamente a la solución",
+        "Los directos solo funcionan con matrices ralas y los iterativos con matrices densas",
+        "Los directos no cometen errores de redondeo y los iterativos sí",
+        "Los iterativos siempre requieren más memoria que los directos"
+      ],
+      "correcta": 0,
+      "explicacion": "Los métodos directos (Gauss, LU) realizan un número finito de operaciones; los iterativos (Jacobi, Gauss-Seidel) construyen aproximaciones sucesivas hasta cumplir una tolerancia."
+    },
+    {
+      "enunciado": "¿Qué describe el número de condición de una matriz $\\text{cond}(A) = \\|A\\| \\cdot \\|A^{-1}\\|$?",
+      "opciones": [
+        "La sensibilidad del sistema frente a pequeñas perturbaciones en los datos; valores muy grandes indican mal condicionamiento",
+        "La cantidad de operaciones necesarias para invertir la matriz",
+        "El número de autovalores reales que posee la matriz",
+        "La cantidad de pivotes nulos que aparecen en la eliminación"
+      ],
+      "correcta": 0,
+      "explicacion": "Un $\\text{cond}(A) \\gg 1$ indica que pequeñas variaciones en $b$ o errores de redondeo pueden alterar drásticamente la solución."
+    },
+    {
+      "enunciado": "En la eliminación de Gauss, ¿qué representa el multiplicador $m_{ik}$?",
+      "opciones": [
+        "El cociente $a_{ik}^{(k)} / a_{kk}^{(k)}$ usado para anular el coeficiente subdiagonal de la fila $i$",
+        "El término independiente de la fila $i$ luego de la triangulación",
+        "El autovalor asociado a la fila $k$ de la matriz",
+        "El determinante de la submatriz de orden $k$"
+      ],
+      "correcta": 0,
+      "explicacion": "El multiplicador gaussiano $m_{ik} = a_{ik}/a_{kk}$ se usa en $R_i \\leftarrow R_i - m_{ik} R_k$ para anular los elementos por debajo del pivote."
+    },
+    {
+      "enunciado": "¿Cuál es el costo computacional dominante de la eliminación de Gauss y de la sustitución regresiva, respectivamente?",
+      "opciones": [
+        "Eliminación $O(n^3)$ (aproximadamente $2n^3/3$ flops) y sustitución $O(n^2)$",
+        "Eliminación $O(n^2)$ y sustitución $O(n^3)$",
+        "Ambas fases son $O(n^3)$ con el mismo coeficiente",
+        "Eliminación $O(n)$ y sustitución $O(n^2)$"
+      ],
+      "correcta": 0,
+      "explicacion": "La triangulación domina con $\\approx 2n^3/3$ flops, mientras la sustitución regresiva requiere $\\approx n^2$ flops."
+    },
+    {
+      "enunciado": "¿Por qué es importante aplicar pivoteo parcial en la eliminación de Gauss?",
+      "opciones": [
+        "Porque elige como pivote el mayor valor absoluto de la columna, logrando $|m_{ik}| \\le 1$ y evitando divisiones por cero y cancelaciones catastróficas",
+        "Porque reduce el costo computacional de $O(n^3)$ a $O(n^2)$",
+        "Porque convierte la matriz en simétrica y definida positiva",
+        "Porque elimina por completo el error de redondeo"
+      ],
+      "correcta": 0,
+      "explicacion": "El pivoteo parcial intercambia filas para usar el mayor $|a_{ik}|$, limitando los multiplicadores a $|m_{ik}| \\le 1$ y controlando la propagación del error."
+    },
+    {
+      "enunciado": "¿Qué diferencia operativa existe entre Gauss-Jordan y la eliminación de Gauss simple?",
+      "opciones": [
+        "Gauss-Jordan normaliza la fila pivote y elimina tanto por encima como por debajo de la diagonal, obteniendo directamente la matriz identidad sin sustitución regresiva",
+        "Gauss-Jordan solo elimina por debajo de la diagonal y luego requiere sustitución regresiva",
+        "Gauss-Jordan no admite pivoteo parcial en ningún caso",
+        "Gauss-Jordan solo se aplica a matrices simétricas"
+      ],
+      "correcta": 0,
+      "explicacion": "Gauss-Jordan reduce $[A|b]$ a $[I|x]$, eliminando la necesidad de la sustitución regresiva, a cambio de un mayor costo operativo."
+    },
+    {
+      "enunciado": "¿Cuál es la ventaja principal de la descomposición LU frente a resolver con Gauss cada vez?",
+      "opciones": [
+        "Factorizar $A = LU$ una sola vez permite resolver múltiples sistemas con distintos vectores $b$ en $O(n^2)$ cada uno",
+        "La factorización LU no requiere pivoteo en ningún caso",
+        "LU produce directamente los autovalores de la matriz",
+        "LU siempre es más económica que Gauss incluso para un único vector $b$"
+      ],
+      "correcta": 0,
+      "explicacion": "El costo $O(n^3)$ se paga una sola vez al factorizar; para cada nuevo $b$ se resuelven $Ly = b$ y $Ux = y$ en $O(n^2)$."
+    },
+    {
+      "enunciado": "En la factorización de Doolittle, ¿qué condición se impone sobre la matriz $L$?",
+      "opciones": [
+        "Que su diagonal sea unitaria, $l_{ii} = 1$",
+        "Que su diagonal sea nula",
+        "Que sea simétrica, $L = L^T$",
+        "Que su determinante sea igual a $n$"
+      ],
+      "correcta": 0,
+      "explicacion": "Doolittle fija $l_{ii} = 1$; los elementos subdiagonales de $L$ coinciden con los multiplicadores de Gauss."
+    },
+    {
+      "enunciado": "¿A qué tipo de matrices se aplica la factorización de Cholesky $A = LL^T$?",
+      "opciones": [
+        "A matrices simétricas y definidas positivas",
+        "A cualquier matriz cuadrada con determinante no nulo",
+        "Únicamente a matrices triangulares superiores",
+        "Solo a matrices con autovalores complejos"
+      ],
+      "correcta": 0,
+      "explicacion": "Cholesky exige $A = A^T$ y $x^T A x > 0$ para todo $x \\ne 0$; en ese caso es incondicionalmente estable y ahorra memoria."
+    },
+    {
+      "enunciado": "En el método de Jacobi, ¿qué valores utiliza $x_i^{(k+1)}$ para calcularse?",
+      "opciones": [
+        "Únicamente los valores de la iteración anterior $x^{(k)}$",
+        "Los valores ya actualizados de la misma iteración $x^{(k+1)}$",
+        "Los valores de la solución exacta",
+        "Los autovalores de la matriz $A$"
+      ],
+      "correcta": 0,
+      "explicacion": "Jacobi es un esquema desacoplado: todas las componentes nuevas se calculan solo con las componentes viejas, lo que facilita la paralelización."
+    },
+    {
+      "enunciado": "¿Qué ventaja computacional ofrece Gauss-Seidel frente a Jacobi?",
+      "opciones": [
+        "Reutiliza inmediatamente los valores recién calculados, requiere un solo vector en memoria y converge típicamente al doble de velocidad",
+        "Requiere dos vectores en memoria y es más paralelizable",
+        "No necesita verificar ninguna condición de convergencia",
+        "Solo funciona con matrices no cuadradas"
+      ],
+      "correcta": 0,
+      "explicacion": "Gauss-Seidel sobreescribe cada componente apenas la calcula; por el Teorema de Stein-Rosenberg, bajo ciertas condiciones $\\rho(T_{GS}) \\approx [\\rho(T_J)]^2$."
+    },
+    {
+      "enunciado": "¿Cuál es una condición suficiente para garantizar la convergencia de Jacobi y Gauss-Seidel desde cualquier vector inicial?",
+      "opciones": [
+        "Que la matriz sea estrictamente diagonalmente dominante por renglones",
+        "Que la matriz tenga determinante nulo",
+        "Que todos los elementos de la matriz sean positivos",
+        "Que el número de incógnitas sea mayor que $100$"
+      ],
+      "correcta": 0,
+      "explicacion": "Si $|a_{ii}| > \\sum_{j \\ne i} |a_{ij}|$ para todo $i$, ambos métodos convergen para cualquier $x^{(0)}$."
+    },
+    {
+      "enunciado": "¿Qué condición necesaria y suficiente garantiza la convergencia de un método iterativo estacionario con matriz de iteración $T$?",
+      "opciones": [
+        "Que el radio espectral cumpla $\\rho(T) < 1$",
+        "Que la traza de $T$ sea igual a cero",
+        "Que $T$ sea simétrica",
+        "Que el determinante de $T$ sea mayor que $1$"
+      ],
+      "correcta": 0,
+      "explicacion": "La sucesión $x^{(k+1)} = T x^{(k)} + c$ converge si y solo si todos los autovalores de $T$ tienen módulo menor que $1$."
+    },
+    {
+      "enunciado": "En un sistema homogéneo $Ax = 0$, ¿cuándo existen soluciones no triviales ($x \\ne 0$)?",
+      "opciones": [
+        "Cuando $\\det(A) = 0$, es decir, cuando el rango $r < n$",
+        "Cuando $\\det(A) \\ne 0$",
+        "Siempre, independientemente de $A$",
+        "Solo cuando $A$ es la matriz identidad"
+      ],
+      "correcta": 0,
+      "explicacion": "El sistema homogéneo siempre admite la solución trivial; hay soluciones no triviales si y solo si la matriz es singular ($r < n$), con $\\dim(\\ker(A)) = n - r$."
+    },
+    {
+      "enunciado": "¿Qué relación cumplen la traza y el determinante con los autovalores de una matriz?",
+      "opciones": [
+        "La suma de los autovalores es la traza y el producto es el determinante",
+        "La suma de los autovalores es el determinante y el producto es la traza",
+        "Ambos son siempre iguales a la unidad",
+        "No existe ninguna relación algebraica entre ellos"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\sum_i \\lambda_i = \\text{tr}(A)$ y $\\prod_i \\lambda_i = \\det(A)$."
+    },
+    {
+      "enunciado": "¿Qué afirma el Teorema de los Círculos de Gershgorin?",
+      "opciones": [
+        "Que todos los autovalores de $A$ están contenidos en la unión de discos centrados en $a_{ii}$ con radios iguales a la suma de los módulos de los elementos fuera de la diagonal de cada fila",
+        "Que todos los autovalores son reales y positivos",
+        "Que la matriz es diagonalizable ortogonalmente",
+        "Que el radio espectral es siempre menor que la traza"
+      ],
+      "correcta": 0,
+      "explicacion": "Cada círculo $R_i = \\{z : |z - a_{ii}| \\le \\sum_{j \\ne i} |a_{ij}|\\}$ acota la ubicación de los autovalores en el plano complejo."
+    },
+    {
+      "enunciado": "En el algoritmo de Faddeev-Leverrier, ¿qué verificación garantiza el Teorema de Cayley-Hamilton?",
+      "opciones": [
+        "Que en el último paso se cumpla $B_n - b_n I = 0$ (matriz nula)",
+        "Que $B_1 = I$",
+        "Que todos los coeficientes $b_k$ sean positivos",
+        "Que la matriz $A$ sea simétrica"
+      ],
+      "correcta": 0,
+      "explicacion": "La anulación de $B_n - b_n I$ confirma que los coeficientes calculados satisfacen el polinomio característico."
+    }
+  ]
+}

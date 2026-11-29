@@ -1,0 +1,224 @@
+{
+  "preguntas": [
+    {
+      "enunciado": "Para el problema de valor inicial $y'=x+y$, $y(0)=0$, se aplica el método de Euler con $h=0{,}1$. ¿Cuál es el valor obtenido en $x=0{,}2$?",
+      "opciones": [
+        "$y_2=0{,}01$",
+        "$y_2=0$",
+        "$y_2=0{,}02$",
+        "$y_2=0{,}001$"
+      ],
+      "correcta": 0,
+      "explicacion": "Euler es el polinomio de Taylor de orden $1$: $y_{i+1}=y_i+h f(x_i,y_i)$. Primer paso: $y_1=0+0{,}1(0+0)=0$. Segundo paso: $f(x_1,y_1)=0{,}1+0=0{,}1$, luego $y_2=y_1+h f(x_1,y_1)=0+0{,}1(0{,}1)=0{,}01$."
+    },
+    {
+      "enunciado": "Para el mismo problema $y'=x+y$, $y(0)=0$, con $h=0{,}1$, ¿qué valor produce el primer paso del Euler modificado?",
+      "opciones": [
+        "$y_1=0{,}005$",
+        "$y_1=0{,}0055$",
+        "$y_1=0{,}01$",
+        "$y_1=0$"
+      ],
+      "correcta": 0,
+      "explicacion": "Predictor: $P(y_1)=y_0+h f(x_0,y_0)=0+0{,}1(0)=0$. Evaluación de la pendiente predicha: $P(y'_1)=f(0{,}1,P)=0{,}1+0=0{,}1$. Corrector (trapecio): $C(y_1)=y_0+\\frac{h}{2}[f(x_0,y_0)+P(y'_1)]=0+0{,}05(0+0{,}1)=0{,}005$. El valor $0{,}0055$ surge de usar incorrectamente $y_1$ en lugar de $P$ dentro de $f$."
+    },
+    {
+      "enunciado": "Para $y'=x+y$, $y(0)=0$, se verifica $y'(0)=0$ y $y^{(k)}(0)=1$ para $k\\ge 2$. ¿Qué valor da la serie de Taylor hasta el término en $h^5$ con $h=0{,}3$ para $y(0{,}3)$?",
+      "opciones": [
+        "$y(0{,}3)\\approx0{,}050$",
+        "$y(0{,}3)\\approx0{,}045$",
+        "$y(0{,}3)\\approx0{,}222$",
+        "$y(0{,}3)\\approx0{,}3$"
+      ],
+      "correcta": 0,
+      "explicacion": "$y(0{,}3)\\approx 0+0{,}3(0)+\\frac{0{,}3^2}{2}(1)+\\frac{0{,}3^3}{6}(1)+\\frac{0{,}3^4}{24}(1)+\\frac{0{,}3^5}{120}(1)=0{,}045+0{,}0045+0{,}0003375+0{,}00003375+0{,}00002025\\approx0{,}04986\\approx0{,}050$. Al repetir el procedimiento se obtienen $y(0{,}6)\\approx0{,}222$ y $y(0{,}9)\\approx0{,}560$, con pendientes $0{,}350$, $0{,}822$ y $1{,}460$: esos cuatro puntos ya permiten arrancar Milne."
+    },
+    {
+      "enunciado": "Con la tabla de arranque $y(0)=0$, $y(0{,}3)=0{,}050$, $y(0{,}6)=0{,}222$, $y(0{,}9)=0{,}560$ para $y'=x+y$ y $h=0{,}3$, ¿cuál es el predictor de Milne en $x=1{,}2$?",
+      "opciones": [
+        "$P(y_{1{,}2})=1{,}119$",
+        "$P(y_{1{,}2})=2{,}319$",
+        "$P(y_{1{,}2})=1{,}120$",
+        "$P(y_{1{,}2})=0{,}898$"
+      ],
+      "correcta": 0,
+      "explicacion": "El predictor es $P(y_{i+1})=y_{i-3}+\\frac{4h}{3}[2y'_i-y'_{i-1}+2y'_{i-2}]$. Con $y'_1=0{,}350$, $y'_2=0{,}822$ y $y'_3=1{,}460$: $P(y_{1{,}2})=0+\\frac{4(0{,}3)}{3}[2(1{,}460)-0{,}822+2(0{,}350)]=0{,}4(2{,}798)=1{,}1192\\approx1{,}119$. Luego $P(y'_{1{,}2})=1{,}2+1{,}119=2{,}319$ y el corrector de la tabla redondea $C(y_{1{,}2})=1{,}119$, de modo que $D=C-P=0$ en este primer paso."
+    },
+    {
+      "enunciado": "En la tabla de la cátedra para $y'=x+y$ se tiene, al avanzar hacia $x=1{,}5$, el valor predicho $P=1{,}979$ y $P(y')=3{,}479$; además $y(0{,}9)=0{,}560$, $y'_{0{,}9}=1{,}460$ y se aceptó $y'_{1{,}2}=2{,}319$. Con $h=0{,}3$, ¿cuál es el corrector de Milne $C(y_{1{,}5})$ antes de iterar?",
+      "opciones": [
+        "$C(y_{1{,}5})=1{,}982$",
+        "$C(y_{1{,}5})=1{,}979$",
+        "$C(y_{1{,}5})=1{,}981$",
+        "$C(y_{1{,}5})=3{,}479$"
+      ],
+      "correcta": 0,
+      "explicacion": "El corrector es $C(y_{i+1})=y_{i-1}+\\frac{h}{3}[y'_{i-1}+4y'_i+P(y'_{i+1})]$. Entonces $C(y_{1{,}5})=0{,}560+\\frac{0{,}3}{3}[1{,}460+4(2{,}319)+3{,}479]=0{,}560+0{,}1(8{,}515)=1{,}9815\\approx1{,}982$, que es la cuarta columna de la tabla. Al iterar hasta $|C_{j+1}-C_j|<0{,}001$ se obtiene la sexta columna, $1{,}981$."
+    },
+    {
+      "enunciado": "En la tabla completa de Milne de la cátedra ($y'=x+y$, $h=0{,}3$), la sexta columna guarda el valor $C(y)$ iterado y aceptado. ¿Qué valor corresponde a $x=2{,}4$?",
+      "opciones": [
+        "$7{,}623$",
+        "$7{,}622$",
+        "$7{,}618$",
+        "$10{,}019$"
+      ],
+      "correcta": 0,
+      "explicacion": "La fila completa es $P(y)=7{,}618$, $P(y')=10{,}018$, $C(y)=7{,}622$, $C(y')=10{,}019$ y $C(y)$ iterado $=7{,}623$. Se acepta la sexta columna porque se itera el corrector hasta $|C_{j+1}-C_j|<E=0{,}001$. Las columnas iteradas son $1{,}119$, $1{,}981$, $3{,}249$, $5{,}066$, $7{,}623$, frente a las no iteradas $1{,}119$, $1{,}982$, $3{,}249$, $5{,}066$, $7{,}622$."
+    },
+    {
+      "enunciado": "En el arranque con RK4 del ejercicio resuelto 2025, $y'=\\dfrac{6x^2}{y}$, $y(4)=16$, $h=0{,}1$, los valores son $y(4{,}1)=16{,}60373$, $y(4{,}2)=17{,}21487$ y $y(4{,}3)=17{,}83333$. ¿Cuál es la pendiente tabulada en $x=4{,}3$?",
+      "opciones": [
+        "$y'_{4{,}3}=6{,}22093$",
+        "$y'_{4{,}3}=6{,}14817$",
+        "$y'_{4{,}3}=6{,}07453$",
+        "$y'_{4{,}3}=6{,}29285$"
+      ],
+      "correcta": 0,
+      "explicacion": "Se evalúa $f$ con el valor de la tabla: $y'_3=\\dfrac{6(4{,}3)^2}{17{,}83333}=\\dfrac{110{,}94}{17{,}83333}\\approx6{,}22093$. Las pendientes de los pasos anteriores son $6{,}07453$ en $x=4{,}1$ y $6{,}14817$ en $x=4{,}2$; el valor $6{,}29285$ corresponde a la pendiente predicha en $x=4{,}4$, que aún no se calculó en el arranque. La solución exacta $y=2x\\sqrt{x}$ da $17{,}83333956$ en $x=4{,}3$, confirmando el error del orden de $10^{-6}$ de RK4."
+    },
+    {
+      "enunciado": "En el ejemplo 2025 ($y'=\\dfrac{6x^2}{y}$, $y(4)=16$, $h=0{,}1$), ¿cuál es el predictor de Milne en $x=4{,}4$ usando las pendientes $6{,}07453$, $6{,}14817$ y $6{,}22093$?",
+      "opciones": [
+        "$P(y_{4{,}4})=18{,}45903$",
+        "$P(y_{4{,}4})=18{,}45902$",
+        "$P(y_{4{,}4})=17{,}83333$",
+        "$P(y_{4{,}4})=18{,}44275$"
+      ],
+      "correcta": 0,
+      "explicacion": "$P(y_{4{,}4})=y_{4{,}0}+\\frac{4h}{3}[2y'_{4{,}3}-y'_{4{,}2}+2y'_{4{,}1}]=16+\\frac{0{,}4}{3}[2(6{,}22093)-6{,}14817+2(6{,}07453)]$. El corchete vale $12{,}44186-6{,}14817+12{,}14906=18{,}44275$; por tanto $P=16+\\frac{0{,}4}{3}(18{,}44275)=16+2{,}45903=18{,}45903$."
+    },
+    {
+      "enunciado": "Con la predicción $P(y_{4{,}4})=18{,}45903$ en el ejemplo $y'=\\dfrac{6x^2}{y}$, ¿cuál es la pendiente predicha $P(y'_{4{,}4})$?",
+      "opciones": [
+        "$P(y'_{4{,}4})=6{,}29285$",
+        "$P(y'_{4{,}4})=6{,}22093$",
+        "$P(y'_{4{,}4})=6{,}07453$",
+        "$P(y'_{4{,}4})=6{,}29286$"
+      ],
+      "correcta": 0,
+      "explicacion": "Se evalúa la ecuación diferencial en el punto predicho: $P(y'_{4{,}4})=f(4{,}4,P)=\\dfrac{6(4{,}4)^2}{18{,}45903}=\\dfrac{116{,}16}{18{,}45903}\\approx6{,}2928539$, es decir $6{,}29285$ con cinco decimales. Es el valor que entra en el corrector de Simpson $1/3$."
+    },
+    {
+      "enunciado": "Usando $y_{4{,}2}=17{,}21487$, $y'_{4{,}2}=6{,}14817$, $y'_{4{,}3}=6{,}22093$ y $P(y'_{4{,}4})=6{,}29285$, ¿qué valor da el corrector de Milne en $x=4{,}4$ con $h=0{,}1$?",
+      "opciones": [
+        "$C(y_{4{,}4})=18{,}45902$",
+        "$C(y_{4{,}4})=18{,}45903$",
+        "$C(y_{4{,}4})=18{,}45904$",
+        "$C(y_{4{,}4})=17{,}21487$"
+      ],
+      "correcta": 0,
+      "explicacion": "$C(y_{4{,}4})=y_{4{,}2}+\\frac{h}{3}[y'_{4{,}2}+4y'_{4{,}3}+P(y'_{4{,}4})]=17{,}21487+\\frac{0{,}1}{3}[6{,}14817+4(6{,}22093)+6{,}29285]$. El corchete es $6{,}14817+24{,}88372+6{,}29285=37{,}32474$, entonces $C=17{,}21487+1{,}244158=18{,}459028\\approx18{,}45902$. Coincide con la predicción en cinco decimales, así que no hace falta iterar."
+    },
+    {
+      "enunciado": "La solución exacta del ejemplo 2025 es $y=2x\\sqrt{x}$. ¿Cuál es el error absoluto al aceptar $C(4{,}4)=18{,}45902$ en $x=4{,}4$?",
+      "opciones": [
+        "$\\approx1{,}6\\times10^{-5}$",
+        "$\\approx7{,}6\\times10^{-6}$",
+        "$\\approx1{,}6\\times10^{-4}$",
+        "$0$"
+      ],
+      "correcta": 0,
+      "explicacion": "El valor exacto es $y(4{,}4)=2(4{,}4)\\sqrt{4{,}4}=18{,}45903573$. Por lo tanto $|C-y_{\\text{exacta}}|=|18{,}45902-18{,}45903573|=1{,}5728\\times10^{-5}\\approx1{,}6\\times10^{-5}$. El error es del orden de $10^{-5}$, aunque la diferencia $C-P$ sea aún menor."
+    },
+    {
+      "enunciado": "En el paso hacia $x=4{,}4$ se obtuvo $P=18{,}45903$ y $C=18{,}45902$. ¿Cuál es el par formado por el estimador $D=C-P$ y el modificador $E_C=-\\frac{1}{29}(C-P)$?",
+      "opciones": [
+        "$D=-1{,}0\\times10^{-5}$ y $E_C\\approx+3{,}4\\times10^{-7}$",
+        "$D=+1{,}0\\times10^{-5}$ y $E_C\\approx-3{,}4\\times10^{-7}$",
+        "$D=-1{,}0\\times10^{-5}$ y $E_C\\approx-3{,}4\\times10^{-7}$",
+        "$D=0$ y $E_C=0$"
+      ],
+      "correcta": 0,
+      "explicacion": "$D=C-P=18{,}45902-18{,}45903=-0{,}00001=-1{,}0\\times10^{-5}$. Como $E_C=-\\frac{1}{29}(C-P)$, resulta $E_C=-\\frac{1}{29}(-1{,}0\\times10^{-5})=+3{,}448\\times10^{-7}\\approx+3{,}4\\times10^{-7}$. El valor modificado sería $C+E_C\\approx18{,}45902034$, conseguido sin una nueva evaluación de $f$."
+    },
+    {
+      "enunciado": "Los modificadores de Milne son $E_P=\\frac{28}{29}(y_i^m-y_i^0)$ y $E_C=-\\frac{1}{29}(y_{i+1}^m-y_{i+1}^0)$, con $y^0$ la predicción y $y^m$ la corrección iterada. Al avanzar hacia $x=4{,}4$, en el punto anterior se predijo $y_{4{,}3}^0=17{,}83330$ y se iteró hasta $y_{4{,}3}^m=17{,}83333$. ¿Qué valor de $E_P$ corresponde aplicar en este avance?",
+      "opciones": [
+        "$E_P\\approx2{,}9\\times10^{-5}$",
+        "$E_P\\approx-1{,}0\\times10^{-6}$",
+        "$E_P\\approx3{,}4\\times10^{-7}$",
+        "$E_P=0$"
+      ],
+      "correcta": 0,
+      "explicacion": "La diferencia disponible del paso anterior es $y_i^m-y_i^0=17{,}83333-17{,}83330=0{,}00003=3{,}0\\times10^{-5}$. Entonces $E_P=\\frac{28}{29}(3{,}0\\times10^{-5})\\approx2{,}897\\times10^{-5}\\approx2{,}9\\times10^{-5}$. La clave del enunciado es que $E_P$ toma los valores del punto $i$ anterior (aquí $x=4{,}3$), no los recién calculados en $x=4{,}4$; éstos intervienen en $E_C$."
+    },
+    {
+      "enunciado": "Para $y'=-6y+6$, $y(0)=2$, $h=0{,}1$, el ejemplo de Burden da en $t=1$ el valor exacto $1{,}0024788$ y el de Adams de cuatro pasos $w(1)=1{,}0709304$. ¿Cuál es el error absoluto de Adams?",
+      "opciones": [
+        "$6{,}845\\times10^{-2}$",
+        "$6{,}426\\times10^{-1}$",
+        "$6{,}845\\times10^{-3}$",
+        "$1{,}6451$"
+      ],
+      "correcta": 0,
+      "explicacion": "$|w(1)-y(1)|=|1{,}0709304-1{,}0024788|=0{,}0684516=6{,}84516\\times10^{-2}\\approx6{,}845\\times10^{-2}$. Adams es fuertemente estable: sus raíces características son $1$, $0$, $0$, $0$."
+    },
+    {
+      "enunciado": "Con el mismo problema de Burden, Milne produce $w(1)=1{,}6450917$ frente al valor exacto $1{,}0024788$. ¿Cuál es el error absoluto de Milne?",
+      "opciones": [
+        "$6{,}426\\times10^{-1}$",
+        "$6{,}426\\times10^{-2}$",
+        "$1{,}6450917$",
+        "$9{,}4$"
+      ],
+      "correcta": 0,
+      "explicacion": "$|1{,}6450917-1{,}0024788|=0{,}6426129=6{,}426129\\times10^{-1}\\approx6{,}426\\times10^{-1}\\approx0{,}6426$. Es unas $\\frac{0{,}6426}{0{,}06845}\\approx9{,}4$ veces el error de Adams, pese a que ambos métodos tienen el mismo orden: la raíz $-1$ de $\\lambda^4-1$ amplifica la perturbación."
+    },
+    {
+      "enunciado": "En el ejemplo de Chapra se integra $y'=-y$, $y(0)=1$, con $h=0{,}5$ hasta $x=10$, y el error relativo de Milne crece hasta $2831\\%$ con oscilación de signo. Si $y(10)=e^{-10}\\approx4{,}54\\times10^{-5}$, ¿cuál es el error absoluto aproximado?",
+      "opciones": [
+        "$\\approx1{,}29\\times10^{-3}$",
+        "$\\approx2{,}831\\times10^{-5}$",
+        "$\\approx1{,}29\\times10^{-2}$",
+        "$\\approx0{,}2831$"
+      ],
+      "correcta": 0,
+      "explicacion": "$2831\\%=\\frac{2831}{100}=28{,}31$, por lo que $|E|=28{,}31\\,|y(10)|\\approx28{,}31(4{,}54\\times10^{-5})\\approx1{,}285\\times10^{-3}\\approx1{,}29\\times10^{-3}$. El error absoluto es pequeño, pero el cociente $E/y$ se dispara mientras la solución decae a $4{,}54\\times10^{-5}$: es inestabilidad relativa y la raíz $-1$ explica la oscilación de signo."
+    },
+    {
+      "enunciado": "Al linealizar Milne aparece $P(\\lambda)=\\lambda^4-1$, mientras que Adams de cuatro pasos da $P(\\lambda)=\\lambda^4-\\lambda^3$. ¿Cuál es el conjunto de raíces de Milne y qué significa para la condición de raíz?",
+      "opciones": [
+        "$\\lambda=1,\\,-1,\\,i,\\, -i$: cumple $|\\lambda_j|\\le 1$, pero es débilmente estable",
+        "$\\lambda=1,\\,0,\\,0,\\,0$: es fuertemente estable",
+        "$\\lambda=1,\\, -1,\\, i,\\, -i$: es fuertemente estable",
+        "$\\lambda=1,\\,1,\\,1,\\,1$: es inestable"
+      ],
+      "correcta": 0,
+      "explicacion": "Se factoriza $\\lambda^4-1=(\\lambda-1)(\\lambda+1)(\\lambda^2+1)$, de modo que las raíces son $1$, $-1$, $i$ y $-i$. Todas satisfacen $|\\lambda_j|=1$ y son simples, así que pasa la condición de raíz; sin embargo $-1$, $i$ y $-i$ están sobre el círculo unitario y generan la oscilación del error: Milne es débilmente estable. En cambio $\\lambda^4-\\lambda^3=\\lambda^3(\\lambda-1)$ tiene raíces $1$, $0$, $0$, $0$ y Adams es fuertemente estable."
+    },
+    {
+      "enunciado": "El corrector de Hamming es $C(y_{i+1})=\\frac{1}{8}[9y_i-y_{i-2}+3h(P(y'_{i+1})+2y'_i-y'_{i-1})]$. Con $y_i=1$, $y_{i-2}=0{,}8$, $h=0{,}1$, $P(y'_{i+1})=2$, $y'_i=1{,}5$ y $y'_{i-1}=1{,}2$, ¿cuál es $C(y_{i+1})$?",
+      "opciones": [
+        "$C(y_{i+1})=1{,}1675$",
+        "$C(y_{i+1})=1{,}0225$",
+        "$C(y_{i+1})=1{,}1670$",
+        "$C(y_{i+1})=9{,}34$"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero $9y_i-y_{i-2}=9-0{,}8=8{,}2$. Luego $P(y'_{i+1})+2y'_i-y'_{i-1}=2+2(1{,}5)-1{,}2=3{,}8$ y $3h(3{,}8)=0{,}3(3{,}8)=1{,}14$. Finalmente $C=\\frac{1}{8}(8{,}2+1{,}14)=\\frac{9{,}34}{8}=1{,}1675$, que corresponde a los coeficientes $\\frac{9}{8}$, $-\\frac{1}{8}$, $\\frac{3}{8}$, $\\frac{3}{4}$ y $-\\frac{3}{8}$."
+    },
+    {
+      "enunciado": "Las cotas de estabilidad del corrector de Hamming son $h<\\frac{0{,}75}{|f_y|}$ si $f_y<0$ y $h<\\frac{0{,}4}{f_y}$ si $f_y>0$; para el Hamming modificado es $h<\\frac{0{,}65}{|f_y|}$ si $f_y<0$. Si $f_y=-5$, ¿qué restricción sobre $h$ corresponde al Hamming original y al modificado?",
+      "opciones": [
+        "$h<0{,}15$ y $h<0{,}13$, respectivamente",
+        "$h<-0{,}15$ y $h<-0{,}13$, respectivamente",
+        "$h<0{,}08$ y $h<0{,}15$, respectivamente",
+        "$h<0{,}65$ y $h<0{,}75$, respectivamente"
+      ],
+      "correcta": 0,
+      "explicacion": "Como $f_y=-5<0$, se toma $|f_y|=5$. Hamming original: $h<\\frac{0{,}75}{5}=0{,}15$. Hamming modificado: $h<\\frac{0{,}65}{5}=0{,}13$. Escribir $\\frac{0{,}75}{f_y}$ sin valor absoluto daría $h<-0{,}15$, que no tiene sentido; por eso la cota correcta lleva $|f_y|$."
+    },
+    {
+      "enunciado": "En el ejemplo de Burden y Faires (secc. $5{,}6$) para $y'=y-t^2+1$, $y(0)=0{,}5$, $h=0{,}2$, se obtiene $w_4=2{,}1272056$ en $t=0{,}8$ (exacto $2{,}1272295$) y la aproximación RK4 usada dentro del corrector es $2{,}1272892$. En $t=1$ se tiene $w_5^{(p)}=2{,}6409314$, $w_5=2{,}6408286$ y el exacto $2{,}6408591$. ¿Cuál es el estimador $D=C-P$ en $t=1$?",
+      "opciones": [
+        "$D=-1{,}028\\times10^{-4}$",
+        "$D=+1{,}028\\times10^{-4}$",
+        "$D=-3{,}05\\times10^{-5}$",
+        "$D=+5{,}97\\times10^{-5}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$D=w_5-w_5^{(p)}=2{,}6408286-2{,}6409314=-0{,}0001028=-1{,}028\\times10^{-4}$ (en valor absoluto, $0{,}0001028$). El error real del corrector es $2{,}6408286-2{,}6408591=-3{,}05\\times10^{-5}$. En $t=0{,}8$, $w_4$ difiere del exacto en $-2{,}39\\times10^{-5}$, mientras que $2{,}1272892$ es la aproximación RK4 usada en el corrector ($+5{,}97\\times10^{-5}$ frente al exacto), no el predictor."
+    }
+  ]
+}

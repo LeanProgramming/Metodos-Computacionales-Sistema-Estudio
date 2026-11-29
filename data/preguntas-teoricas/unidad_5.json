@@ -1,0 +1,224 @@
+{
+  "preguntas": [
+    {
+      "enunciado": "Dada una tabla de $n+1$ valores $(x_i,y_i)$ con abscisas distintas, ¿cuál es la condición esencial del problema general de interpolación y para qué sirve la función obtenida?",
+      "opciones": [
+        "Hallar una función $\\Phi(x)$ tal que $\\Phi(x_i)=y_i$ para todo $i=0,1,\\dots,n$; con ella se estiman valores intermedios, se extrapola y se realizan derivaciones o integraciones numéricas.",
+        "Hallar una función $\\Phi(x)$ que minimice $\\sum_{i=0}^{n}(\\Phi(x_i)-y_i)^2$ sin pasar exactamente por los nodos.",
+        "Hallar una función $\\Phi(x)$ que coincida con $f$ y con sus derivadas únicamente en el punto $x_0$.",
+        "Hallar una función $\\Phi(x)$ que verifique $\\Phi(x_i)=y_i$ solo cuando los nodos están equidistantes."
+      ],
+      "correcta": 0,
+      "explicacion": "La interpolación exige coincidencia exacta en cada nodo, con $x_i\\ne x_j$ si $i\\ne j$. La función interpolante permite estimar puntos dentro del intervalo, extrapolar fuera de él y servir de modelo continuo para cálculo numérico derivado. El ajuste por mínimos cuadrados es una aproximación distinta."
+    },
+    {
+      "enunciado": "¿Qué establece el teorema de aproximación de Weierstrass y por qué fundamenta el uso de polinomios en interpolación?",
+      "opciones": [
+        "Si $f$ es continua en $[a,b]$, para todo $\\varepsilon>0$ existe un polinomio $P$ tal que $|f(x)-P(x)|<\\varepsilon$ para todo $x\\in[a,b]$; además los polinomios se evalúan, derivan e integran con operaciones elementales.",
+        "Exige que $f$ sea derivable infinitas veces y solo garantiza la aproximación en un entorno inmediato de un punto.",
+        "Garantiza que todo conjunto de $n+1$ datos es generado por un polinomio exacto de grado $n$.",
+        "Asegura que el error disminuye siempre que aumenta el grado, con independencia de la distribución de los nodos."
+      ],
+      "correcta": 0,
+      "explicacion": "Weierstrass asegura aproximación uniforme de funciones continuas en intervalo cerrado. La eficiencia algorítmica de los polinomios (por ejemplo, con Horner) complementa al teorema. Este resultado no implica que grados altos sobre nodos equidistantes sean siempre mejores: allí aparece el fenómeno de Runge."
+    },
+    {
+      "enunciado": "¿Cuál es la diferencia conceptual entre el polinomio de Taylor y el polinomio de interpolación?",
+      "opciones": [
+        "Taylor concentra la información en un único punto $x_0$ y necesita derivadas $f^{(k)}(x_0)$, siendo una aproximación local; la interpolación reparte la información entre $n+1$ nodos y solo requiere los valores $y_i$, equilibrando el error en todo el intervalo.",
+        "Taylor utiliza $n+1$ valores tabulados sin derivadas, mientras que la interpolación exige conocer todas las derivadas en cada nodo.",
+        "Ambos métodos requieren obligatoriamente nodos equidistantes y el mismo paso $h$.",
+        "La interpolación es local y de precisión máxima en un solo punto, en tanto que Taylor es global sobre la tabla completa."
+      ],
+      "correcta": 0,
+      "explicacion": "El desarrollo de Taylor $P_n(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ depende de derivadas en un solo punto y pierde precisión al alejarse de $x_0$. En datos experimentales esas derivadas rara vez se conocen; la interpolación usa únicamente valores medidos en varios nodos."
+    },
+    {
+      "enunciado": "¿Qué afirma el teorema de existencia y unicidad del polinomio interpolador y cuál es su consecuencia para las distintas fórmulas de la unidad?",
+      "opciones": [
+        "Dados $n+1$ puntos con abscisas distintas existe un único polinomio $P_n$ de grado $\\le n$; si hubiera dos, su diferencia tendría $n+1$ raíces y sería el polinomio nulo.",
+        "Existe siempre un polinomio de grado exactamente $n$, aunque algunos nodos se repitan.",
+        "Pueden existir varios polinomios de grado $\\le n$ cuando los nodos no son equidistantes.",
+        "La unicidad es una propiedad exclusiva de Lagrange; Newton-Gregory produce polinomios diferentes."
+      ],
+      "correcta": 0,
+      "explicacion": "La demostración considera $D(x)=P_n(x)-Q_n(x)$: si $D$ tiene $n+1$ ceros y grado $\\le n$, entonces $D\\equiv 0$. Por lo tanto Newton-Gregory, Lagrange y Parabólica Progresiva son representaciones algebraicas alternativas del mismo polinomio, con distinta eficiencia operativa."
+    },
+    {
+      "enunciado": "¿En qué consiste el fenómeno de Runge y cuál es la recomendación práctica frente a él?",
+      "opciones": [
+        "Al ajustar polinomios de grado alto ($n\\ge 8$) sobre nodos equidistantes aparecen oscilaciones de gran amplitud cerca de los bordes; se prefieren grados bajos por subintervalos o esquemas segmentarios como splines.",
+        "Consiste en que el polinomio interpolador deja de pasar por los nodos cuando el grado aumenta.",
+        "Aparece únicamente cuando los datos tienen espaciamiento irregular y se corrige usando Newton-Gregory.",
+        "Se evita incrementando indefinidamente el grado porque la cota del error siempre decrece."
+      ],
+      "correcta": 0,
+      "explicacion": "Aumentar ciegamente el grado no mejora la aproximación: en mallas equidistantes surgen oscilaciones espurias en los extremos. La alternativa recomendada son polinomios de grado $1$, $2$ o $3$ aplicados localmente o interpolación por tramos."
+    },
+    {
+      "enunciado": "En una tabla equidistante con paso $h>0$, ¿cómo se define la variable adimensional $u$ para las fórmulas hacia adelante y hacia atrás?",
+      "opciones": [
+        "Hacia adelante, $u=\\dfrac{x-x_0}{h}$ con $u=0$ en $x_0$ y $0\\le u\\le 1$ en el primer intervalo; hacia atrás, $u=\\dfrac{x-x_n}{h}$ con $u=0$ en $x_n$ y $u=-1$ en $x_{n-1}$.",
+        "Hacia adelante, $u=\\dfrac{x-x_n}{h}$; hacia atrás, $u=\\dfrac{x_0-x}{h}$, de modo que en ambos casos $u>0$ dentro de la tabla.",
+        "En ambos casos $u=\\dfrac{x}{h}$, sin importar el extremo de referencia.",
+        "Hacia adelante, $u=h(x-x_0)$; hacia atrás, $u=h(x_n-x)$, por lo que $u$ tiene unidades de abscisa."
+      ],
+      "correcta": 0,
+      "explicacion": "La normalización con origen en $x_0$ da $x-x_k=h(u-k)$, base de la fórmula ascendente. Con origen en $x_n$, el último tramo $[x_{n-1},x_n]$ corresponde a $-1\\le u\\le 0$, base de la fórmula descendente."
+    },
+    {
+      "enunciado": "Para la tabla $x=-1,0,1,2,3,4$ con $y=6,3,2,7,22,51$ y $h=1$, ¿qué se concluye de la tabla de diferencias hacia adelante?",
+      "opciones": [
+        "$\\Delta y=-3,-1,5,15,29$; $\\Delta^2 y=2,6,10,14$; $\\Delta^3 y=4$ constante, luego el grado mínimo es $3$ y $\\Delta^k y_i=0$ para $k>3$.",
+        "$\\Delta y=-3,-1,5,15,29$; $\\Delta^2 y=2,6,10,14$; $\\Delta^3 y=4$ constante, luego el grado mínimo es $2$.",
+        "$\\Delta^2 y$ es constante e igual a $4$, por lo que los datos provienen de un polinomio cuadrático.",
+        "$\\Delta y=-3,-1,5,15,29$ y $\\Delta^4 y=4$ constante, luego el polinomio es de grado $4$."
+      ],
+      "correcta": 0,
+      "explicacion": "La columna $\\Delta^3$ se estabiliza en $4$ y las superiores se anulan: el polinomio es cúbico. Con $u=x+1$ los coeficientes de la base de Newton son $a_0=6$, $a_1=-3$, $a_2=1$ y $a_3=\\dfrac{2}{3}$."
+    },
+    {
+      "enunciado": "¿Cuál es la relación correcta entre el operador de diferencia avanzada $\\Delta$ y el de diferencia atrasada $\\nabla$?",
+      "opciones": [
+        "$\\nabla y_i=y_i-y_{i-1}=\\Delta y_{i-1}$ y, en general, $\\nabla^k y_n=\\Delta^k y_{n-k}$; las diferencias atrasadas recorren la diagonal inferior.",
+        "$\\nabla y_i=y_{i+1}-y_i=\\Delta y_i$ y $\\nabla^k y_n=\\Delta^k y_n$.",
+        "$\\nabla^k y_n=\\Delta^k y_0$ para todo orden $k$, sin depender de $n$.",
+        "Ambos operadores coinciden únicamente cuando el polinomio interpolador es lineal."
+      ],
+      "correcta": 0,
+      "explicacion": "Las dos diferencias implican las mismas restas, pero referenciadas desde vértices opuestos de la tabla. $\\Delta$ mira a índices crecientes y alimenta la fórmula ascendente; $\\nabla$ mira a índices decrecientes y alimenta la descendente."
+    },
+    {
+      "enunciado": "¿Cuál es la estructura de la fórmula de Newton-Gregory ascendente y en qué zona de la tabla conviene emplearla?",
+      "opciones": [
+        "$P_n(x)=\\sum_{k=0}^{n}\\binom{u}{k}\\Delta^k y_0$, con $u=\\dfrac{x-x_0}{h}$ y coeficientes $\\dfrac{\\Delta^k y_0}{k!\\,h^k}$; se usa cerca de $x_0$ porque toma la diagonal superior.",
+        "$P_n(x)=\\sum_{k=0}^{n}\\binom{u}{k}\\nabla^k y_n$, con $u=\\dfrac{x-x_n}{h}$; se usa cerca del final de la tabla.",
+        "Los coeficientes son $\\dfrac{\\Delta^k y_0}{h^k}$, sin el factorial, y la fórmula exige nodos no equidistantes.",
+        "Conviene aplicarla cuando $x$ está próximo a $x_n$, ya que así se evita extrapolación hacia atrás."
+      ],
+      "correcta": 0,
+      "explicacion": "Al imponer $P_n(x_i)=y_i$ en la base factorizada se obtiene $a_k=\\dfrac{\\Delta^k y_0}{k!\\,h^k}$; los factores $h^k$ se cancelan con los del producto espacial. La diagonal $y_0,\\Delta y_0,\\Delta^2 y_0,\\dots$ minimiza errores cuando $x\\approx x_0$."
+    },
+    {
+      "enunciado": "¿Cómo se construye la fórmula de Newton-Gregory descendente y cuándo es preferible?",
+      "opciones": [
+        "Con $u=\\dfrac{x-x_n}{h}$ se escribe $P_n(x)=y_n+u\\nabla y_n+\\dfrac{u(u+1)}{2!}\\nabla^2 y_n+\\dots$; es óptima cerca de $x_n$ y para extrapolar hacia adelante con $x>x_n$ y $u>0$.",
+        "Se define $u=\\dfrac{x_n-x}{h}$ y se usan factores $u(u-1)(u-2)$, por lo que en el último tramo $u$ es positivo.",
+        "Emplea $\\Delta^k y_0$ con $u=\\dfrac{x-x_0}{h}$ y solo admite puntos anteriores a $x_0$.",
+        "La fórmula descendente es idéntica a la ascendente salvo que invierte el signo de todos los coeficientes."
+      ],
+      "correcta": 0,
+      "explicacion": "Tomar $x_n$ como referencia evita extender la tabla con datos inexistentes. En el último intervalo se tiene $-1\\le u\\le 0$; si $x>x_n$, entonces $u>0$ y la misma expresión realiza extrapolación hacia adelante."
+    },
+    {
+      "enunciado": "Al estimar $\\ln(2)$ con $\\ln(1)=0$, $\\ln(4)\\approx 1{,}386294$ y $\\ln(6)\\approx 1{,}791759$, ¿qué afirmación compara correctamente la interpolación lineal y la cuadrática?",
+      "opciones": [
+        "La lineal entre $1$ y $4$ da $P_1(2)=\\dfrac{1{,}386294}{3}\\approx 0{,}462098$ con error relativo del $33{,}3\\%$; al incluir $x=6$, la cuadrática da $\\approx 0{,}565844$ con $18{,}4\\%$ gracias al término $\\dfrac{u(u-1)}{2}\\Delta^2 y_0$.",
+        "La interpolación lineal da $0{,}565844$ con error del $18{,}4\\%$, mientras que la cuadrática da $0{,}462098$ con error del $33{,}3\\%$.",
+        "La corrección cuadrática depende de $\\Delta y_0$, por lo que no capta la concavidad y el error no se reduce.",
+        "La pendiente $\\dfrac{y_1-y_0}{x_1-x_0}$ hace que la recta secante sea más precisa que la parábola para una curva con curvatura apreciable."
+      ],
+      "correcta": 0,
+      "explicacion": "La interpolación lineal $P_1(x)=y_0+\\dfrac{y_1-y_0}{x_1-x_0}(x-x_0)$ ignora la curvatura. Al agregar el término $\\dfrac{u(u-1)}{2}\\Delta^2 y_0$, la parábola captura la concavidad de $\\ln$ y reduce el error relativo aproximadamente a la mitad."
+    },
+    {
+      "enunciado": "¿Qué ocurre cuando los nodos experimentales no están equidistantes?",
+      "opciones": [
+        "No existe un paso único $h$, las diferencias $\\Delta y_i$ pierden su proporcionalidad directa con las derivadas y las fórmulas de Newton-Gregory no son aplicables; se recurre a Lagrange o a Parabólica Progresiva.",
+        "Basta elegir $h$ como promedio de los intervalos y aplicar la fórmula ascendente sin cambios.",
+        "Las diferencias finitas siguen siendo válidas siempre que los nodos estén ordenados de menor a mayor.",
+        "Solo se modifica la variable $u$, que se define como $u=\\dfrac{x-x_0}{\\overline{h}}$ con $\\overline{h}$ el paso medio."
+      ],
+      "correcta": 0,
+      "explicacion": "En mediciones con frecuencia variable, censos irregulares o pérdida de muestras, $h_i=x_{i+1}-x_i$ no es constante. Las formulaciones generales que no suponen malla uniforme son Lagrange y Parabólica Progresiva."
+    },
+    {
+      "enunciado": "¿Qué propiedad deben cumplir los polinomios base en la fórmula de Lagrange?",
+      "opciones": [
+        "Se escribe $P_n(x)=\\sum_{k=0}^{n}y_k L_{n,k}(x)$ con $L_{n,k}(x_i)=\\delta_{ki}$; por eso $L_{n,k}$ contiene $\\prod_{j\\ne k}(x-x_j)$ y se normaliza dividiendo por el mismo producto evaluado en $x_k$.",
+        "Se requiere que $L_{n,k}(x_k)=0$ y $L_{n,k}(x_j)=1$ para $j\\ne k$.",
+        "Cada $L_{n,k}$ depende exclusivamente del nodo $x_k$, sin intervención de los demás nodos.",
+        "La combinación lineal requiere conocer las derivadas de $f$ en todos los nodos."
+      ],
+      "correcta": 0,
+      "explicacion": "La delta de Kronecker garantiza que, al evaluar en $x_i$, solo sobrevive el término $y_i$. El numerador se anula en los otros nodos y el denominador fuerza el valor $1$ en $x_k$."
+    },
+    {
+      "enunciado": "¿Cuál es la forma operativa de la fórmula de Lagrange que se obtiene al dividir ambos miembros por $\\Pi(x)=\\prod_{j=0}^{n}(x-x_j)$?",
+      "opciones": [
+        "$\\dfrac{P_n(x)}{\\prod_{j=0}^{n}(x-x_j)}=\\sum_{k=0}^{n}\\dfrac{y_k}{(x-x_k)\\prod_{j\\ne k}^{n}(x_k-x_j)}$.",
+        "$\\dfrac{P_n(x)}{\\Pi(x)}=\\sum_{k=0}^{n}\\dfrac{y_k}{\\prod_{j\\ne k}^{n}(x-x_j)}$.",
+        "$\\dfrac{P_n(x)}{\\Pi(x)}=\\sum_{k=0}^{n}\\dfrac{y_k}{(x_k-x)\\prod_{j\\ne k}^{n}(x_k-x_j)}$.",
+        "$\\Pi(x)=\\sum_{k=0}^{n}y_k\\prod_{j\\ne k}^{n}(x-x_j)$."
+      ],
+      "correcta": 0,
+      "explicacion": "Al dividir por el producto total, cada base aporta un factor $\\dfrac{1}{x-x_k}$ y el denominador queda evaluado en $x_k$. Así se evita expandir algebraicamente los numeradores y se suman términos numéricos simples, para $x$ que no sea un nodo."
+    },
+    {
+      "enunciado": "¿Cómo se expresa el error exacto de la interpolación de Lagrange y qué cota se obtiene si la derivada está acotada?",
+      "opciones": [
+        "Si $f\\in C^{n+1}[a,b]$ existe $\\xi(x)$ con $E_n(x)=f(x)-P_n(x)=\\dfrac{f^{(n+1)}(\\xi(x))}{(n+1)!}\\prod_{i=0}^{n}(x-x_i)$; si $|f^{(n+1)}|\\le M$, entonces $|E_n(x)|\\le\\dfrac{M}{(n+1)!}\\max_{x\\in[a,b]}\\left|\\prod_{i=0}^{n}(x-x_i)\\right|$.",
+        "El error es $E_n(x)=\\dfrac{f^{(n)}(\\xi)}{n!}\\prod_{i=0}^{n-1}(x-x_i)$ y no depende de los nodos restantes.",
+        "El error depende solo de $\\max|f|$ en el intervalo y se anula siempre en los nodos intermedios.",
+        "La cota $\\dfrac{M}{(n+1)!}\\max\\left|\\prod (x-x_i)\\right|$ es válida únicamente para nodos equidistantes."
+      ],
+      "correcta": 0,
+      "explicacion": "El teorema del error es análogo al residuo de Taylor: intervienen la derivada de orden $n+1$ en un punto intermedio $\\xi$ y el producto de distancias a todos los nodos. La cota reemplaza la derivada por $M$ y maximiza el producto sobre el intervalo."
+    },
+    {
+      "enunciado": "¿Cuál es la principal desventaja algorítmica de Lagrange frente a Newton cuando se incorpora un nuevo dato?",
+      "opciones": [
+        "Cada $L_{n,k}$ depende del conjunto completo de nodos: al agregar $(x_{n+1},y_{n+1})$ cambian todos los numeradores y denominadores y hay que recalcular desde cero; además no informa del error término a término.",
+        "Los términos ya calculados se conservan y basta sumar un nuevo polinomio base.",
+        "La desventaja es que exige obligatoriamente nodos equidistantes para construir los denominadores.",
+        "Al agregar un punto el grado se mantiene y solo se modifica el valor de $y_0$."
+      ],
+      "correcta": 0,
+      "explicacion": "La falta de adaptabilidad incremental es la debilidad de Lagrange: sube el grado a $n+1$ y cambian todos los polinomios base. Newton y la Parabólica Progresiva, en cambio, preservan los términos anteriores."
+    },
+    {
+      "enunciado": "¿Qué caracteriza la construcción incremental de la Interpolación Parabólica Progresiva?",
+      "opciones": [
+        "Se construye $P_r(x)=P_{r-1}(x)+a_r\\prod_{j=0}^{r-1}(x-x_j)$, de modo que los términos ya obtenidos se conservan y cada nuevo dato agrega un término sin rehacer los anteriores.",
+        "Cada nuevo nodo obliga a recalcular todos los coeficientes, igual que en Lagrange.",
+        "La estructura es $P_r(x)=P_{r-1}(x)+a_r(x-x_r)$, por lo que solo importa el último nodo.",
+        "El método solo puede aplicarse a tablas con paso $h$ constante."
+      ],
+      "correcta": 0,
+      "explicacion": "La forma escalonada en la base de Newton permite monitorear la precisión etapa por etapa. Es válida para nodos arbitrarios y permite actualizar el polinomio cuando llegan nuevas mediciones."
+    },
+    {
+      "enunciado": "¿Qué significa el numerador del coeficiente $a_r=\\dfrac{y_r-P_{r-1}(x_r)}{\\prod_{j=0}^{r-1}(x_r-x_j)}$ en la Interpolación Parabólica Progresiva?",
+      "opciones": [
+        "Es el error exacto cometido al predecir el nuevo nodo con el polinomio del orden anterior; por ejemplo, en la tabla de cátedra $y_2-P_1(x_2)=173-141=32$.",
+        "Es siempre cero, porque el polinomio anterior ya pasa por el nuevo nodo.",
+        "Es la cota del error en todo el intervalo y no depende del orden $r$.",
+        "El denominador mide el error de la etapa previa y el numerador solo normaliza la unidad."
+      ],
+      "correcta": 0,
+      "explicacion": "El numerador $y_r-P_{r-1}(x_r)$ cuantifica directamente el error residual de la etapa anterior; el denominador lo divide por el producto de distancias a los nodos ya usados. En el ejemplo, los incrementos $+52$, $+10{,}5$ y $-1{,}175$ muestran la estabilización progresiva."
+    },
+    {
+      "enunciado": "¿Qué condición debe cumplir $f$ para resolver el problema inverso mediante inversión de variables e interpolar $x=g(y)$?",
+      "opciones": [
+        "Debe ser estrictamente monótona (creciente o decreciente) en el intervalo; de lo contrario la correspondencia inversa no sería univaluada y conviene buscar raíces.",
+        "Basta que sea continua, aunque presente máximos y mínimos en el intervalo.",
+        "La monotonía solo se exige si los valores $y_i$ resultan equidistantes.",
+        "La única condición es que los $x_i$ estén equidistantes y que se use una fórmula de grado $1$."
+      ],
+      "correcta": 0,
+      "explicacion": "Al intercambiar las columnas, $y$ pasa a ser la variable independiente. Como los $y_i$ casi nunca son equidistantes, se aplica Lagrange o Parabólica Progresiva evaluando en $y^*$. La viscosidad del agua decrece de forma estricta, por lo que la inversión es válida."
+    },
+    {
+      "enunciado": "¿Cómo funciona la segunda estrategia para el problema inverso, basada en búsqueda de raíces sobre el polinomio directo?",
+      "opciones": [
+        "Se ajusta $P_n(x)$ a los datos originales y se resuelve $P_n(x)-y^*=0$ con bisección, falsa posición o Newton-Raphson; funciona incluso sin monotonía estricta.",
+        "Se intercambian las columnas y se aplica Newton-Gregory sobre los valores de $y^*$.",
+        "Se busca $x$ tal que $P_n(x)=0$, sin tener en cuenta el valor prefijado $y^*$.",
+        "Solo es válida si la tabla original tiene paso $h$ constante y el grado es $1$."
+      ],
+      "correcta": 0,
+      "explicacion": "Este enfoque mantiene los datos originales y traslada el problema a encontrar la raíz de $P_n(x)-y^*$, usando los métodos de la unidad de raíces. Su ventaja es que no exige que la función sea estrictamente monótona en todo el dominio."
+    }
+  ]
+}

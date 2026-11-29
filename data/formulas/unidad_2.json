@@ -1,0 +1,69 @@
+﻿{
+  "formulas": [
+    {
+      "nombre": "Error con signo, error absoluto y error relativo",
+      "latex": "E = p - p^*, \\quad E_a = |p - p^*|, \\quad E_r = \\frac{|p - p^*|}{|p|} \\; (p \\neq 0)",
+      "descripcion": "Medidas fundamentales de discrepancia entre el valor verdadero p y el aproximado p*."
+    },
+    {
+      "nombre": "Error relativo porcentual verdadero",
+      "latex": "e_t = \\frac{\\text{valor verdadero} - \\text{valor aproximado}}{\\text{valor verdadero}} \\times 100\\%",
+      "descripcion": "Expresa el error respecto del valor verdadero en términos porcentuales."
+    },
+    {
+      "nombre": "Error relativo porcentual aproximado (iterativo)",
+      "latex": "e_a = \\frac{\\text{aprox. actual} - \\text{aprox. anterior}}{\\text{aprox. actual}} \\times 100\\%",
+      "descripcion": "Estimación del error entre iteraciones sucesivas cuando se desconoce el valor verdadero."
+    },
+    {
+      "nombre": "Criterio de paro de Scarborough",
+      "latex": "|e_a| < e_s, \\quad e_s = \\left(0.5 \\times 10^{2-n}\\right)\\%",
+      "descripcion": "Tolerancia que garantiza al menos n cifras significativas correctas."
+    },
+    {
+      "nombre": "Resto de serie de Taylor / orden de truncamiento",
+      "latex": "R_n(x) = \\sum_{k=n+1}^{\\infty} \\frac{f^{(k)}(0)}{k!} x^k, \\quad E \\approx O(h^n)",
+      "descripcion": "Cuantificación del error por truncamiento al detener un proceso infinito en orden n."
+    },
+    {
+      "nombre": "Representación en punto flotante normalizado",
+      "latex": "x = m \\cdot b^e, \\quad \\frac{1}{b} \\le |m| < 1",
+      "descripcion": "Forma normalizada con mantisa m, base b y exponente e."
+    },
+    {
+      "nombre": "Épsilon de la máquina y cotas de representación",
+      "latex": "\\varepsilon = b^{1-t}, \\quad \\frac{|\\Delta x|}{|x|} \\le \\varepsilon \\; (\\text{corte}), \\quad \\frac{|\\Delta x|}{|x|} \\le \\frac{\\varepsilon}{2} \\; (\\text{redondeo})",
+      "descripcion": "Cota superior del error relativo de cuantificación para t dígitos en base b."
+    },
+    {
+      "nombre": "Cota de error en suma y resta",
+      "latex": "|\\Delta(x \\pm y)| \\le \\alpha + \\beta",
+      "descripcion": "Para aproximaciones con cotas |Δx| ≤ α y |Δy| ≤ β."
+    },
+    {
+      "nombre": "Cota de error en el producto",
+      "latex": "|\\Delta(xy)| \\le |x|\\beta + |y|\\alpha + \\alpha\\beta \\approx |x|\\beta + |y|\\alpha",
+      "descripcion": "Cota de primer orden del error propagado en la multiplicación."
+    },
+    {
+      "nombre": "Cota de error en el cociente",
+      "latex": "\\left|\\Delta\\!\\left(\\frac{x}{y}\\right)\\right| \\le \\frac{|y|\\alpha + |x|\\beta}{|y|^2 - |y|\\beta} \\quad (y \\neq 0,\\ |y| > \\beta)",
+      "descripcion": "Cota del error propagado en la división."
+    },
+    {
+      "nombre": "Crecimiento del error (lineal vs. exponencial)",
+      "latex": "|\\varepsilon(n)| \\approx K\\,n\\,E_0 \\; (\\text{lineal}), \\qquad |\\varepsilon(n)| \\approx K^n E_0 \\; (\\text{exponencial})",
+      "descripcion": "Criterio de estabilidad tras n pasos con error inicial E_0 y factor K."
+    },
+    {
+      "nombre": "Número de condición",
+      "latex": "\\text{Número de condición} = \\frac{x\\,f'(x)}{f(x)}",
+      "descripcion": "Factor de amplificación del error relativo de los datos en f(x)."
+    },
+    {
+      "nombre": "Propagación del error total",
+      "latex": "\\Delta y \\cong \\sum_{i=1}^{n} \\frac{\\partial f}{\\partial x_i} h_i, \\qquad |\\Delta y| \\le \\sum_{i=1}^{n} \\left|\\frac{\\partial f}{\\partial x_i}\\right| |h_i|",
+      "descripcion": "Fórmula fundamental de propagación de errores (h_i = Δx_i) y su cota superior."
+    }
+  ]
+}

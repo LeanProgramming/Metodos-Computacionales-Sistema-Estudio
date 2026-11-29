@@ -1,0 +1,114 @@
+{
+  "formulas": [
+    {
+      "nombre": "Esquema de Horner-Ruffini",
+      "latex": "b_n = a_n, \\qquad b_k = a_k + b_{k+1}x_0, \\quad k=n-1,\\dots,0",
+      "descripcion": "Evaluación eficiente de un polinomio en $x_0$ con costo lineal en el grado."
+    },
+    {
+      "nombre": "División sintética",
+      "latex": "P(x) = (x-x_0)Q(x) + b_0, \\qquad b_0 = P(x_0), \\quad P'(x_0)=Q(x_0)",
+      "descripcion": "Forma del cociente y del resto; base de la deflación y de la evaluación de derivadas."
+    },
+    {
+      "nombre": "Regla de los signos de Descartes",
+      "latex": "V(P) - 2k = \\text{número de raíces positivas}; \\qquad V(P(-x)) - 2k = \\text{número de raíces negativas}",
+      "descripcion": "Estima la cantidad posible de raíces reales a partir de los cambios de signo."
+    },
+    {
+      "nombre": "Teorema del Valor Intermedio (Bolzano)",
+      "latex": "f \\in C[a,b], \\; f(a)f(b) < 0 \\;\\Longrightarrow\\; \\exists\\, r \\in (a,b) : f(r)=0",
+      "descripcion": "Garantiza la existencia de al menos una raíz cuando hay cambio de signo."
+    },
+    {
+      "nombre": "Punto medio en bisección",
+      "latex": "p_n = a_n + \\frac{b_n-a_n}{2} = \\frac{a_n+b_n}{2}",
+      "descripcion": "Aproximación de la raíz en cada iteración del método del intervalo medio."
+    },
+    {
+      "nombre": "Cota de error de bisección",
+      "latex": "|p_n-p| \\le \\frac{b_n-a_n}{2} = \\frac{b-a}{2^n}, \\qquad n \\ge 1",
+      "descripcion": "El error absoluto queda acotado por el semiancho del intervalo actual."
+    },
+    {
+      "nombre": "Iteraciones necesarias en bisección",
+      "latex": "n \\ge \\log_2\\!\\left(\\frac{\\Delta x^0}{E_{a,d}}\\right) = \\frac{\\log(\\Delta x^0/E_{a,d})}{\\log 2}",
+      "descripcion": "Número de bisecciones para alcanzar una tolerancia absoluta dada."
+    },
+    {
+      "nombre": "Interpolación lineal (regula falsi)",
+      "latex": "x_3 = \\frac{x_1 f(x_2) - x_2 f(x_1)}{f(x_2)-f(x_1)}",
+      "descripcion": "Intersección con el eje $x$ de la secante que une dos puntos con cambio de signo."
+    },
+    {
+      "nombre": "Regula falsi (forma de Chapra)",
+      "latex": "x_r = x_u - \\frac{f(x_u)(x_l-x_u)}{f(x_l)-f(x_u)}",
+      "descripcion": "Expresión equivalente usada en los textos de ingeniería."
+    },
+    {
+      "nombre": "Iteración de Newton-Raphson",
+      "latex": "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}, \\qquad f'(x_n) \\neq 0",
+      "descripcion": "Intersección de la tangente en $x_n$ con el eje $x$."
+    },
+    {
+      "nombre": "Error de Newton en raíz simple",
+      "latex": "E_{t,i+1} \\approx -\\frac{f''(x_r)}{2f'(x_r)}\\,E_{t,i}^2",
+      "descripcion": "Evidencia la convergencia cuadrática cuando $f'(x_r)\\neq 0$."
+    },
+    {
+      "nombre": "Newton modificado para raíces múltiples",
+      "latex": "x_{n+1} = x_n - \\frac{f(x_n)f'(x_n)}{[f'(x_n)]^2 - f(x_n)f''(x_n)}",
+      "descripcion": "Restaura la convergencia cuadrática cuando la raíz es múltiple."
+    },
+    {
+      "nombre": "Iteración de punto fijo",
+      "latex": "x_{n+1} = g(x_n), \\qquad r = g(r) \\;\\Longleftrightarrow\\; f(r)=0",
+      "descripcion": "Reescritura equivalente del problema de búsqueda de raíces."
+    },
+    {
+      "nombre": "Convergencia del punto fijo",
+      "latex": "|g'(x)| \\le k < 1 \\;\\Longrightarrow\\; |p_n-p| \\le k^n \\max\\{p_0-a,\\,b-p_0\\}",
+      "descripcion": "Condición de contracción y cota del error de la iteración."
+    },
+    {
+      "nombre": "Cota del punto fijo con el primer paso",
+      "latex": "|p_n-p| \\le \\frac{k^n}{1-k}\\,|p_1-p_0|, \\qquad n \\ge 1",
+      "descripcion": "Cota práctica que no requiere conocer la raíz."
+    },
+    {
+      "nombre": "Orden de convergencia",
+      "latex": "\\lim_{n\\to\\infty} \\frac{|p_{n+1}-p|}{|p_n-p|^\\alpha} = \\lambda > 0",
+      "descripcion": "Define el orden $\\alpha$ y la constante asintótica $\\lambda$ de una sucesión."
+    },
+    {
+      "nombre": "Expansión de Taylor del error",
+      "latex": "E_{n+1} = E_n\\,\\phi'(r) + \\frac{E_n^2}{2!}\\phi''(r) + \\frac{E_n^3}{3!}\\phi'''(r) + \\cdots",
+      "descripcion": "Relaciona las derivadas de $\\phi$ en la raíz con el orden de convergencia."
+    },
+    {
+      "nombre": "Aceleración $\\Delta^2$ de Aitken",
+      "latex": "\\hat{x} = x_{n+1} - \\frac{(x_{n+1}-x_n)^2}{x_{n+1}-2x_n+x_{n-1}}",
+      "descripcion": "Mejora una sucesión linealmente convergente usando tres términos."
+    },
+    {
+      "nombre": "Aitken en diferencias hacia adelante",
+      "latex": "\\hat{p}_n = p_n - \\frac{(\\Delta p_n)^2}{\\Delta^2 p_n}, \\qquad \\Delta p_n = p_{n+1}-p_n",
+      "descripcion": "Notación de Burden & Faires para el proceso de Aitken."
+    },
+    {
+      "nombre": "Método de Steffensen",
+      "latex": "p_0^{(i+1)} = p_0^{(i)} - \\frac{\\left(p_1^{(i)}-p_0^{(i)}\\right)^2}{p_2^{(i)}-2p_1^{(i)}+p_0^{(i)}}",
+      "descripcion": "Punto fijo con Aitken reiniciado; logra orden cuadrático sin derivadas."
+    },
+    {
+      "nombre": "Newton de segundo orden (cátedra)",
+      "latex": "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n) - \\dfrac{f''(x_n)f(x_n)}{2f'(x_n)}}",
+      "descripcion": "Extensión con convergencia de orden superior, a costa de evaluar $f''$."
+    },
+    {
+      "nombre": "Error aproximado relativo porcentual",
+      "latex": "\\varepsilon_a = \\left| \\frac{x_r^{\\text{nuevo}} - x_r^{\\text{anterior}}}{x_r^{\\text{nuevo}}} \\right| 100\\%",
+      "descripcion": "Criterio de paro habitual en los métodos iterativos."
+    }
+  ]
+}

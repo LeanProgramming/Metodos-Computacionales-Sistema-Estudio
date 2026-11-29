@@ -1,0 +1,224 @@
+{
+  "preguntas": [
+    {
+      "enunciado": "En el modelo del paracaidista con $g=9.8\\ \\text{m/s}^2$, $m=68.1\\ \\text{kg}$ y $c=12.5\\ \\text{kg/s}$, si usamos un paso $\\Delta t = 2\\ \\text{s}$ y partimos de $v_0 = 0$, ¿cuál es la velocidad $v_1$ en $t=2\\ \\text{s}$ usando el método de Euler?",
+      "opciones": [
+        "$19.6\\ \\text{m/s}$",
+        "$16.4\\ \\text{m/s}$",
+        "$9.8\\ \\text{m/s}$",
+        "$24.5\\ \\text{m/s}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con Euler: $v_1 = v_0 + \\left(g - \\frac{c}{m}v_0\\right)\\Delta t = 0 + (9.8 - 0)\\cdot 2 = 19.6\\ \\text{m/s}$."
+    },
+    {
+      "enunciado": "Continuando el ejercicio anterior ($g=9.8$, $m=68.1$, $c=12.5$, $\\Delta t=2$, $v_1=19.6$), ¿cuál es el valor aproximado de $v_2$ en $t=4\\ \\text{s}$?",
+      "opciones": [
+        "$32.00\\ \\text{m/s}$",
+        "$39.20\\ \\text{m/s}$",
+        "$29.40\\ \\text{m/s}$",
+        "$19.60\\ \\text{m/s}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$k = c/m = 12.5/68.1 \\approx 0.18355$. Luego $v_2 = 19.6 + (9.8 - 0.18355 \\times 19.6)\\cdot 2 \\approx 19.6 + (9.8 - 3.5976)\\cdot 2 = 19.6 + 12.4048 \\approx 32.00\\ \\text{m/s}$."
+    },
+    {
+      "enunciado": "Usando la solución analítica exacta del paracaidista $v(t) = \\frac{g}{k}(1 - e^{-kt})$ con $g=9.8$, $k=c/m \\approx 0.1836\\ \\text{s}^{-1}$, ¿cuál es la velocidad exacta aproximada en $t=2\\ \\text{s}$?",
+      "opciones": [
+        "$16.41\\ \\text{m/s}$",
+        "$19.60\\ \\text{m/s}$",
+        "$12.50\\ \\text{m/s}$",
+        "$53.39\\ \\text{m/s}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$v(2) = \\frac{9.8}{0.1836}(1 - e^{-0.1836 \\times 2}) \\approx 53.38 \\times (1 - e^{-0.3672}) \\approx 53.38 \\times (1 - 0.6927) \\approx 16.41\\ \\text{m/s}$."
+    },
+    {
+      "enunciado": "Si se tienen los datos discretos $v(0)=0$ y $v(2)=18.5\\ \\text{m/s}$, ¿cuál es la aproximación por diferencia finita de $\\frac{dv}{dt}$ en el intervalo $[0, 2]$?",
+      "opciones": [
+        "$9.25\\ \\text{m/s}^2$",
+        "$18.5\\ \\text{m/s}^2$",
+        "$37.0\\ \\text{m/s}^2$",
+        "$4.625\\ \\text{m/s}^2$"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\frac{dv}{dt} \\approx \\frac{v(t_{i+1}) - v(t_i)}{t_{i+1} - t_i} = \\frac{18.5 - 0}{2 - 0} = 9.25\\ \\text{m/s}^2$."
+    },
+    {
+      "enunciado": "Un tanque recibe un flujo de entrada de $5\\ \\text{L/min}$ y tiene una salida de $3\\ \\text{L/min}$. Según la ley de conservación $\\text{Cambio} = \\text{incremento} - \\text{decremento}$, ¿cuál es la tasa de cambio y el estado del sistema?",
+      "opciones": [
+        "$+2\\ \\text{L/min}$; estado no estacionario (acumulación)",
+        "$0\\ \\text{L/min}$; estado estacionario",
+        "$-2\\ \\text{L/min}$; estado estacionario",
+        "$+8\\ \\text{L/min}$; estado no estacionario"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\text{Cambio} = 5 - 3 = +2\\ \\text{L/min}$. Como el cambio es distinto de cero, no está en estado estacionario."
+    },
+    {
+      "enunciado": "En un problema de balance de agua en estado estacionario, si las pérdidas totales suman $4.65\\ \\text{L/día}$ y las ganancias por alimentos y metabolismo son $1.35\\ \\text{L/día}$, ¿cuánta agua debe ingerirse como bebida?",
+      "opciones": [
+        "$3.30\\ \\text{L/día}$",
+        "$6.00\\ \\text{L/día}$",
+        "$1.35\\ \\text{L/día}$",
+        "$2.35\\ \\text{L/día}$"
+      ],
+      "correcta": 0,
+      "explicacion": "En estado estacionario $\\text{incremento} = \\text{decremento}$, por lo tanto $\\text{bebida} = \\text{pérdidas} - \\text{ganancias} = 4.65 - 1.35 = 3.30\\ \\text{L/día}$."
+    },
+    {
+      "enunciado": "¿Cómo se optimiza la expresión del método de Euler $v_{i+1} = v_i + \\left(g - \\frac{c}{m}v_i\\right)\\Delta t$ antes de codificar un ciclo de $1000$ iteraciones?",
+      "opciones": [
+        "Precalculando $k = c/m$ una sola vez fuera del ciclo para usar $v_{i+1} = v_i + (g - k\\,v_i)\\Delta t$",
+        "Recalculando $c/m$ dos veces dentro de cada iteración para verificar precisión",
+        "Reemplazando $g$ por un número aleatorio en cada paso",
+        "Eliminando el término $\\Delta t$ de la ecuación"
+      ],
+      "correcta": 0,
+      "explicacion": "Precalcular constantes como $k = c/m$ evita $1000$ divisiones redundantes dentro del bucle, optimizando el procesamiento."
+    },
+    {
+      "enunciado": "En un gráfico logarítmico ($\\log y$ vs $\\log x$), la relación potencial $y = c\\,x^n$ se representa como:",
+      "opciones": [
+        "Una línea recta",
+        "Una parábola cóncava hacia arriba",
+        "Una curva sinusoidal periódica",
+        "Una hipérbola asintótica al eje vertical"
+      ],
+      "correcta": 0,
+      "explicacion": "Al aplicar logaritmos, $\\log y = \\log c + n\\log x$, que tiene la forma lineal $Y = b + nX$, por lo que se visualiza como una recta."
+    },
+    {
+      "enunciado": "Para una red PERT mínima con dos caminos posibles de A hacia D: Camino 1 (A→B→D) con duraciones $2$ y $5$; Camino 2 (A→C→D) con duraciones $4$ y $4$. Aplicando enumeración, ¿cuál es el camino crítico y su duración?",
+      "opciones": [
+        "Camino 2 (A→C→D) con duración $8$",
+        "Camino 1 (A→B→D) con duración $7$",
+        "Camino 1 (A→B→D) con duración $5$",
+        "Ambos caminos son críticos con duración $15$"
+      ],
+      "correcta": 0,
+      "explicacion": "La enumeración evalúa todos los caminos: Camino 1 $= 2+5 = 7$ y Camino 2 $= 4+4 = 8$. El crítico es el de duración máxima ($8$)."
+    },
+    {
+      "enunciado": "Al aplicar el método de tanteos a $f(x) = x^4 - x - 3$ evaluando en $x=1.3$ y $x=1.4$, obtenemos $f(1.3) \\approx -1.4439$ y $f(1.4) \\approx -0.5584$, mientras en $x=1.5$ da $f(1.5) = 0.5625$. ¿Dónde se separa una raíz?",
+      "opciones": [
+        "En el intervalo $[1.4, 1.5]$",
+        "En el intervalo $[1.3, 1.4]$",
+        "En el intervalo $[0, 1.3]$ únicamente",
+        "No existe raíz entre $1.3$ y $1.5$"
+      ],
+      "correcta": 0,
+      "explicacion": "Hay un cambio de signo entre $f(1.4) < 0$ y $f(1.5) > 0$, lo que indica que al menos una raíz se encuentra en $[1.4, 1.5]$."
+    },
+    {
+      "enunciado": "En una simulación de Monte Carlo para estimar $\\pi$ lanzando $N = 1000$ puntos aleatorios en el cuadrado $[-1, 1]^2$, si $785$ puntos caen dentro del círculo unitario, ¿qué aproximación de $\\pi$ se obtiene?",
+      "opciones": [
+        "$3.140$",
+        "$0.785$",
+        "$1.570$",
+        "$3.925$"
+      ],
+      "correcta": 0,
+      "explicacion": "La fórmula de Monte Carlo es $\\pi \\approx 4 \\cdot \\frac{\\text{aciertos}}{N} = 4 \\cdot \\frac{785}{1000} = 3.140$."
+    },
+    {
+      "enunciado": "En la secuencia iterativa de Fibonacci definida por $F_0=0, F_1=1, F_n = F_{n-1} + F_{n-2}$, ¿cuál es el valor de $F_6$?",
+      "opciones": [
+        "$8$",
+        "$5$",
+        "$13$",
+        "$6$"
+      ],
+      "correcta": 0,
+      "explicacion": "$F_0=0, F_1=1, F_2=1, F_3=2, F_4=3, F_5=5, F_6=8$."
+    },
+    {
+      "enunciado": "Para calcular $s = \\sum_{i=0}^{3} \\frac{1}{i!}$ mediante un algoritmo iterativo, ¿qué resultado exacto se obtiene?",
+      "opciones": [
+        "$2.6667$ ($8/3$)",
+        "$1.6667$ ($5/3$)",
+        "$2.5000$ ($5/2$)",
+        "$2.7083$ ($65/24$)"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\frac{1}{0!} + \\frac{1}{1!} + \\frac{1}{2!} + \\frac{1}{3!} = 1 + 1 + 0.5 + \\frac{1}{6} = 2.6667$."
+    },
+    {
+      "enunciado": "Si un proceso iterativo definido por $x_{k+1} = \\frac{1}{2}\\left(x_k + \\frac{4}{x_k}\\right)$ parte de $x_0 = 1$, ¿cuáles son los valores de $x_1$ y $x_2$?",
+      "opciones": [
+        "$x_1 = 2.5$ y $x_2 = 2.05$",
+        "$x_1 = 2.0$ y $x_2 = 2.00$",
+        "$x_1 = 1.5$ y $x_2 = 1.75$",
+        "$x_1 = 3.0$ y $x_2 = 2.16$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x_1 = \\frac{1}{2}(1 + 4/1) = 2.5$; $x_2 = \\frac{1}{2}(2.5 + 4/2.5) = \\frac{1}{2}(2.5 + 1.6) = 2.05$."
+    },
+    {
+      "enunciado": "Dada la sucesión $x_k = \\frac{1}{k}$ que converge al valor verdadero $v = 0$, ¿a partir de qué valor mínimo $d$ se cumple la definición formal de convergencia $|x_k - v| < \\varepsilon$ para $\\varepsilon = 0.01$?",
+      "opciones": [
+        "$d = 100$ (para todo $k > 100$)",
+        "$d = 10$ (para todo $k > 10$)",
+        "$d = 50$ (para todo $k > 50$)",
+        "$d = 1000$ (para todo $k > 1000$)"
+      ],
+      "correcta": 0,
+      "explicacion": "Se requiere $|1/k - 0| < 0.01 \\Rightarrow 1/k < 1/100 \\Rightarrow k > 100$, por lo que $d(\\varepsilon) = 100$."
+    },
+    {
+      "enunciado": "En la función recursiva factorial $F(n) = n \\cdot F(n-1)$ con caso base $F(0)=1$, ¿qué ocurre si se omite el caso base al invocar $F(3)$?",
+      "opciones": [
+        "El algoritmo viola la propiedad de 'final cierto' entrando en recursión infinita",
+        "El algoritmo devuelve $6$ de manera más eficiente",
+        "El algoritmo se detiene automáticamente en $n=1$ devolviendo $0$",
+        "Se transforma en un algoritmo directo de $3$ pasos"
+      ],
+      "correcta": 0,
+      "explicacion": "Sin el caso base $F(0)=1$, $F(0)$ llamaría a $F(-1), F(-2), \\dots$ indefinidamente, incumpliendo el final cierto."
+    },
+    {
+      "enunciado": "¿Cuál de los siguientes algoritmos corresponde a la categoría de 'algoritmo directo'?",
+      "opciones": [
+        "Resolver una ecuación lineal $ax + b = 0$ ($a \\neq 0$) calculando $x = -b/a$",
+        "Aproximar $\\pi$ sumando términos de la serie alternante de Leibniz hasta lograr tolerancia",
+        "Aplicar el método de Newton-Raphson iterativamente hasta $|x_{k+1} - x_k| < 10^{-5}$",
+        "Simular $N$ lanzamientos aleatorios de Monte Carlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Un algoritmo directo alcanza el resultado final tras un número fijo y determinado de pasos (como despejar $x = -b/a$)."
+    },
+    {
+      "enunciado": "Si en el método de Euler se reduce el tamaño de paso $\\Delta t$ a la mitad (de $2\\ \\text{s}$ a $1\\ \\text{s}$) para simular un intervalo fijo de $0$ a $10\\ \\text{s}$, ¿cómo cambia la cantidad de pasos requeridos?",
+      "opciones": [
+        "Se duplica (pasa de $5$ a $10$ pasos)",
+        "Se reduce a la mitad (pasa de $5$ a $2.5$ pasos)",
+        "Se cuadruplica (pasa de $5$ a $20$ pasos)",
+        "Permanece constante en $5$ pasos"
+      ],
+      "correcta": 0,
+      "explicacion": "El número de pasos es $N = T/\\Delta t$. Reducir $\\Delta t$ a la mitad duplica la cantidad de cálculos, ilustrando el compromiso exactitud vs. costo."
+    },
+    {
+      "enunciado": "Si se aproxima $f(x)$ mediante un polinomio de Taylor $P_n(x)$ de grado $n=2$ alrededor de $x_0$, ¿qué forma tiene el término de error o resto $R_2(x)$ según Burden?",
+      "opciones": [
+        "$R_2(x) = \\frac{f^{(3)}(\\xi)}{3!}(x-x_0)^3$",
+        "$R_2(x) = \\frac{f^{(2)}(\\xi)}{2!}(x-x_0)^2$",
+        "$R_2(x) = \\frac{f^{(3)}(\\xi)}{2!}(x-x_0)^2$",
+        "$R_2(x) = f^{(3)}(\\xi)(x-x_0)^4$"
+      ],
+      "correcta": 0,
+      "explicacion": "La fórmula del resto de Taylor es $R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1}$. Para $n=2$, resulta $\\frac{f^{(3)}(\\xi)}{3!}(x-x_0)^3$."
+    },
+    {
+      "enunciado": "Si necesitás hallar la raíz positiva de $x^3 - 2x - 5 = 0$ sin disponer de una fórmula cerrada simple, ¿qué técnica numérica de la Unidad 1 aplicarías inicialmente para acotarla?",
+      "opciones": [
+        "Método de tanteos (barrido con un paso pequeño buscando cambios de signo)",
+        "Método de enumeración combinatoria de grafos PERT",
+        "Simulación estocástica de Monte Carlo sin evaluar la función",
+        "Método analítico directo despejando $x = -b/a$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los tanteos permiten barrer un intervalo y detectar cambios de signo en $f(x)$ para localizar y separar raíces cuando no hay solución analítica simple."
+    }
+  ]
+}

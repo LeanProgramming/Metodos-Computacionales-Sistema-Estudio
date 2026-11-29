@@ -1,0 +1,225 @@
+{
+  "unidad": 7,
+  "preguntas": [
+    {
+      "enunciado": "Un problema de valor inicial se plantea como $y'=f(x,y)$ con $y(x_0)=y_0$ sobre la malla $x_i=x_0+ih$. ¿Cuál es la diferencia esencial entre un método de un paso y uno multipaso para calcular $y_{i+1}$?",
+      "opciones": [
+        "El de un paso necesita sólo $y_i$ y evaluaciones de $f$ dentro del paso; el multipaso necesita varios valores anteriores $y_i,y_{i-1},y_{i-2},\\dots$ y sus derivadas $y'_j=f(x_j,y_j)$.",
+        "El de un paso necesita varios valores anteriores y el multipaso sólo $y_i$, porque interpola la pendiente en el intervalo anterior.",
+        "Ambos necesitan exactamente los mismos valores; la diferencia está únicamente en el tamaño de $h$.",
+        "El de un paso jamás usa $f$, en tanto que el multipaso la evalúa en cada punto de la malla."
+      ],
+      "correcta": 0,
+      "explicacion": "Euler, Euler modificado y Runge-Kutta son de un paso; los multipaso integran un polinomio apoyado en varias pendientes ya conocidas. Esa dependencia de varios valores es la que origina la necesidad de arranque."
+    },
+    {
+      "enunciado": "¿Qué significa que un método «no empieza por sí mismo» y cuál afirmación sobre el arranque es correcta?",
+      "opciones": [
+        "Significa que no puede generar los primeros valores a partir de la condición inicial: hay que arrancar con otro método. Euler modificado sí empieza solo: su predictor es $P(y_{i+1})=y_i+hf(x_i,y_i)$ y su corrector $C(y_{i+1})=y_i+\\frac{h}{2}[f(x_i,y_i)+f(x_{i+1},P(y_{i+1}))]$, el trapecio iterado hasta una tolerancia $E$.",
+        "Significa que el método requiere conocer la solución exacta en todo el intervalo; por eso Euler modificado no puede arrancar y debe usar RK4.",
+        "Significa que el método calcula $y_1$ pero no $y_0$; Milne puede empezar solo si se le da un $h$ suficientemente pequeño.",
+        "Significa que el método no usa derivadas; por eso Taylor y RK4 tampoco empiezan solos y requieren cuatro puntos previos."
+      ],
+      "correcta": 0,
+      "explicacion": "Euler modificado y RK4 (y las series de Taylor) empiezan solos; Milne, Adams y Hamming no. Euler modificado es el predictor-corrector más simple, trapecio aplicado a $y'=\\frac{dy}{dx}$, que se itera hasta $|C_{j+1}-C_j|<E$."
+    },
+    {
+      "enunciado": "¿Cuál es la EDO del ejercicio resuelto 2025 de arranque y qué valor da RK4 en $x=4{,}3$ con $y(4)=16$ y $h=0{,}1$?",
+      "opciones": [
+        "La EDO es $y'=\\dfrac{6x^2}{y}$ (no $\\dfrac{6x}{y}$); RK4 da $y(4{,}3)\\approx17{,}83333$, mientras la solución exacta $y=2x\\sqrt{x}$ vale $17{,}83333956$ en ese punto.",
+        "La EDO es $y'=\\dfrac{6x}{y}$; RK4 da $y(4{,}3)\\approx17{,}83333$ y la solución exacta es $y=2x\\sqrt{x}$.",
+        "La EDO es $y'=\\dfrac{6x^2}{y}$; el valor $17{,}83333$ corresponde a Euler modificado y RK4 da $18{,}45903$.",
+        "La EDO es $y'=\\dfrac{6x^2}{y}$; la solución exacta $y=2x\\sqrt{x}$ vale $18{,}45903573$ en $x=4{,}3$."
+      ],
+      "correcta": 0,
+      "explicacion": "La EDO correcta es $y'=\\dfrac{6x^2}{y}$. Con $h=0{,}1$, la tabla RK4 es $16$, $16{,}60373$, $17{,}21487$, $17{,}83333$; el error frente a $2x\\sqrt{x}$ es del orden de $10^{-6}$. El valor $18{,}45903573$ es la solución exacta en $x=4{,}4$, no en $4{,}3$."
+    },
+    {
+      "enunciado": "En RK4 clásico, ¿cuáles son las pendientes $k_1,\\dots,k_4$, con qué pesos se combinan y qué orden de error se asocia al paso y al error global?",
+      "opciones": [
+        "$k_1=hf(x_i,y_i)$, $k_2=hf(x_i+\\frac{h}{2},y_i+\\frac{k_1}{2})$, $k_3=hf(x_i+\\frac{h}{2},y_i+\\frac{k_2}{2})$, $k_4=hf(x_i+h,y_i+k_3)$, con $y_{i+1}=y_i+\\frac{1}{6}(k_1+2k_2+2k_3+k_4)$; error por paso $O(h^5)$ y global $O(h^4)$.",
+        "$k_1=hf(x_i,y_i)$, $k_2=hf(x_i+h,y_i+k_1)$, $k_3=hf(x_i+\\frac{h}{2},y_i+\\frac{k_2}{2})$, $k_4=hf(x_i+h,y_i+k_3)$, con pesos $\\frac{1}{6}(k_1+k_2+k_3+k_4)$ y error global $O(h^5)$.",
+        "$k_1=hf(x_i,y_i)$, $k_2=hf(x_i+\\frac{h}{2},y_i+\\frac{k_1}{2})$, $k_3=hf(x_i+\\frac{h}{2},y_i+\\frac{k_2}{2})$, $k_4=hf(x_i+h,y_i+k_3)$, con $y_{i+1}=y_i+\\frac{1}{6}(k_1+2k_2+2k_3+k_4)$; el error global es $O(h^5)$.",
+        "$k_1=hf(x_i,y_i)$, $k_2=hf(x_i+\\frac{h}{2},y_i+\\frac{k_1}{2})$, $k_3=hf(x_i+\\frac{h}{2},y_i+\\frac{k_2}{2})$, $k_4=hf(x_i,y_i+k_3)$, con peso $\\frac{1}{4}$ para cada $k_j$ y error por paso $O(h^4)$."
+      ],
+      "correcta": 0,
+      "explicacion": "RK4 evalúa al inicio, dos veces en puntos medios y al final, con pesos relativos $1:2:2:1$ sobre $6$. El error local es $O(h^5)$ y el acumulado $O(h^4)$; con $4$ evaluaciones por paso es el arranque habitual de Milne."
+    },
+    {
+      "enunciado": "¿Por qué Milne no empieza solo si usa $m=4$ franjas, y qué esquema de trabajo impone esa limitación?",
+      "opciones": [
+        "Necesita $m=4$ pendientes previas y, por tanto, cuatro valores $y_0,y_1,y_2,y_3$ con sus derivadas $y'_0,\\dots,y'_3$: primero arranca con Taylor, Euler modificado o RK4 y luego avanza con predictor y corrector; el error se arrastra entre pasos.",
+        "Porque $f$ no está definida en $x_0$; se calcula $y_0$ con RK4 y se aplica Milne desde $i=0$.",
+        "Porque sus cuatro franjas sólo requieren $y_i$ y $y_{i-1}$; el arranque sirve únicamente para elegir $h$.",
+        "Porque es un método de un paso con cuatro evaluaciones, como RK4, y necesita cuatro puntos para estimar el error local."
+      ],
+      "correcta": 0,
+      "explicacion": "El polinomio se integra desde $x_{i-m+1}$ hasta $x_{i+1}$: con $m=4$ hacen falta cuatro pendientes y cuatro valores previos. El esquema es de dos fases (arranque más avance multipaso) y el error ya no es independiente entre pasos. Chapra señala que todo multipaso es predictor-corrector, pero no todo predictor-corrector es multipaso."
+    },
+    {
+      "enunciado": "¿De dónde sale el predictor de Milne $P(y_{i+1})=y_{i-3}+\\frac{4h}{3}[2y'_i-y'_{i-1}+2y'_{i-2}]$?",
+      "opciones": [
+        "De integrar $y'$ desde $x_{i-3}$ hasta $x_{i+1}$ (cuatro franjas) reemplazándolo por un polinomio de segundo grado ajustado en $x_{i-2},x_{i-1},x_i$: es Newton-Cotes abierta de tres puntos, de orden $4$.",
+        "De aplicar Simpson $1/3$ entre $x_{i-1}$ y $x_{i+1}$ con $y'_{i-1},y'_i,P(y'_{i+1})$.",
+        "De interpolar cuatro pendientes $y'_{i-3},\\dots,y'_i$ con un polinomio de tercer grado y Newton-Cotes cerrada.",
+        "De truncar la serie de Taylor en $x_i$ en el término $h^4$ y descartar $O(h^5)$."
+      ],
+      "correcta": 0,
+      "explicacion": "El corrector sí es Simpson $1/3$ sobre $[x_{i-1},x_{i+1}]$. En el predictor los nodos de interpolación son interiores a $[x_{i-3},x_{i+1}]$ y no incluyen sus extremos: por eso es Newton-Cotes abierta. Su error local es proporcional a $h^5$ y el global $O(h^4)$."
+    },
+    {
+      "enunciado": "Tras predecir $y_{i+1}$, ¿qué pasos completan un ciclo del método de Milne de cuatro franjas?",
+      "opciones": [
+        "Se evalúa $P(y'_{i+1})=f(x_{i+1},P(y_{i+1}))$, se aplica el corrector $C(y_{i+1})=y_{i-1}+\\frac{h}{3}[y'_{i-1}+4y'_i+P(y'_{i+1})]$ (Simpson $1/3$), se reevalúa $P(y'_{i+1})\\leftarrow f(x_{i+1},C(y_{i+1}))$ y se itera hasta $|C_{j+1}-C_j|<E$, aceptando $y_{i+1}=C(y_{i+1})$.",
+        "Se calcula directamente $y_{i+1}=y_{i-3}+\\frac{4h}{3}[2y'_i-y'_{i-1}+2y'_{i-2}]$ y se descarta el corrector, porque ya es de orden $4$.",
+        "Se evalúa $f$ en $x_{i-3}$ y se aplica Simpson $1/3$ entre $x_{i-3}$ y $x_{i+1}$ con $y'_{i-3}$ y $y'_{i+1}$ solamente.",
+        "Se sustituye $y'_{i-1}$ por $P(y'_{i+1})$ en el predictor y se acepta el resultado sin iterar, cualquiera sea la tolerancia $E$."
+      ],
+      "correcta": 0,
+      "explicacion": "El orden es predecir, evaluar $f$ en el punto predicho, corregir con Simpson $1/3$, reevaluar y repetir si hace falta. En la práctica bastan una o dos correcciones; la convergencia se controla con $|C_{j+1}-C_j|<E$."
+    },
+    {
+      "enunciado": "¿Cómo se expresa el error local de Milne de cuatro franjas y por qué son equivalentes las notaciones de la cátedra, Chapra y Burden?",
+      "opciones": [
+        "La cátedra y Chapra escriben el error en valor de $y$ como $E_{\\mathrm{local}}\\le-\\frac{1}{90}h^5f^{(IV)}(\\theta)$ con $x_{i-3}<\\theta<x_{i-1}$; como $f^{(IV)}=y^{(5)}$, Burden usa $\\tau_{\\mathrm{pred}}=\\frac{14}{45}h^4y^{(5)}(\\xi)$ y $\\tau=-\\frac{h^4}{90}y^{(5)}(\\xi)$, divididos por $h$.",
+        "El error local es $-\\frac{1}{90}h^4f^{(IV)}(\\theta)$ y Burden lo escribe sin dividir por $h$, por lo que las notaciones difieren en un orden de $h$.",
+        "El error local es $-\\frac{8}{945}h^7f^{(VII)}(\\theta)$ y $f^{(VII)}=y^{(5)}$, de modo que coincide con el $\\tau$ de Burden.",
+        "El error local de Milne es $O(h^5)$ en valor de $y$ y el error global también es $O(h^5)$, porque no se acumula."
+      ],
+      "correcta": 0,
+      "explicacion": "El factor $h^5$ convierte el $\\tau$ de Burden (por unidad de $h$) en error de $y$. La igualdad $f^{(IV)}=y^{(5)}$ surge de derivar $y'=f(x,y)$. El error global de Milne es $O(h^4)$ y depende también de la estabilidad."
+    },
+    {
+      "enunciado": "¿Para qué sirve $D_i=C(y_{i+1})-P(y_{i+1})$ y cómo se aplican los modificadores de Milne de Chapra & Canale?",
+      "opciones": [
+        "Es un estimador en marcha del error: como predictor y corrector tienen errores de signos opuestos, $|D_i|$ indica crecimiento del error y aconseja reducir $h$. Los modificadores son $E_P=\\frac{28}{29}(y_i^m-y_i^0)$ —con $y_i$ del paso anterior— y $E_C=-\\frac{1}{29}(y_{i+1}^m-y_{i+1}^0)$, con $y_{i+1}\\approx C(y_{i+1})+E_C$, sin evaluar $f$ otra vez.",
+        "Es la diferencia entre el valor exacto y el predicho; los modificadores son $\\frac{28}{29}$ para el corrector y $-\\frac{1}{29}$ para el predictor, con $y_{i+1}^m-y_{i+1}^0$ en ambos.",
+        "Sirve para elegir el $h$ inicial: si $D_i=0$ se duplica $h$; los modificadores requieren una evaluación adicional de $f$ en cada paso.",
+        "Es el error global acumulado hasta $x_i$; por eso los modificadores se aplican sólo al último punto $y_N$."
+      ],
+      "correcta": 0,
+      "explicacion": "El subíndice $i$ del modificador del predictor corresponde al paso anterior (donde ya se conocen predicción y corrección iterada), mientras que el del corrector es $i+1$. Estos factores provienen de los coeficientes de error del par predictor-corrector y mejoran el resultado sin nueva evaluación de $f$."
+    },
+    {
+      "enunciado": "En el ejemplo de cátedra $y'=x+y$, $y(0)=0$, con $h=0{,}3$ y tolerancia $E=0{,}001$, la tabla $10.1$ incluye una sexta columna $C(y)$ iterado. ¿Qué valores contiene y qué representa?",
+      "opciones": [
+        "$1{,}119$, $1{,}981$, $3{,}249$, $5{,}066$, $7{,}623$: son los valores aceptados tras iterar el corrector hasta $|C_{j+1}-C_j|<E=0{,}001$ en $x=1{,}2,1{,}5,1{,}8,2{,}1,2{,}4$.",
+        "$1{,}119$, $1{,}982$, $3{,}249$, $5{,}066$, $7{,}622$: son los valores del corrector de una sola pasada, sin iterar.",
+        "$1{,}119$, $1{,}979$, $3{,}248$, $5{,}062$, $7{,}618$: son los valores del predictor $P(y)$ en esos mismos puntos.",
+        "$2{,}319$, $3{,}482$, $5{,}049$, $7{,}166$, $10{,}019$: son las derivadas predichas $P(y')$."
+      ],
+      "correcta": 0,
+      "explicacion": "La tabla distingue $P(y)$, $P(y')$, $C(y)$, $C(y')$ y, como sexta columna, el $C(y)$ iterado hasta la tolerancia. La pequeña diferencia entre predicción y corrección indica que $h=0{,}3$ es adecuado."
+    },
+    {
+      "enunciado": "¿Qué exige la condición de raíz y cómo se diferencian Milne y Adams-Bashforth de $4$ pasos?",
+      "opciones": [
+        "Exige $|\\lambda_j|\\le 1$ para todas las raíces y simples las que tienen $|\\lambda_j|=1$. Milne tiene $P(\\lambda)=\\lambda^4-1$, raíces $1,-1,i,-i$: cumple pero es sólo débilmente estable; Adams tiene $\\lambda^3(\\lambda-1)$, raíces $1,0,0,0$: es fuertemente estable.",
+        "Exige $|\\lambda_j|<1$ para todas las raíces; por eso Milne, con raíces $1,-1,i,-i$, no cumple y es inestable.",
+        "Exige que la raíz dominante sea $-1$; Adams es débilmente estable porque sus raíces $1,0,0,0$ están sobre el círculo unitario.",
+        "Exige $|\\lambda_j|\\le 1$ sólo para la raíz real positiva; las raíces complejas $i,-i$ no cuentan, por lo que Milne es fuertemente estable."
+      ],
+      "correcta": 0,
+      "explicacion": "Las raíces $-1,i,-i$ de Milne están sobre el círculo unitario y son simples: la condición se cumple, pero las perturbaciones no se amortiguan (la raíz $-1$ explica la oscilación de signo del error). Adams, con tres raíces nulas, es fuertemente estable."
+    },
+    {
+      "enunciado": "Diferencie estabilidad absoluta de estabilidad relativa para $y'=\\lambda y$ y relacione las condiciones $m>1$ y $m<1$ con los ejemplos de Burden y Chapra.",
+      "opciones": [
+        "La absoluta mira si la perturbación decae cuando decae la solución; la relativa mira error/solución: con $f_y<0$ ($y=Ae^{-x}$, $E=Be^{-mx}$) se pide $m>1$, y con $f_y>0$ ($y=Ae^{x}$, $E=Be^{mx}$) se pide $m<1$. En Burden, para $y'=-6y+6$ con $h=0{,}1$, Milne da $1{,}6450917$ frente a $1{,}0709304$ de Adams (exacto $1{,}0024788$); Chapra llega a $2831\\,\\%$ de error relativo con Milne.",
+        "La absoluta mira error/solución y la relativa el error en valor absoluto: con $f_y<0$ se pide $m<1$ y con $f_y>0$, $m>1$; en Burden Adams da $1{,}6450917$ y Milne $1{,}0709304$.",
+        "Ambas coinciden siempre: si el error absoluto está acotado, el relativo también; por eso Milne, con $1{,}6450917$, es tan bueno como Adams con $1{,}0709304$.",
+        "La estabilidad relativa sólo se aplica cuando $f_y=0$; en los ejemplos Chapra obtiene $2831\\,\\%$ con Adams y Milne da el valor exacto $1{,}0024788$."
+      ],
+      "correcta": 0,
+      "explicacion": "Un método puede ser absolutamente estable y relativamente inestable. Para $f_y<0$ el error $Be^{-mx}$ debe decrecer más rápido que $Ae^{-x}$ ($m>1$); para $f_y>0$, crecer más despacio ($m<1$). Los números de Burden y el $2831\\,\\%$ de Chapra muestran que mayor orden no implica mayor estabilidad."
+    },
+    {
+      "enunciado": "En la generalización de Milne a $6$ franjas del §$4.6$, ¿cuál es la fórmula del predictor?",
+      "opciones": [
+        "$P(y_{i+1})=y_{i-5}+\\frac{3h}{10}\\bigl[11y'_{i-4}-14y'_{i-3}+26y'_{i-2}-14y'_{i-1}+11y'_i\\bigr]$.",
+        "$P(y_{i+1})=y_{i-5}+\\frac{4h}{3}\\bigl[2y'_i-y'_{i-1}+2y'_{i-2}\\bigr]$.",
+        "$P(y_{i+1})=y_{i-3}+\\frac{3h}{10}\\bigl[11y'_{i-4}-14y'_{i-3}+26y'_{i-2}-14y'_{i-1}+11y'_i\\bigr]$.",
+        "$P(y_{i+1})=y_{i-5}+\\frac{2h}{45}\\bigl[7y'_{i-5}+32y'_{i-4}+12y'_{i-3}+32y'_{i-2}+7y'_{i-1}\\bigr]$."
+      ],
+      "correcta": 0,
+      "explicacion": "El predictor de $6$ franjas parte de $y_{i-5}$ y usa cinco pendientes con peso $\\frac{3h}{10}$; el de $4$ franjas parte de $y_{i-3}$ y usa el factor $\\frac{4h}{3}$. La generalización es de orden $6$ y cuesta más evaluaciones que la de $4$ franjas."
+    },
+    {
+      "enunciado": "En el esquema de Milne de $6$ franjas, ¿cuál es el corrector, qué error se cita y cuántos puntos iniciales requiere?",
+      "opciones": [
+        "$C(y_{i+1})=y_{i-3}+\\frac{2h}{45}\\bigl[7y'_{i-3}+32y'_{i-2}+12y'_{i-1}+32y'_i+7P(y'_{i+1})\\bigr]$, con $E\\le-\\frac{8}{945}h^7f^{(VII)}(\\theta)$ para $x_{i-5}<\\theta<x_{i-2}$ y seis puntos iniciales.",
+        "$C(y_{i+1})=y_{i-1}+\\frac{h}{3}\\bigl[y'_{i-1}+4y'_i+P(y'_{i+1})\\bigr]$, con $E\\le-\\frac{1}{90}h^5f^{(IV)}(\\theta)$ y cuatro puntos iniciales.",
+        "$C(y_{i+1})=y_{i-3}+\\frac{2h}{45}\\bigl[7y'_{i-3}+32y'_{i-2}+12y'_{i-1}+32y'_i+7P(y'_{i+1})\\bigr]$, con $E\\le-\\frac{1}{90}h^5f^{(IV)}(\\theta)$ y seis puntos iniciales.",
+        "$C(y_{i+1})=y_{i-5}+\\frac{3h}{10}\\bigl[11y'_{i-4}-14y'_{i-3}+26y'_{i-2}-14y'_{i-1}+11y'_i\\bigr]$, con $E\\le-\\frac{8}{945}h^7f^{(VII)}(\\theta)$ y cinco puntos iniciales."
+      ],
+      "correcta": 0,
+      "explicacion": "El corrector de $6$ franjas usa cinco pendientes con peso $\\frac{2h}{45}$ y parte de $y_{i-3}$; incluye $P(y'_{i+1})=f(x_{i+1},P(y_{i+1}))$. Su error es de orden $h^7$ en valor de $y$ (orden $6$) y necesita seis puntos iniciales: gana precisión pero es más delicado en estabilidad."
+    },
+    {
+      "enunciado": "¿Qué cambia Hamming respecto de Milne y cuáles son los coeficientes de su corrector?",
+      "opciones": [
+        "Conserva el predictor de Milne y usa $C(y_{i+1})=\\frac{1}{8}\\bigl\\{9y_i-y_{i-2}+3h\\bigl[P(y'_{i+1})+2y'_i-y'_{i-1}\\bigr]\\bigr\\}$, con $a_i=\\frac{9}{8}$, $a_{i-1}=0$, $a_{i-2}=-\\frac{1}{8}$, $b_{i+1}=\\frac{3}{8}$, $b_i=\\frac{3}{4}$, $b_{i-1}=-\\frac{3}{8}$.",
+        "Conserva el corrector de Milne y cambia el predictor por $\\frac{1}{8}[9y_i-y_{i-2}+3h(\\dots)]$, con coeficientes $\\frac{9}{8},\\frac{1}{8},\\frac{3}{8},\\frac{3}{4},\\frac{3}{8}$.",
+        "Usa el predictor de Milne y el corrector $\\frac{1}{8}[9y_i-y_{i-2}+3h(P(y'_{i+1})+2y'_i-y'_{i-1})]$, pero con $a_{i-1}=\\frac{9}{8}$ y $a_i=0$.",
+        "Cambia ambos: el predictor es el de Adams-Bashforth de $4$ pasos y el corrector el de Adams-Moulton de $3$ pasos, con coeficientes $\\frac{55}{24},-\\frac{59}{24},\\frac{37}{24},-\\frac{9}{24}$."
+      ],
+      "correcta": 0,
+      "explicacion": "El corrector de Hamming se construye para que las raíces parásitas queden dentro del círculo unitario. El término $y_{i-1}$ no aparece ($a_{i-1}=0$) y el coeficiente de $y_{i-2}$ es $-\\frac{1}{8}$; su error local es del orden de $h^5$."
+    },
+    {
+      "enunciado": "La cátedra imprime la ecuación $10.21$ como $h<0{,}75/f_y$. ¿Cómo debe citarse correctamente la cota de estabilidad del corrector de Hamming y por qué?",
+      "opciones": [
+        "Como $h<\\frac{0{,}75}{|f_y|}$ si $f_y<0$, $h<\\frac{0{,}4}{f_y}$ si $f_y>0$, y $h<\\frac{0{,}65}{|f_y|}$ para el Hamming modificado con $f_y<0$: sin el valor absoluto, la primera cota daría $h<0$ cuando $f_y<0$.",
+        "Como $h<\\frac{0{,}75}{f_y}$ si $f_y<0$, porque $f_y$ ya es negativa y el cociente es positivo; la cota del modificado es $h<\\frac{0{,}4}{f_y}$.",
+        "Como $h<\\frac{0{,}75}{|f_y|}$ también si $f_y>0$, y $h<\\frac{0{,}65}{f_y}$ para el modificado con $f_y>0$.",
+        "Como $h<0{,}75|f_y|$ si $f_y<0$ y $h<0{,}4f_y$ si $f_y>0$: el valor absoluto no es necesario porque la estabilidad no depende del signo de $f_y$."
+      ],
+      "correcta": 0,
+      "explicacion": "La nota de la cátedra aclara que la impresión $0{,}75/f_y$ es engañosa: con $f_y<0$ daría un paso negativo. Las cotas válidas son $h<\\frac{0{,}75}{|f_y|}$ para $f_y<0$, $h<\\frac{0{,}4}{f_y}$ para $f_y>0$ y $h<\\frac{0{,}65}{|f_y|}$ para la versión modificada con $f_y<0$."
+    },
+    {
+      "enunciado": "¿Cómo se corrigen predictor y corrector en el Hamming modificado y de dónde salen sus factores?",
+      "opciones": [
+        "$M=P-\\frac{112}{121}[P(y_i)-C(y_i)]$ y $F=C-\\frac{9}{121}[P-C]$; los factores $\\frac{112}{121}$ y $\\frac{9}{121}$ se obtienen de hacer que los términos de error de predictor y corrector se cancelen, y es la versión recomendada para intervalos muy largos.",
+        "$M=P-\\frac{9}{121}[P(y_i)-C(y_i)]$ y $F=C-\\frac{112}{121}[P-C]$; las fracciones provienen de la condición de raíz.",
+        "$M=P+\\frac{112}{121}[P(y_i)-C(y_i)]$ y $F=C+\\frac{9}{121}[P-C]$; se usan únicamente cuando $f_y>0$.",
+        "$M=P-\\frac{28}{29}[P(y_i)-C(y_i)]$ y $F=C+\\frac{1}{29}[P-C]$; son los mismos modificadores de Milne."
+      ],
+      "correcta": 0,
+      "explicacion": "Los modificadores $\\frac{112}{121}$ y $\\frac{9}{121}$ son propios de Hamming y anulan los términos de error del par; no deben confundirse con $\\frac{28}{29}$ y $-\\frac{1}{29}$ de Milne ni con $\\frac{251}{270}$ y $-\\frac{19}{270}$ de Adams."
+    },
+    {
+      "enunciado": "¿Qué par predictor-corrector de Adams se cita habitualmente y cómo se estima su error?",
+      "opciones": [
+        "Adams-Bashforth de $4$ pasos, $w_{i+1}^{(p)}=w_i+\\frac{h}{24}[55f_i-59f_{i-1}+37f_{i-2}-9f_{i-3}]$, y Adams-Moulton de $3$ pasos, $w_{i+1}=w_i+\\frac{h}{24}[9f(t_{i+1},w_{i+1}^{(p)})+19f_i-5f_{i-1}+f_{i-2}]$; $E_{AB}=\\frac{251}{720}y^{(5)}h^5$, $E_{AM}=-\\frac{19}{720}y^{(5)}h^5$, $C-P=O(h^5y^{(5)})$ y modificadores $\\frac{251}{270}$ y $-\\frac{19}{270}$; Adams es fuertemente estable.",
+        "Adams-Bashforth de $3$ pasos con $\\frac{h}{24}[9f_i-5f_{i-1}+f_{i-2}]$ como predictor y Adams-Moulton de $4$ pasos como corrector, con $E_{AB}=-\\frac{19}{720}y^{(5)}h^5$ y modificadores $\\frac{28}{29}$ y $-\\frac{1}{29}$.",
+        "El predictor de Milne con corrector de Adams-Moulton, con $C-P=O(h^4y^{(5)})$ y modificadores $\\frac{112}{121}$ y $\\frac{9}{121}$.",
+        "Adams-Bashforth de $4$ pasos y Adams-Moulton de $3$ pasos, pero con $E_{AB}=\\frac{251}{720}y^{(5)}h^5$ y $E_{AM}=\\frac{19}{720}y^{(5)}h^5$ (mismo signo) y raíces $1,-1,i,-i$."
+      ],
+      "correcta": 0,
+      "explicacion": "Los coeficientes $\\frac{251}{720}$ y $-\\frac{19}{720}$ tienen signos opuestos, por eso $C-P$ estima el error y de su cociente con los errores locales salen $\\frac{251}{270}$ y $-\\frac{19}{270}$. Las raíces $\\lambda^3(\\lambda-1)$ hacen a Adams fuertemente estable."
+    },
+    {
+      "enunciado": "En el ejemplo Burden $y'=y-t^2+1$, $y(0)=0{,}5$, $h=0{,}2$, aparecen $2{,}1272892$ y $2{,}1272056$ en $t=0{,}8$. ¿Qué es cada uno y qué valores se dan en $t=1$?",
+      "opciones": [
+        "$2{,}1272056$ es el corrector $w_4$ en $t=0{,}8$ (exacto $2{,}1272295$), mientras $2{,}1272892$ es la aproximación RK4 usada dentro del corrector, no el predictor; en $t=1$ el predictor es $2{,}6409314$, el corrector $2{,}6408286$ y la solución exacta $2{,}6408591$.",
+        "$2{,}1272056$ es la aproximación RK4 y $2{,}1272892$ es el predictor; en $t=1$ el corrector es $2{,}6409314$ y el predictor $2{,}6408286$.",
+        "Ambos son el predictor y el corrector respectivamente en $t=0{,}8$, y en $t=1$ el valor exacto es $2{,}6409314$.",
+        "$2{,}1272892$ es el valor exacto en $t=0{,}8$ y $2{,}1272056$ el predictor; en $t=1$ el exacto es $2{,}6408286$."
+      ],
+      "correcta": 0,
+      "explicacion": "La aclaración de la fuente es explícita: el número $2{,}1272892$ que aparece en el texto de Burden es la aproximación RK4 en $t=0{,}8$ empleada al evaluar el corrector, no un predictor. El valor aceptado por Adams en ese punto es $w_4=2{,}1272056$."
+    },
+    {
+      "enunciado": "Según la tabla PT$7.3$ de Chapra & Canale y la regla práctica de la cátedra, ¿qué método conviene para un intervalo muy largo con $f_y<0$ fuerte y cuándo se prefiere RK4 aunque cueste $4$ evaluaciones de $f$ por paso?",
+      "opciones": [
+        "Hamming, por su corrector estable; RK4 se prefiere cuando se quiere precisión de orden $4$ sin programar multipaso ni arranque, especialmente en intervalos cortos. Para muchos pasos con $f$ costosa, en cambio, Milne o Adams bastan con $2$ evaluaciones por paso, y cualquier predictor-corrector permite estimar el error con $C-P$.",
+        "Milne, porque su orden $4$ es superior; RK4 se usa sólo cuando $f_y>0$. Para intervalos cortos se recomienda Hamming.",
+        "Adams, porque es el único con control interno de error; RK4 nunca conviene frente a Milne. La regla de la cátedra dice que la estabilidad pesa menos que el orden en intervalos largos.",
+        "Euler modificado, por su bajo costo; RK4 se prefiere cuando se requiere $C-P$. En intervalos largos cualquier método funciona si $h$ es pequeño."
+      ],
+      "correcta": 0,
+      "explicacion": "PT$7.3$ recomienda Euler o Euler modificado para intervalos cortos, RK4 para precisión sin multipaso, Milne o Adams para muchos pasos con $f$ costosa, Hamming para intervalos muy largos o $f_y<0$ fuerte, y cualquier predictor-corrector cuando se necesita control interno de error. En intervalos largos la estabilidad pesa más que el orden."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "preguntas": [
+    {
+      "enunciado": "Con la tabla $x_i=0{,}2;\\;0{,}5;\\;0{,}8;\\;1{,}1;\\;1{,}4$ e $y_i=0{,}258;\\;2{,}535;\\;4{,}902;\\;6{,}722;\\;10{,}704$ (paso $h=0{,}3$), ¿cuál es la diagonal superior $y_0,\\;\\Delta y_0,\\;\\Delta^2 y_0,\\;\\Delta^3 y_0,\\;\\Delta^4 y_0$ que alimenta la fórmula ascendente?",
+      "opciones": [
+        "$0{,}258;\\;2{,}277;\\;0{,}090;\\;-0{,}637;\\;3{,}346$",
+        "$0{,}258;\\;3{,}982;\\;2{,}162;\\;2{,}709;\\;3{,}346$",
+        "$0{,}258;\\;2{,}367;\\;-0{,}547;\\;0{,}090;\\;2{,}709$",
+        "$2{,}277;\\;0{,}090;\\;-0{,}637;\\;3{,}346;\\;0$"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero, $\\Delta y_0=2{,}535-0{,}258=2{,}277$, $\\Delta y_1=4{,}902-2{,}535=2{,}367$, $\\Delta y_2=6{,}722-4{,}902=1{,}820$ y $\\Delta y_3=10{,}704-6{,}722=3{,}982$. Luego, $\\Delta^2y_0=2{,}367-2{,}277=0{,}090$, $\\Delta^2y_1=1{,}820-2{,}367=-0{,}547$, $\\Delta^2y_2=3{,}982-1{,}820=2{,}162$. Después, $\\Delta^3y_0=-0{,}547-0{,}090=-0{,}637$ y $\\Delta^3y_1=2{,}162-(-0{,}547)=2{,}709$. Finalmente, $\\Delta^4y_0=2{,}709-(-0{,}637)=3{,}346$."
+    },
+    {
+      "enunciado": "Para esa misma tabla con $h=0{,}3$, ¿qué valores de la variable normalizada $u$ se usan para interpolar en $x=0{,}35$ con Newton-Gregory ascendente y en $x=1{,}37$ con descendente?",
+      "opciones": [
+        "$u=0{,}5$ en la ascendente y $u=-0{,}1$ en la descendente",
+        "$u=0{,}15$ en la ascendente y $u=-0{,}03$ en la descendente",
+        "$u=1{,}5$ en la ascendente y $u=0{,}1$ en la descendente",
+        "$u=0{,}5$ en la ascendente y $u=0{,}1$ en la descendente"
+      ],
+      "correcta": 0,
+      "explicacion": "Ascendente: $u=\\dfrac{x-x_0}{h}=\\dfrac{0{,}35-0{,}2}{0{,}3}=\\dfrac{0{,}15}{0{,}3}=0{,}5$. Descendente: $u=\\dfrac{x-x_n}{h}=\\dfrac{1{,}37-1{,}4}{0{,}3}=\\dfrac{-0{,}03}{0{,}3}=-0{,}1$. El signo negativo es correcto porque el punto está antes del último nodo $x_n=1{,}4$."
+    },
+    {
+      "enunciado": "Usando la diagonal superior de la tabla ($y_0=0{,}258$, $\\Delta y_0=2{,}277$, $\\Delta^2y_0=0{,}090$, $\\Delta^3y_0=-0{,}637$, $\\Delta^4y_0=3{,}346$) con $u=0{,}5$, ¿cuál es $P(0{,}35)$?",
+      "opciones": [
+        "$P(0{,}35)=1{,}214734$",
+        "$P(0{,}35)=1{,}3454375$",
+        "$P(0{,}35)=1{,}38525$",
+        "$P(0{,}35)=1{,}274734$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los términos son $T_0=0{,}258$, $T_1=(0{,}5)(2{,}277)=1{,}1385$, $T_2=\\dfrac{0{,}5(-0{,}5)}{2}(0{,}090)=-0{,}01125$, $T_3=\\dfrac{0{,}5(-0{,}5)(-1{,}5)}{6}(-0{,}637)=-0{,}0398125$ y $T_4=\\dfrac{0{,}5(-0{,}5)(-1{,}5)(-2{,}5)}{24}(3{,}346)=-0{,}130703125$. Sumando: $0{,}258+1{,}1385-0{,}01125-0{,}0398125-0{,}130703125=1{,}214734$."
+    },
+    {
+      "enunciado": "Con la diagonal inferior ($y_n=10{,}704$, $\\nabla y_n=3{,}982$, $\\nabla^2y_n=2{,}162$, $\\nabla^3y_n=2{,}709$, $\\nabla^4y_n=3{,}346$) y $u=-0{,}1$, ¿cuál es $P(1{,}37)$ por Newton-Gregory descendente?",
+      "opciones": [
+        "$P(1{,}37)=10{,}062167$",
+        "$P(1{,}37)=10{,}20851$",
+        "$P(1{,}37)=10{,}1313035$",
+        "$P(1{,}37)=10{,}704$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los aportes son $T_0=10{,}704$, $T_1=(-0{,}1)(3{,}982)=-0{,}3982$, $T_2=\\dfrac{(-0{,}1)(0{,}9)}{2}(2{,}162)=-0{,}09729$, $T_3=\\dfrac{(-0{,}1)(0{,}9)(1{,}9)}{6}(2{,}709)=-0{,}0772065$ y $T_4=\\dfrac{(-0{,}1)(0{,}9)(1{,}9)(2{,}9)}{24}(3{,}346)=-0{,}0691367$. Por lo tanto, $10{,}704-0{,}3982-0{,}09729-0{,}0772065-0{,}0691367=10{,}062167$."
+    },
+    {
+      "enunciado": "Para estimar $\\ln(2)$ se usan los puntos $(1,\\;0)$ y $(4,\\;1{,}386294)$. ¿qué dan la interpolación lineal y su error relativo verdadero frente a $\\ln(2)\\approx0{,}693147$?",
+      "opciones": [
+        "$P_1(2)=0{,}462098$ y $\\varepsilon_t\\approx33{,}3\\%$",
+        "$P_2(2)=0{,}565844$ y $\\varepsilon_t\\approx18{,}4\\%$",
+        "$P_1(2)=0{,}693147$ y $\\varepsilon_t=0\\%$",
+        "$P_1(2)=0{,}346574$ y $\\varepsilon_t\\approx50\\%$"
+      ],
+      "correcta": 0,
+      "explicacion": "La recta secante da $P_1(2)=0+\\dfrac{1{,}386294-0}{4-1}(2-1)=\\dfrac{1{,}386294}{3}=0{,}462098$. El error relativo es $\\varepsilon_t=\\left|\\dfrac{0{,}693147-0{,}462098}{0{,}693147}\\right|\\times100\\%\\approx33{,}3\\%$."
+    },
+    {
+      "enunciado": "Al incorporar el tercer punto $(6,\\;1{,}791759)$ al problema anterior, ¿cuál es la estimación cuadrática de $\\ln(2)$ y su error relativo?",
+      "opciones": [
+        "$P_2(2)\\approx0{,}565844$ y $\\varepsilon_t\\approx18{,}4\\%$",
+        "$P_1(2)=0{,}462098$ y $\\varepsilon_t\\approx33{,}3\\%$",
+        "$P_2(2)\\approx0{,}565844$ y $\\varepsilon_t\\approx33{,}3\\%$",
+        "$P_2(2)=0{,}693147$ y $\\varepsilon_t=0\\%$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los coeficientes de Lagrange en $x=2$ son $L_1=\\dfrac{(2-1)(2-6)}{(4-1)(4-6)}=\\dfrac{2}{3}$, $L_2=\\dfrac{(2-1)(2-4)}{(6-1)(6-4)}=-\\dfrac{1}{5}$ y $L_0=\\dfrac{8}{15}$, pero $y_0=0$. Entonces $P_2(2)=\\dfrac{2}{3}(1{,}386294)-\\dfrac{1}{5}(1{,}791759)=0{,}924196-0{,}358352=0{,}565844$. El error es $\\left|\\dfrac{0{,}693147-0{,}565844}{0{,}693147}\\right|\\times100\\%\\approx18{,}4\\%$."
+    },
+    {
+      "enunciado": "En la interpolación parabólica progresiva de la tabla $(0,\\;63)$, $(5,\\;89)$, $(15,\\;173)$, $(30,\\;429)$, $(50,\\;963)$, ¿cuáles son $a_1$ y $P_1(10)$?",
+      "opciones": [
+        "$a_1=\\dfrac{26}{5}=5{,}2$ y $P_1(10)=115$",
+        "$a_1=5{,}2$ y $P_1(10)=63$",
+        "$a_1=\\dfrac{110}{10}=11$ y $P_1(10)=173$",
+        "$a_1=\\dfrac{32}{150}\\approx0{,}2133$ y $P_1(10)=125{,}5$"
+      ],
+      "correcta": 0,
+      "explicacion": "Se parte de $a_0=y_0=63$ y $P_0(x)=63$. Luego $a_1=\\dfrac{y_1-P_0(x_1)}{x_1-x_0}=\\dfrac{89-63}{5-0}=\\dfrac{26}{5}=5{,}2$. Así, $P_1(x)=63+5{,}2x$ y $P_1(10)=63+5{,}2(10)=63+52=115$."
+    },
+    {
+      "enunciado": "Continuando con esa tabla, ¿cuál es el coeficiente $a_2$ y el valor $P_2(10)$ según el procedimiento de la cátedra?",
+      "opciones": [
+        "$a_2=\\dfrac{32}{150}\\approx0{,}2133$ (redondeado a $0{,}21$) y $P_2(10)=125{,}5$",
+        "$a_2=\\dfrac{32}{150}\\approx0{,}2133$ y $P_2(10)\\approx125{,}667$",
+        "$a_2=0{,}21$ y $P_2(10)=115$",
+        "$a_2=\\dfrac{26}{5}$ y $P_2(10)=141$"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero $P_1(15)=63+5{,}2(15)=141$, por lo que el residuo en $x_2=15$ es $y_2-P_1(x_2)=173-141=32$. El denominador es $(15-0)(15-5)=150$, entonces $a_2=\\dfrac{32}{150}\\approx0{,}2133$; la cátedra usa $a_2=0{,}21$. Así, $P_2(10)=115+0{,}21(10)(10-5)=115+10{,}5=125{,}5$."
+    },
+    {
+      "enunciado": "En la etapa siguiente de la misma tabla, ¿cuáles son $a_3$ y $P_3(10)$?",
+      "opciones": [
+        "$a_3=\\dfrac{52{,}5}{11250}\\approx0{,}0047$ y $P_3(10)=124{,}325$",
+        "$a_3\\approx0{,}0047$ y $P_3(10)=126{,}675$",
+        "$a_3=\\dfrac{52{,}5}{150}\\approx0{,}35$ y $P_3(10)=97{,}5$",
+        "$a_3\\approx0{,}047$ y $P_3(10)=123{,}05$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con $a_2=0{,}21$ se obtiene $P_2(30)=63+5{,}2(30)+0{,}21(30)(25)=63+156+157{,}5=376{,}5$, luego el residuo en $x_3=30$ es $429-376{,}5=52{,}5$. El denominador es $(30-0)(30-5)(30-15)=30(25)(15)=11250$, por lo que $a_3=\\dfrac{52{,}5}{11250}\\approx0{,}0047$. Finalmente, $P_3(10)=125{,}5+0{,}0047(10)(5)(-5)=125{,}5-1{,}175=124{,}325$."
+    },
+    {
+      "enunciado": "De la tabla de viscosidad del agua $(0,\\;1{,}792)$, $(5,\\;1{,}519)$, $(10,\\;1{,}308)$, $(15,\\;1{,}140)$, ¿a qué temperatura corresponde $y^*=1{,}702$ mediante interpolación inversa lineal?",
+      "opciones": [
+        "$1{,}648^\\circ\\mathrm{C}$",
+        "$1{,}465^\\circ\\mathrm{C}$",
+        "$1{,}792^\\circ\\mathrm{C}$",
+        "$3{,}078^\\circ\\mathrm{C}$"
+      ],
+      "correcta": 0,
+      "explicacion": "El valor $1{,}702$ está entre $1{,}792$ y $1{,}519$, por lo que se invierten las columnas: $x(y)=x_0+\\dfrac{x_1-x_0}{y_1-y_0}(y-y_0)=0+\\dfrac{5-0}{1{,}519-1{,}792}(1{,}702-1{,}792)=\\dfrac{5}{-0{,}273}(-0{,}090)=\\dfrac{0{,}450}{0{,}273}\\approx1{,}648^\\circ\\mathrm{C}$."
+    },
+    {
+      "enunciado": "Resolver el mismo problema inverso de viscosidad con interpolación cuadrática (puntos $(1{,}792,\\;0)$, $(1{,}519,\\;5)$ y $(1{,}308,\\;10)$), ¿cuáles son las contribuciones y la temperatura resultante?",
+      "opciones": [
+        "$3{,}078-1{,}613=1{,}465^\\circ\\mathrm{C}$",
+        "$3{,}078+1{,}613=4{,}691^\\circ\\mathrm{C}$",
+        "$0+3{,}078=3{,}078^\\circ\\mathrm{C}$",
+        "$1{,}648^\\circ\\mathrm{C}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con Lagrange tratando a $y$ como variable independiente, el término de $x_0=0$ se anula. El de $x_1=5$ es $5\\dfrac{(1{,}702-1{,}792)(1{,}702-1{,}308)}{(1{,}519-1{,}792)(1{,}519-1{,}308)}=5\\dfrac{(-0{,}090)(0{,}394)}{(-0{,}273)(0{,}211)}\\approx3{,}078$. El de $x_2=10$ es $10\\dfrac{(1{,}702-1{,}792)(1{,}702-1{,}519)}{(1{,}308-1{,}792)(1{,}308-1{,}519)}=10\\dfrac{(-0{,}090)(0{,}183)}{(-0{,}484)(-0{,}211)}\\approx-1{,}613$. Sumando: $0+3{,}078-1{,}613=1{,}465^\\circ\\mathrm{C}$."
+    },
+    {
+      "enunciado": "Para la tabla corregida $x=-1,\\;0,\\;1,\\;2,\\;3,\\;4$ con $y=6,\\;3,\\;2,\\;7,\\;22,\\;51$ y $h=1$, ¿cuál es el grado mínimo del polinomio exacto y cuáles son sus coeficientes en la forma $P(x)=a_0+a_1u+a_2u(u-1)+a_3u(u-1)(u-2)$ con $u=x+1$?",
+      "opciones": [
+        "Grado $3$, con $a_0=6$, $a_1=-3$, $a_2=1$ y $a_3=\\dfrac{2}{3}$",
+        "Grado $2$, con $a_0=6$, $a_1=-3$ y $a_2=1$",
+        "Grado $3$, con $a_0=6$, $a_1=-3$, $a_2=2$ y $a_3=\\dfrac{1}{3}$",
+        "Grado $5$, con $a_0=6$, $a_1=-3$, $a_2=1$, $a_3=\\dfrac{2}{3}$, $a_4=0$ y $a_5=0$"
+      ],
+      "correcta": 0,
+      "explicacion": "Las diferencias son $\\Delta y=-3,\\;-1,\\;5,\\;15,\\;29$; $\\Delta^2y=2,\\;6,\\;10,\\;14$ y $\\Delta^3y=4,\\;4,\\;4$, constante, mientras que $\\Delta^4y=0,\\;0$. Por lo tanto el polinomio es exactamente cúbico. Como $u=\\dfrac{x-(-1)}{1}=x+1$, los coeficientes son $a_0=y_0=6$, $a_1=\\dfrac{\\Delta y_0}{1!\\,h}=-3$, $a_2=\\dfrac{\\Delta^2y_0}{2!\\,h^2}=\\dfrac{2}{2}=1$ y $a_3=\\dfrac{\\Delta^3y_0}{3!\\,h^3}=\\dfrac{4}{6}=\\dfrac{2}{3}$."
+    },
+    {
+      "enunciado": "Usando la tabla corregida del ejercicio anterior, ¿cuál es $P(3{,}7)$ calculada con Newton-Gregory descendente desde $x_n=4$?",
+      "opciones": [
+        "$P(3{,}7)=40{,}592$",
+        "$P(3{,}7)=40{,}83$",
+        "$P(3{,}7)=41{,}3$",
+        "$P(3{,}7)=51$"
+      ],
+      "correcta": 0,
+      "explicacion": "Se tiene $u=\\dfrac{3{,}7-4}{1}=-0{,}3$ y la diagonal inferior $\\nabla y_4=51-22=29$, $\\nabla^2y_4=29-15=14$, $\\nabla^3y_4=14-10=4$. Entonces $P(3{,}7)=51+(-0{,}3)(29)+\\dfrac{(-0{,}3)(0{,}7)}{2}(14)+\\dfrac{(-0{,}3)(0{,}7)(1{,}7)}{6}(4)=51-8{,}7-1{,}47-0{,}238=40{,}592$."
+    },
+    {
+      "enunciado": "En la misma tabla corregida, ¿qué valores de $u$ se emplearían respectivamente para $x=-0{,}4$ con la fórmula ascendente y para $x=3{,}7$ con la descendente?",
+      "opciones": [
+        "$u=0{,}6$ y $u=-0{,}3$",
+        "$u=-0{,}6$ y $u=0{,}3$",
+        "$u=0{,}4$ y $u=-0{,}3$",
+        "$u=0{,}6$ y $u=-0{,}7$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con origen en $x_0=-1$, $u=\\dfrac{-0{,}4-(-1)}{1}=0{,}6$, valor positivo y cercano a cero, propia de la ascendente. Con origen en $x_n=4$, $u=\\dfrac{3{,}7-4}{1}=-0{,}3$, valor negativo en el último tramo, propia de la descendente."
+    },
+    {
+      "enunciado": "Con la tabla de $h=0{,}3$ se desea extrapolar hacia adelante hasta $x=1{,}55$ usando la fórmula descendente ($u=0{,}5$). ¿qué valor se obtiene?",
+      "opciones": [
+        "$P(1{,}55)\\approx15{,}267234$",
+        "$P(1{,}55)\\approx14{,}352313$",
+        "$P(1{,}55)\\approx13{,}50575$",
+        "$P(1{,}55)=10{,}704$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con $u=\\dfrac{1{,}55-1{,}4}{0{,}3}=0{,}5$ se suman $10{,}704$, $(0{,}5)(3{,}982)=1{,}991$, $\\dfrac{0{,}5(1{,}5)}{2}(2{,}162)=0{,}81075$, $\\dfrac{0{,}5(1{,}5)(2{,}5)}{6}(2{,}709)=0{,}8465625$ y $\\dfrac{0{,}5(1{,}5)(2{,}5)(3{,}5)}{24}(3{,}346)=0{,}914921875$. El total es $10{,}704+1{,}991+0{,}81075+0{,}8465625+0{,}914921875=15{,}267234$."
+    },
+    {
+      "enunciado": "Con la tabla de $h=0{,}3$, ¿cuáles son la estimación lineal y la corrección cuadrática en $x=0{,}65$, donde $u=1{,}5$?",
+      "opciones": [
+        "$P_1(0{,}65)=3{,}6735$ y $P_2(0{,}65)=3{,}70725$",
+        "$P_1(0{,}65)=3{,}6735$ y $P_2(0{,}65)=3{,}6735$",
+        "$P_1(0{,}65)=3{,}4155$ y $P_2(0{,}65)=3{,}44925$",
+        "$P_1(0{,}65)=3{,}70725$ y $P_2(0{,}65)=3{,}6735$"
+      ],
+      "correcta": 0,
+      "explicacion": "El término lineal es $u\\Delta y_0=(1{,}5)(2{,}277)=3{,}4155$, por lo que $P_1(0{,}65)=0{,}258+3{,}4155=3{,}6735$. La corrección por concavidad es $\\dfrac{u(u-1)}{2}\\Delta^2y_0=\\dfrac{1{,}5(0{,}5)}{2}(0{,}090)=0{,}03375$. Así, $P_2(0{,}65)=3{,}6735+0{,}03375=3{,}70725$."
+    },
+    {
+      "enunciado": "Para las presiones de vapor $P$ en función de $T$ con nodos irregulares $(10,\\;9{,}2)$, $(25,\\;23{,}8)$, $(50,\\;92{,}5)$ y $(80,\\;355{,}1)$, ¿cuál es la estimación de Lagrange en $T=40^\\circ\\mathrm{C}$?",
+      "opciones": [
+        "$P(40)\\approx54{,}198\\;\\mathrm{mm\\,Hg}$",
+        "$P(40)=38{,}4\\;\\mathrm{mm\\,Hg}$",
+        "$P(40)=58{,}365\\;\\mathrm{mm\\,Hg}$",
+        "$P(40)=92{,}5\\;\\mathrm{mm\\,Hg}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Los polinomios base evaluados en $40$ son $L_{3,0}=-\\dfrac{1}{7}$, $L_{3,1}=\\dfrac{32}{55}$, $L_{3,2}=\\dfrac{3}{5}$ y $L_{3,3}=-\\dfrac{3}{77}$. Entonces $P(40)=9{,}2\\left(-\\dfrac{1}{7}\\right)+23{,}8\\left(\\dfrac{32}{55}\\right)+92{,}5\\left(\\dfrac{3}{5}\\right)+355{,}1\\left(-\\dfrac{3}{77}\\right)=-1{,}314286+13{,}847273+55{,}5-13{,}835065\\approx54{,}198\\;\\mathrm{mm\\,Hg}$."
+    },
+    {
+      "enunciado": "Aplicando interpolación parabólica progresiva a esa misma tabla de presiones, ¿cuál es el coeficiente $a_2$ correspondiente al tercer punto $(50,\\;92{,}5)$?",
+      "opciones": [
+        "$a_2=\\dfrac{44{,}3667}{1000}\\approx0{,}04437$",
+        "$a_2=\\dfrac{14{,}6}{15}\\approx0{,}9733$",
+        "$a_2=\\dfrac{106{,}955}{115500}\\approx0{,}000926$",
+        "$a_2=44{,}3667$"
+      ],
+      "correcta": 0,
+      "explicacion": "Se parte de $a_0=9{,}2$ y $a_1=\\dfrac{23{,}8-9{,}2}{25-10}=\\dfrac{14{,}6}{15}\\approx0{,}9733$, de modo que $P_1(50)=9{,}2+0{,}9733(50-10)\\approx48{,}1333$. El residuo es $92{,}5-48{,}1333=44{,}3667$ y el denominador es $(50-10)(50-25)=1000$. Por lo tanto $a_2=\\dfrac{44{,}3667}{1000}\\approx0{,}04437$."
+    },
+    {
+      "enunciado": "En la misma tabla de presiones, ¿cuál es el coeficiente $a_3$ y el valor final $P_3(40)$?",
+      "opciones": [
+        "$a_3\\approx0{,}000926$ y $P_3(40)\\approx54{,}198\\;\\mathrm{mm\\,Hg}$",
+        "$a_3\\approx0{,}000926$ y $P_3(40)=58{,}365\\;\\mathrm{mm\\,Hg}$",
+        "$a_3\\approx0{,}00926$ y $P_3(40)\\approx34{,}865\\;\\mathrm{mm\\,Hg}$",
+        "$a_3\\approx0{,}000926$ y $P_3(40)\\approx62{,}532\\;\\mathrm{mm\\,Hg}$"
+      ],
+      "correcta": 0,
+      "explicacion": "Con $a_2\\approx0{,}0443667$ se obtiene $P_2(80)=9{,}2+0{,}9733(70)+0{,}0443667(70)(55)\\approx248{,}145$, luego el residuo en $T_3=80$ es $355{,}1-248{,}145=106{,}955$. El denominador es $(80-10)(80-25)(80-50)=115500$, así que $a_3=\\dfrac{106{,}955}{115500}\\approx0{,}000926$. Como $P_2(40)=58{,}365$, se tiene $P_3(40)=58{,}365+0{,}000926(40-10)(40-25)(40-50)=58{,}365-4{,}167\\approx54{,}198\\;\\mathrm{mm\\,Hg}$."
+    },
+    {
+      "enunciado": "Se interpola $f(x)=\\sin(x)$ en $\\left[0,\\;\\dfrac{\\pi}{2}\\right]$ con los cuatro nodos $0,\\;\\dfrac{\\pi}{6},\\;\\dfrac{\\pi}{3},\\;\\dfrac{\\pi}{2}$. ¿cuál es la cota superior del error $|E_3(x)|$?",
+      "opciones": [
+        "$|E_3(x)|\\le\\dfrac{1}{4!}\\max\\left|x\\left(x-\\dfrac{\\pi}{6}\\right)\\left(x-\\dfrac{\\pi}{3}\\right)\\left(x-\\dfrac{\\pi}{2}\\right)\\right|\\approx0{,}00313$",
+        "$|E_3(x)|\\le\\dfrac{1}{3!}\\max\\left|x\\left(x-\\dfrac{\\pi}{6}\\right)\\left(x-\\dfrac{\\pi}{3}\\right)\\left(x-\\dfrac{\\pi}{2}\\right)\\right|\\approx0{,}0125$",
+        "$|E_3(x)|\\le\\dfrac{\\pi/2}{4!}\\max\\left|x\\left(x-\\dfrac{\\pi}{6}\\right)\\left(x-\\dfrac{\\pi}{3}\\right)\\left(x-\\dfrac{\\pi}{2}\\right)\\right|\\approx0{,}00492$",
+        "$|E_3(x)|\\le\\dfrac{1}{5!}\\max\\left|x\\left(x-\\dfrac{\\pi}{6}\\right)\\left(x-\\dfrac{\\pi}{3}\\right)\\left(x-\\dfrac{\\pi}{2}\\right)\\right|\\approx0{,}000626$"
+      ],
+      "correcta": 0,
+      "explicacion": "Como $f^{(4)}(x)=\\sin(x)$ y $|\\sin(x)|\\le1$ en $\\left[0,\\;\\dfrac{\\pi}{2}\\right]$, se toma $M=1$. Con $n=3$ nodos interiores más el extremo, hay $4$ factores y $(n+1)!=4!=24$; entonces $|E_3(x)|\\le\\dfrac{1}{4!}\\max\\left|\\prod_{i=0}^{3}(x-x_i)\\right|$. El máximo del producto en el intervalo es aproximadamente $0{,}075161$, por lo que la cota es $\\dfrac{0{,}075161}{24}\\approx0{,}00313$."
+    }
+  ]
+}

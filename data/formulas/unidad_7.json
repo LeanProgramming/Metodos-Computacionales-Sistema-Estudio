@@ -1,0 +1,114 @@
+﻿{
+  "formulas": [
+    {
+      "nombre": "Serie de Taylor para arranque (PVI)",
+      "latex": "y'=f(x,y),\\qquad y(x_0)=y_0;\\qquad y(x_i+h)=y(x_i)+h\\,y'(x_i)+\\dfrac{h^2}{2!}y''(x_i)+\\cdots+\\dfrac{h^n}{n!}y^{(n)}(x_i)+O(h^{n+1})",
+      "descripcion": "Para el PVI $y'=f(x,y), y(x_0)=y_0$, la serie de Taylor genera los valores de arranque $y_1,y_2,y_3$ derivando $y'=f(x,y)$; las derivadas se evalúan en la malla $x_i=x_0+ih$."
+    },
+    {
+      "nombre": "Euler y error de truncamiento",
+      "latex": "y_{i+1}=y_i+h\\,f(x_i,y_i),\\qquad E_{\\mathrm{trunc}}=\\dfrac{h^2}{2}y''(\\xi)",
+      "descripcion": "Polinomio de Taylor de orden 1; método de un paso que empieza por sí mismo. El error local de truncamiento se evalúa en $\\xi$ entre $x_i$ y $x_{i+1}$."
+    },
+    {
+      "nombre": "Euler modificado: predictor y corrector",
+      "latex": "P(y_{i+1})=y_i+h\\,f(x_i,y_i),\\qquad C(y_{i+1})=y_i+\\dfrac{h}{2}\\bigl[f(x_i,y_i)+f\\bigl(x_{i+1},P(y_{i+1})\\bigr)\\bigr]",
+      "descripcion": "Predictor explícito (Euler) y corrector tipo trapecio, $y_{i+1}=y_i+\\frac{h}{2}(f_i+f_{i+1})$; se itera hasta $|C_{j+1}-C_j|<E$. Empieza por sí mismo y es de orden 2."
+    },
+    {
+      "nombre": "RK4: etapas k1 a k4",
+      "latex": "k_1=h\\,f(x_i,y_i),\\quad k_2=h\\,f\\bigl(x_i+\\dfrac{h}{2},y_i+\\dfrac{k_1}{2}\\bigr),\\quad k_3=h\\,f\\bigl(x_i+\\dfrac{h}{2},y_i+\\dfrac{k_2}{2}\\bigr),\\quad k_4=h\\,f(x_i+h,y_i+k_3)",
+      "descripcion": "Cuatro pendientes evaluadas en puntos intermedios del paso; con $4$ evaluaciones de $f$ por paso genera el arranque que necesita Milne sin requerir derivadas de orden superior."
+    },
+    {
+      "nombre": "RK4: combinación final y orden",
+      "latex": "y_{i+1}=y_i+\\dfrac{1}{6}(k_1+2k_2+2k_3+k_4),\\qquad E=O(h^5)\\ \\text{por paso},\\qquad E_{\\mathrm{global}}=O(h^4)",
+      "descripcion": "Forma general $y_{i+1}=y_i+a_1k_1+\\cdots+a_nk_n$ con pesos $1/6,1/3,1/3,1/6$. RK4 es de orden 4: error local $O(h^5)$ por paso y error global $O(h^4)$."
+    },
+    {
+      "nombre": "Predictor de Milne (4 franjas)",
+      "latex": "P(y_{i+1})=y_{i-3}+\\dfrac{4h}{3}\\bigl(2y'_i-y'_{i-1}+2y'_{i-2}\\bigr)",
+      "descripcion": "Newton-Cotes abierta de tres puntos integrada sobre $[x_{i-3},x_{i+1}]$ (ecuación 10.5). Es de orden 4: su error local es proporcional a $h^5$. Requiere cuatro puntos iniciales $y_0,y_1,y_2,y_3$."
+    },
+    {
+      "nombre": "Corrector de Milne",
+      "latex": "C(y_{i+1})=y_{i-1}+\\dfrac{h}{3}\\bigl(y'_{i-1}+4y'_i+P(y'_{i+1})\\bigr),\\qquad P(y'_{i+1})=f\\bigl(x_{i+1},P(y_{i+1})\\bigr)",
+      "descripcion": "Simpson 1/3 entre $x_{i-1}$ y $x_{i+1}$ (ecuación 10.6); el valor corregido puede reemplazarse como nueva predicción hasta convergencia."
+    },
+    {
+      "nombre": "Error local de Milne y tau de Burden",
+      "latex": "E_{\\mathrm{local}}\\le-\\dfrac{1}{90}h^5f^{(IV)}(\\theta),\\qquad x_{i-3}<\\theta<x_{i-1};\\qquad \\tau_{\\mathrm{pred}}=\\dfrac{14}{45}h^4y^{(5)}(\\xi),\\qquad \\tau_{\\mathrm{corr}}=-\\dfrac{h^4}{90}y^{(5)}(\\xi)",
+      "descripcion": "Como $f^{(IV)}=y^{(5)}$, las tres notaciones son equivalentes: Burden divide $\\tau$ por $h$ (potencia $h^4$), mientras que la cátedra y Chapra escriben el error en valor de $y$ (potencia $h^5$). El error global de Milne es $O(h^4)$."
+    },
+    {
+      "nombre": "Estimador de error D = C - P",
+      "latex": "D_i=C(y_{i+1})-P(y_{i+1})",
+      "descripcion": "Predictor y corrector tienen errores de signos opuestos: $D_i$ estima el error en marcha sin evaluaciones extra de $f$. Si $|D_i|$ crece de forma sostenida hay que reducir $h$."
+    },
+    {
+      "nombre": "Modificadores de Milne",
+      "latex": "E_P=\\dfrac{28}{29}\\bigl(y_i^{m}-y_i^{0}\\bigr),\\qquad E_C=-\\dfrac{1}{29}\\bigl(y_{i+1}^{m}-y_{i+1}^{0}\\bigr),\\qquad y_{i+1}\\approx C(y_{i+1})+E_C",
+      "descripcion": "$y^0$ es la predicción y $y^m$ la corrección iterada; corrigen ambos valores usando $C-P$ sin hacer otra evaluación de $f$."
+    },
+    {
+      "nombre": "Milne generalizado a 6 franjas: predictor",
+      "latex": "P(y_{i+1})=y_{i-5}+\\dfrac{3h}{10}\\bigl(11y'_{i-4}-14y'_{i-3}+26y'_{i-2}-14y'_{i-1}+11y'_i\\bigr)",
+      "descripcion": "Extensión a seis franjas de orden 6 (ecs. 10.8-10.10); requiere seis puntos iniciales y más evaluaciones por paso."
+    },
+    {
+      "nombre": "Milne generalizado a 6 franjas: corrector",
+      "latex": "C(y_{i+1})=y_{i-3}+\\dfrac{2h}{45}\\bigl(7y'_{i-3}+32y'_{i-2}+12y'_{i-1}+32y'_i+7P(y'_{i+1})\\bigr)",
+      "descripcion": "Corrector de seis franjas, más preciso pero más delicado en estabilidad que el de cuatro franjas."
+    },
+    {
+      "nombre": "Milne generalizado a 6 franjas: error",
+      "latex": "E\\le-\\dfrac{8}{945}h^7f^{(VII)}(\\theta),\\qquad x_{i-5}<\\theta<x_{i-2}",
+      "descripcion": "Error local de orden $h^7$, correspondiente a un método de orden 6; la ganancia de precisión se paga con más evaluaciones y menor robustez."
+    },
+    {
+      "nombre": "Condición de raíz",
+      "latex": "|\\lambda_j|\\le 1\\ \\forall j,\\qquad |\\lambda_j|=1\\ \\Rightarrow\\ \\lambda_j\\ \\text{simple}",
+      "descripcion": "Al linealizar el método multipaso se obtiene $P(\\lambda)=0$; todas las raíces deben quedar en el círculo unitario y las que están en la frontera deben ser simples."
+    },
+    {
+      "nombre": "Raíces de Milne y de Adams",
+      "latex": "P_{\\mathrm{Milne}}(\\lambda)=\\lambda^4-1=0\\;\\Rightarrow\\;\\lambda\\in\\{1,-1,i,-i\\},\\qquad P_{\\mathrm{Adams}}(\\lambda)=\\lambda^4-\\lambda^3=\\lambda^3(\\lambda-1)=0\\;\\Rightarrow\\;\\lambda\\in\\{1,0,0,0\\}",
+      "descripcion": "Milne cumple la condición de raíz pero es débilmente estable (raíces $-1,i,-i$ sobre el círculo, con oscilación de signo del error); Adams-Bashforth de 4 pasos es fuertemente estable."
+    },
+    {
+      "nombre": "Estabilidad absoluta y cotas de Hamming",
+      "latex": "z=h\\lambda,\\qquad f_y=\\dfrac{\\partial f}{\\partial y};\\qquad h<\\dfrac{0{,}75}{|f_y|}\\ (f_y<0),\\qquad h<\\dfrac{0{,}4}{f_y}\\ (f_y>0),\\qquad h<\\dfrac{0{,}65}{|f_y|}\\ (f_y<0,\\ \\text{modificado})",
+      "descripcion": "El modelo de prueba es $y'=\\lambda y$ con $z=h\\lambda$: el método es absolutamente estable si la perturbación decae cuando la solución exacta decae. La ecuación 10.21 impresa $0{,}75/f_y$ daría $h<0$ porque allí $f_y<0$; la cota válida lleva valor absoluto, $0{,}75/|f_y|$ (y $0{,}65/|f_y|$ para el Hamming modificado). Nunca citar $0{,}75/f_y$ como cota válida sin aclarar el valor absoluto."
+    },
+    {
+      "nombre": "Estabilidad relativa: condición sobre m",
+      "latex": "y=Ae^{x},\\ E=Be^{mx}\\ \\Rightarrow\\ m<1\\ (f_y>0);\\qquad y=Ae^{-x},\\ E=Be^{-mx}\\ \\Rightarrow\\ m>1\\ (f_y<0)",
+      "descripcion": "La estabilidad relativa compara error/solución: si la solución crece, el error debe crecer más despacio ($m<1$); si decae, debe decrecer más rápido ($m>1$). Es independiente de la estabilidad absoluta."
+    },
+    {
+      "nombre": "Corrector de Hamming y error de Chapman",
+      "latex": "C(y_{i+1})=\\dfrac{1}{8}\\bigl\\{9y_i-y_{i-2}+3h\\bigl[P(y'_{i+1})+2y'_i-y'_{i-1}\\bigr]\\bigr\\},\\qquad E_c=\\dfrac{1}{40}h^5f^{(4)}(\\xi)",
+      "descripcion": "Conserva el predictor de Milne y cambia el corrector (ecuación 10.20) para que las raíces parásitas queden dentro del círculo unitario; coeficientes $9/8,0,-1/8$ y $3/8,3/4,-3/8$. El error local es $O(h^5)$; Chapra lo escribe como $E_c$."
+    },
+    {
+      "nombre": "Hamming modificado",
+      "latex": "M=P-\\dfrac{112}{121}\\bigl[P(y_i)-C(y_i)\\bigr],\\qquad F=C-\\dfrac{9}{121}\\bigl[P-C\\bigr]",
+      "descripcion": "Corrige la predicción con el último residuo conocido y luego aplica el corrector (ecs. 10.23 y 10.25); los factores $112/121$ y $9/121$ cancelan los términos de error. Recomendado para intervalos muy largos, con cota $h<0{,}65/|f_y|$ si $f_y<0$."
+    },
+    {
+      "nombre": "Adams-Bashforth 4 y Adams-Moulton 3",
+      "latex": "w_{i+1}^{(p)}=w_i+\\dfrac{h}{24}\\bigl(55f_i-59f_{i-1}+37f_{i-2}-9f_{i-3}\\bigr),\\qquad w_{i+1}=w_i+\\dfrac{h}{24}\\bigl(9f(t_{i+1},w_{i+1}^{(p)})+19f_i-5f_{i-1}+f_{i-2}\\bigr)",
+      "descripcion": "Predictor explícito de Adams-Bashforth de 4 pasos y corrector implícito de Adams-Moulton de 3 pasos, basados en el polinomio de Newton hacia atrás; par de orden 4 con 2 evaluaciones de $f$ por paso y fuertemente estable."
+    },
+    {
+      "nombre": "Errores y modificadores de Adams",
+      "latex": "E_{AB}=\\dfrac{251}{720}y^{(5)}h^5,\\qquad E_{AM}=-\\dfrac{19}{720}y^{(5)}h^5,\\qquad E_P=\\dfrac{251}{270}\\bigl(y_i^{m}-y_i^{0}\\bigr),\\qquad E_C=-\\dfrac{19}{270}\\bigl(y_{i+1}^{m}-y_{i+1}^{0}\\bigr)",
+      "descripcion": "La diferencia $C-P$ es del orden de $h^5y^{(5)}$ y sirve como estimador del error; los modificadores deducidos por Chapra y Canale (ecs. 26.46-26.47) mejoran el resultado sin evaluar $f$."
+    },
+    {
+      "nombre": "Error de redondeo y tamaño de paso óptimo",
+      "latex": "e(h)\\lesssim \\dfrac{\\varepsilon}{h}+Ch^p",
+      "descripcion": "Al reducir $h$ baja el error de truncamiento pero crece el redondeo acumulado ($\\varepsilon$ es la precisión de máquina y $p$ el orden). En los ejemplos de la unidad, el error de RK4 es del orden de $1{,}6\\times10^{-5}$ y el de Euler modificado $1{,}573\\times10^{-5}$."
+    }
+  ]
+}

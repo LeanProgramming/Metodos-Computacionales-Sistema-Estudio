@@ -1,0 +1,24 @@
+﻿{
+  "formulas": [
+    {
+      "nombre": "Aproximación en diferencia finita",
+      "latex": "\\frac{dv}{dt} \\approx \\frac{v(t_{i+1}) - v(t_i)}{t_{i+1} - t_i}",
+      "descripcion": "Discretización de la derivada mediante cociente incremental sobre un paso finito."
+    },
+    {
+      "nombre": "Polinomio de Taylor y término de resto",
+      "latex": "f(x) = P_n(x) + R_n(x), \\quad R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x - x_0)^{n+1}",
+      "descripcion": "Modelo de aproximación polinomial de una función suave con su error de truncamiento."
+    },
+    {
+      "nombre": "Sucesión iterativa de punto fijo",
+      "latex": "x_{k+1} = f(x_k)",
+      "descripcion": "Esquema general de un proceso iterativo aplicado sistemáticamente desde un valor inicial x_0."
+    },
+    {
+      "nombre": "Definición formal de convergencia",
+      "latex": "|x_k - v| < \\varepsilon \\quad \\forall k > d(\\varepsilon)",
+      "descripcion": "Condición bajo la cual la sucesión de aproximaciones x_k tiende al valor verdadero v."
+    }
+  ]
+}

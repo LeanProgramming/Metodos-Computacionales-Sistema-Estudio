@@ -1,0 +1,224 @@
+﻿{
+  "preguntas": [
+    {
+      "enunciado": "Dado el sistema $\\begin{cases} x + y = 3 \\\\ 2x + 2y = 6 \\end{cases}$, ¿cómo se clasifica según Rouché-Frobenius?",
+      "opciones": [
+        "Compatible indeterminado, con infinitas soluciones de la forma $(x, 3-x)$",
+        "Compatible determinado con solución única $(1, 2)$",
+        "Incompatible, sin solución",
+        "Compatible determinado con solución $(3, 0)$"
+      ],
+      "correcta": 0,
+      "explicacion": "La segunda ecuación es el doble de la primera, por lo que $r = r' = 1 < m = 2$: hay $m - r = 1$ grado de libertad."
+    },
+    {
+      "enunciado": "Para el sistema $\\begin{cases} x + y = 2 \\\\ x + y = 3 \\end{cases}$, ¿qué concluye el análisis de rangos?",
+      "opciones": [
+        "Es incompatible porque $\\text{rg}(A) = 1 < \\text{rg}([A|b]) = 2$",
+        "Es compatible determinado con solución $(1,1)$",
+        "Es compatible indeterminado con infinitas soluciones",
+        "Es homogéneo y admite solo la solución trivial"
+      ],
+      "correcta": 0,
+      "explicacion": "Las ecuaciones son contradictorias; la matriz ampliada tiene rango $2$ mientras la de coeficientes tiene rango $1$."
+    },
+    {
+      "enunciado": "En la eliminación de Gauss aplicada a la matriz $A = \\begin{pmatrix} 2 & 4 \\\\ 6 & 9 \\end{pmatrix}$, ¿cuál es el multiplicador $m_{21}$ para anular el elemento $a_{21}$?",
+      "opciones": [
+        "$3$",
+        "$0.333$",
+        "$-3$",
+        "$2$"
+      ],
+      "correcta": 0,
+      "explicacion": "$m_{21} = a_{21}/a_{11} = 6/2 = 3$."
+    },
+    {
+      "enunciado": "Aplicando una etapa de Gauss a $\\begin{pmatrix} 2 & 4 & 10 \\\\ 6 & 9 & 21 \\end{pmatrix}$ con $m_{21} = 3$, ¿qué matriz resulta?",
+      "opciones": [
+        "$\\begin{pmatrix} 2 & 4 & 10 \\\\ 0 & -3 & -9 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 & 4 & 10 \\\\ 0 & 3 & 9 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 & 4 & 10 \\\\ 0 & -3 & 9 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 & 4 & 10 \\\\ 0 & 21 & 9 \\end{pmatrix}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$R_2 \\leftarrow R_2 - 3R_1$: $6-6=0$, $9-12=-3$, $21-30=-9$."
+    },
+    {
+      "enunciado": "Del sistema triangular $\\begin{pmatrix} 2 & 4 & 10 \\\\ 0 & -3 & -9 \\end{pmatrix}$, ¿cuál es la solución por sustitución regresiva?",
+      "opciones": [
+        "$x_2 = 3$, $x_1 = -1$",
+        "$x_2 = -3$, $x_1 = 1$",
+        "$x_2 = 1$, $x_1 = 3$",
+        "$x_2 = 3$, $x_1 = 1$"
+      ],
+      "correcta": 0,
+      "explicacion": "$-3x_2 = -9 \\Rightarrow x_2 = 3$; luego $2x_1 + 4(3) = 10 \\Rightarrow 2x_1 = -2 \\Rightarrow x_1 = -1$."
+    },
+    {
+      "enunciado": "En el benchmark de cátedra, con pivote $a_{11} = 18.72$ y $a_{21} = 6.4$, ¿cuál es el multiplicador $m_{21}$ redondeado a 5 decimales?",
+      "opciones": [
+        "$0.34188$",
+        "$2.92500$",
+        "$0.27885$",
+        "$0.64000$"
+      ],
+      "correcta": 0,
+      "explicacion": "$m_{21} = 6.4/18.72 \\approx 0.34188$."
+    },
+    {
+      "enunciado": "Para el sistema del benchmark, con $a_{11}=18.72$, $a_{12}=8.2$, $a_{22}=15.9$, ¿cuál es $a_{22}' = a_{22} - m_{21}a_{12}$ usando $m_{21}=0.34188$?",
+      "opciones": [
+        "$13.097$",
+        "$15.900$",
+        "$8.200$",
+        "$10.553$"
+      ],
+      "correcta": 0,
+      "explicacion": "$a_{22}' = 15.9 - 0.34188(8.2) = 15.9 - 2.803 = 13.097$."
+    },
+    {
+      "enunciado": "En la descomposición LU del ejemplo $A = \\begin{pmatrix} 4 & -2 & 1 \\\\ 20 & -7 & 12 \\\\ -8 & 13 & 17 \\end{pmatrix}$, ¿cuál es el multiplicador $l_{21}$?",
+      "opciones": [
+        "$5$",
+        "$-2$",
+        "$3$",
+        "$-0.2$"
+      ],
+      "correcta": 0,
+      "explicacion": "$l_{21} = a_{21}/a_{11} = 20/4 = 5$."
+    },
+    {
+      "enunciado": "Para la misma matriz, ¿cuál es el multiplicador $l_{31} = a_{31}/a_{11}$?",
+      "opciones": [
+        "$-2$",
+        "$2$",
+        "$-0.5$",
+        "$13/17$"
+      ],
+      "correcta": 0,
+      "explicacion": "$l_{31} = -8/4 = -2$."
+    },
+    {
+      "enunciado": "En el ejemplo de LU, luego de la primera etapa se obtiene la fila 3 modificada con elementos $a_{32}' = 9$ y $a_{33}' = 19$. Si el pivote es $a_{22}' = 3$, ¿cuál es $l_{32}$?",
+      "opciones": [
+        "$3$",
+        "$0.333$",
+        "$-3$",
+        "$9$"
+      ],
+      "correcta": 0,
+      "explicacion": "$l_{32} = a_{32}'/a_{22}' = 9/3 = 3$."
+    },
+    {
+      "enunciado": "Resolviendo $Ly = b$ con $L = \\begin{pmatrix} 1 & 0 & 0 \\\\ 5 & 1 & 0 \\\\ -2 & 3 & 1 \\end{pmatrix}$ y $b = (11, 70, 17)^T$, ¿cuál es $y_2$?",
+      "opciones": [
+        "$15$",
+        "$70$",
+        "$11$",
+        "$-6$"
+      ],
+      "correcta": 0,
+      "explicacion": "$5y_1 + y_2 = 70$ con $y_1 = 11 \\Rightarrow y_2 = 70 - 55 = 15$."
+    },
+    {
+      "enunciado": "Con $U = \\begin{pmatrix} 4 & -2 & 1 \\\\ 0 & 3 & 7 \\\\ 0 & 0 & -2 \\end{pmatrix}$ e $y = (11, 15, -6)^T$, ¿cuál es el valor de $x_3$?",
+      "opciones": [
+        "$3$",
+        "$-3$",
+        "$-6$",
+        "$2$"
+      ],
+      "correcta": 0,
+      "explicacion": "$-2x_3 = -6 \\Rightarrow x_3 = 3$."
+    },
+    {
+      "enunciado": "En el método de Jacobi para el sistema $\\begin{cases} 4x + y = 9 \\\\ x + 3y = 7 \\end{cases}$ partiendo de $(0,0)$, ¿cuál es la primera iteración $(x^{(1)}, y^{(1)})$?",
+      "opciones": [
+        "$(2.25, 2.333)$",
+        "$(2.25, 1.583)$",
+        "$(9, 7)$",
+        "$(1, 1)$"
+      ],
+      "correcta": 0,
+      "explicacion": "Jacobi: $x^{(1)} = (9 - y^{(0)})/4 = 2.25$; $y^{(1)} = (7 - x^{(0)})/3 = 2.333$."
+    },
+    {
+      "enunciado": "En Gauss-Seidel para el mismo sistema, partiendo de $(0,0)$, ¿cuál es la primera iteración $(x^{(1)}, y^{(1)})$?",
+      "opciones": [
+        "$(2.25, 1.583)$",
+        "$(2.25, 2.333)$",
+        "$(1.5, 2.0)$",
+        "$(2.0, 1.667)$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x^{(1)} = 9/4 = 2.25$; luego $y^{(1)} = (7 - 2.25)/3 = 4.75/3 \\approx 1.583$."
+    },
+    {
+      "enunciado": "¿La matriz $\\begin{pmatrix} 1 & 3 \\\\ 4 & 1 \\end{pmatrix}$ es estrictamente diagonalmente dominante?",
+      "opciones": [
+        "No, porque $|1| < 3$ y $|1| < 4$",
+        "Sí, porque la diagonal es positiva",
+        "Sí, porque el determinante es negativo",
+        "No se puede determinar sin conocer el vector $b$"
+      ],
+      "correcta": 0,
+      "explicacion": "Para dominancia estricta por filas se requiere $|a_{ii}| > \\sum_{j \\ne i}|a_{ij}|$, lo que falla en ambas filas."
+    },
+    {
+      "enunciado": "Dada $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$, ¿cuál es su polinomio característico?",
+      "opciones": [
+        "$P(\\lambda) = \\lambda^2 - 4\\lambda + 3$",
+        "$P(\\lambda) = \\lambda^2 + 4\\lambda + 3$",
+        "$P(\\lambda) = \\lambda^2 - 2\\lambda + 1$",
+        "$P(\\lambda) = \\lambda^2 - 3$"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\det(A - \\lambda I) = (2-\\lambda)^2 - 1 = \\lambda^2 - 4\\lambda + 3$."
+    },
+    {
+      "enunciado": "Para $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$, ¿cuáles son sus autovalores?",
+      "opciones": [
+        "$\\lambda_1 = 3$, $\\lambda_2 = 1$",
+        "$\\lambda_1 = 2$, $\\lambda_2 = 2$",
+        "$\\lambda_1 = 4$, $\\lambda_2 = 0$",
+        "$\\lambda_1 = -3$, $\\lambda_2 = -1$"
+      ],
+      "correcta": 0,
+      "explicacion": "Resolviendo $\\lambda^2 - 4\\lambda + 3 = 0$ se obtiene $(\\lambda - 3)(\\lambda - 1) = 0$."
+    },
+    {
+      "enunciado": "Para $A = \\begin{pmatrix} 3 & 2 & 4 \\\\ 2 & 0 & 2 \\\\ 4 & 2 & 3 \\end{pmatrix}$, aplicando Faddeev-Leverrier se obtiene $b_1 = \\text{tr}(B_1)$. ¿Cuál es su valor?",
+      "opciones": [
+        "$6$",
+        "$3$",
+        "$8$",
+        "$15$"
+      ],
+      "correcta": 0,
+      "explicacion": "$b_1 = \\text{tr}(A) = 3 + 0 + 3 = 6$."
+    },
+    {
+      "enunciado": "Para la misma matriz, el algoritmo de Faddeev-Leverrier arroja $b_2 = 15$ y $b_3 = 8$. ¿Cuál es el polinomio característico?",
+      "opciones": [
+        "$\\lambda^3 - 6\\lambda^2 - 15\\lambda - 8 = 0$",
+        "$\\lambda^3 + 6\\lambda^2 + 15\\lambda + 8 = 0$",
+        "$\\lambda^3 - 15\\lambda^2 - 6\\lambda - 8 = 0$",
+        "$\\lambda^3 - 8\\lambda^2 - 15\\lambda - 6 = 0$"
+      ],
+      "correcta": 0,
+      "explicacion": "El polinomio es $\\lambda^n - b_1\\lambda^{n-1} - b_2\\lambda^{n-2} - \\dots - b_n = 0$; con $n=3$ resulta $\\lambda^3 - 6\\lambda^2 - 15\\lambda - 8 = 0$."
+    },
+    {
+      "enunciado": "En el método de las potencias aplicado a $A = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$ partiendo de $x^{(0)} = (1,1)^T$, ¿a qué valor converge el factor de escala $c_k$?",
+      "opciones": [
+        "$2$ (autovalor dominante)",
+        "$1$ (autovalor mínimo)",
+        "$3$ (traza de $A$)",
+        "$0$"
+      ],
+      "correcta": 0,
+      "explicacion": "$A^k x^{(0)} = (2^k, 1)^T$; al normalizar por la componente máxima, $c_k \\to 2$, el autovalor de mayor módulo."
+    }
+  ]
+}

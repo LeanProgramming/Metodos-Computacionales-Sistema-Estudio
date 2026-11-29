@@ -1,0 +1,224 @@
+﻿{
+  "preguntas": [
+    {
+      "enunciado": "Para $f(x)=-2.75x^3+18x^2-21x-12$, ¿cuántas raíces reales positivas y negativas admite como máximo según Descartes?",
+      "opciones": [
+        "2 o 0 positivas y exactamente 1 negativa",
+        "3 positivas y 0 negativas",
+        "1 positiva y 2 negativas",
+        "0 positivas y 0 negativas"
+      ],
+      "correcta": 0,
+      "explicacion": "Los signos de $f(x)$ son $-,+,-,-$ (2 cambios) y los de $f(-x)=2.75x^3+18x^2+21x-12$ son $+,+,+,-$ (1 cambio)."
+    },
+    {
+      "enunciado": "Con $f(x)=-2.75x^3+18x^2-21x-12$, ¿qué se concluye al evaluar $f(2)$ y $f(2.5)$?",
+      "opciones": [
+        "Hay una raíz en $[2,\\,2.5]$ porque $f(2)=-4$ y $f(2.5)=5.03125$",
+        "No hay raíz en $[2,\\,2.5]$ porque ambos valores son negativos",
+        "Hay dos raíces en $[2,\\,2.5]$ porque $f$ es cúbica",
+        "La raíz está exactamente en $x=2.25$"
+      ],
+      "correcta": 0,
+      "explicacion": "$f(2)=-4<0$ y $f(2.5)=5.03125>0$; por continuidad y cambio de signo existe al menos una raíz en el intervalo."
+    },
+    {
+      "enunciado": "Al aplicar bisección a $f(x)=-2.75x^3+18x^2-21x-12$ en $[2,\\,2.5]$, ¿cuál es el punto medio y cuál el nuevo intervalo?",
+      "opciones": [
+        "$p_1=2.25$ y el nuevo intervalo es $[2,\\,2.25]$",
+        "$p_1=2.25$ y el nuevo intervalo es $[2.25,\\,2.5]$",
+        "$p_1=2.5$ y el nuevo intervalo es $[2,\\,2.5]$",
+        "$p_1=2.125$ y el nuevo intervalo es $[2,\\,2.25]$"
+      ],
+      "correcta": 0,
+      "explicacion": "$p_1=(2+2.5)/2=2.25$ y $f(2.25)=0.55078125>0$; como $f(2)<0$, la raíz queda en $[2,\\,2.25]$."
+    },
+    {
+      "enunciado": "¿Cuántas iteraciones de bisección se necesitan como mínimo para garantizar $|p_n-p|<10^{-3}$ partiendo de $[1,2]$?",
+      "opciones": [
+        "10 iteraciones",
+        "3 iteraciones",
+        "20 iteraciones",
+        "5 iteraciones"
+      ],
+      "correcta": 0,
+      "explicacion": "Se requiere $(2-1)/2^n\\le 10^{-3}$, es decir $2^n\\ge 1000$; como $2^9=512$ y $2^{10}=1024$, se necesitan $n=10$."
+    },
+    {
+      "enunciado": "En el problema del paracaidista, con intervalo inicial $[12,16]$ para el coeficiente de arrastre, ¿cuál es la primera aproximación por bisección?",
+      "opciones": [
+        "$14$",
+        "$12.5$",
+        "$15$",
+        "$14.78$"
+      ],
+      "correcta": 0,
+      "explicacion": "El punto medio de $[12,16]$ es $(12+16)/2=14$; la raíz verdadera es aproximadamente $14.7802$."
+    },
+    {
+      "enunciado": "Con $x_1=2$, $f(x_1)=-4$, $x_2=2.5$ y $f(x_2)=5.03125$, ¿cuál es la aproximación de regula falsi $x_3$?",
+      "opciones": [
+        "$x_3 \\approx 2.2215$",
+        "$x_3 = 2.25$",
+        "$x_3 \\approx 2.4800$",
+        "$x_3 = 2.0000$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x_3=\\dfrac{x_1f(x_2)-x_2f(x_1)}{f(x_2)-f(x_1)}=\\dfrac{2(5.03125)-2.5(-4)}{5.03125+4}=\\dfrac{20.0625}{9.03125}\\approx 2.2215$."
+    },
+    {
+      "enunciado": "Aplicando Newton-Raphson a $f(x)=x^2-2$ con $x_0=1$, ¿cuál es $x_1$?",
+      "opciones": [
+        "$1.5$",
+        "$1.4142$",
+        "$2$",
+        "$1.25$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x_1=x_0-\\dfrac{x_0^2-2}{2x_0}=1-\\dfrac{-1}{2}=1.5$."
+    },
+    {
+      "enunciado": "Continuando Newton para $f(x)=x^2-2$ desde $x_1=1.5$, ¿cuál es $x_2$?",
+      "opciones": [
+        "$1.41667$",
+        "$1.5$",
+        "$1.41421$",
+        "$1.33333$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x_2=1.5-\\dfrac{1.5^2-2}{3}=1.5-\\dfrac{0.25}{3}\\approx 1.41667$."
+    },
+    {
+      "enunciado": "Para $f(x)=e^{-x}-x$ con $x_0=0$, ¿cuál es la primera iteración de Newton-Raphson?",
+      "opciones": [
+        "$x_1=0.5$",
+        "$x_1=1$",
+        "$x_1=0.3679$",
+        "$x_1=0.5671$"
+      ],
+      "correcta": 0,
+      "explicacion": "$f(0)=1$, $f'(0)=-2$, luego $x_1=0-\\dfrac{1}{-2}=0.5$."
+    },
+    {
+      "enunciado": "Para $f(x)=e^{-x}-x$, partiendo de $x_1=0.5$, ¿cuál es $x_2$?",
+      "opciones": [
+        "$x_2 \\approx 0.566311$",
+        "$x_2 = 0.5$",
+        "$x_2 \\approx 0.606531$",
+        "$x_2 \\approx 0.567143$"
+      ],
+      "correcta": 0,
+      "explicacion": "$f(0.5)=0.106531$ y $f'(0.5)=-1.606531$; $x_2=0.5+0.106531/1.606531\\approx 0.566311$."
+    },
+    {
+      "enunciado": "En la iteración de punto fijo $x_{i+1}=e^{-x_i}$ con $x_0=0$, ¿cuál es $x_2$?",
+      "opciones": [
+        "$x_2 \\approx 0.367879$",
+        "$x_2 = 1$",
+        "$x_2 \\approx 0.692201$",
+        "$x_2 \\approx 0.567143$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x_1=e^{0}=1$ y $x_2=e^{-1}\\approx 0.367879$; la sucesión converge linealmente a $0.567143$."
+    },
+    {
+      "enunciado": "Para $g(x)=e^{-x}$ en la raíz $r\\approx 0.567143$, ¿cuánto vale $|g'(r)|$ y qué implica?",
+      "opciones": [
+        "$|g'(r)|\\approx 0.567<1$, por lo que el punto fijo converge",
+        "$|g'(r)|\\approx 1.567>1$, por lo que diverge",
+        "$|g'(r)|=0$, por lo que converge cuadráticamente",
+        "$|g'(r)|=1$, por lo que el criterio no decide"
+      ],
+      "correcta": 0,
+      "explicacion": "$g'(x)=-e^{-x}$, de modo que $|g'(r)|=e^{-r}\\approx 0.567<1$; la convergencia es lineal con constante $0.567$."
+    },
+    {
+      "enunciado": "Para la reescritura $g(x)=\\sqrt{10/(4+x)}$ con raíz $r\\approx 1.36523$, ¿qué se puede afirmar sobre la convergencia?",
+      "opciones": [
+        "Converge porque $|g'(r)|\\approx 0.127<1$",
+        "Diverge porque $|g'(r)|\\approx 1.365>1$",
+        "Converge cuadráticamente porque $g'(r)=0$",
+        "No se puede analizar sin calcular $f''$"
+      ],
+      "correcta": 0,
+      "explicacion": "$g'(x)=-\\dfrac{\\sqrt{10}}{2(4+x)^{3/2}}$; en $x=1.36523$ resulta $|g'|\\approx 0.127<1$, por lo que el punto fijo converge."
+    },
+    {
+      "enunciado": "Dados $x_0=1$, $x_1=1.38629$ y $x_2=1.59367$, ¿qué valor produce una aplicación de Aitken?",
+      "opciones": [
+        "$\\hat{x} \\approx 1.83405$",
+        "$\\hat{x} = 1.59367$",
+        "$\\hat{x} \\approx 1.49000$",
+        "$\\hat{x} = 2.00000$"
+      ],
+      "correcta": 0,
+      "explicacion": "$\\hat{x}=x_2-\\dfrac{(x_2-x_1)^2}{x_2-2x_1+x_0}=1.59367-\\dfrac{0.20738^2}{-0.17891}\\approx 1.83405$."
+    },
+    {
+      "enunciado": "En Steffensen, con $p_0=1.5$, $p_1=1.348399725$ y $p_2=1.367376372$, ¿cuál es $p_0^{(1)}$?",
+      "opciones": [
+        "$p_0^{(1)} \\approx 1.365265$",
+        "$p_0^{(1)} = 1.5$",
+        "$p_0^{(1)} \\approx 1.348400$",
+        "$p_0^{(1)} \\approx 1.367376$"
+      ],
+      "correcta": 0,
+      "explicacion": "$p_0^{(1)}=p_0-\\dfrac{(p_1-p_0)^2}{p_2-2p_1+p_0}=1.5-\\dfrac{0.0229826}{0.1705769}\\approx 1.365265$."
+    },
+    {
+      "enunciado": "Para $f(x)=x^3+4x^2-10$ en $[1,2]$, ¿cuál es la primera aproximación por bisección y dónde queda la raíz?",
+      "opciones": [
+        "$p_1=1.5$ y la raíz queda en $[1,\\,1.5]$",
+        "$p_1=1.5$ y la raíz queda en $[1.5,\\,2]$",
+        "$p_1=1.25$ y la raíz queda en $[1,\\,1.25]$",
+        "$p_1=1.75$ y la raíz queda en $[1.5,\\,2]$"
+      ],
+      "correcta": 0,
+      "explicacion": "$f(1)=-5$ y $f(1.5)=2.375>0$, por lo que el cambio de signo persiste en $[1,\\,1.5]$."
+    },
+    {
+      "enunciado": "Continuando la bisección de $f(x)=x^3+4x^2-10$ en $[1,\\,1.5]$, ¿cuál es $p_2$?",
+      "opciones": [
+        "$p_2=1.25$",
+        "$p_2=1.375$",
+        "$p_2=1.5$",
+        "$p_2=1.125$"
+      ],
+      "correcta": 0,
+      "explicacion": "$p_2=(1+1.5)/2=1.25$; como $f(1.25)=-1.796875<0$, la raíz pasa a $[1.25,\\,1.5]$."
+    },
+    {
+      "enunciado": "Para $f(x)=x^3+4x^2-10$, ¿qué punto inicial cumple la condición de Fourier $f(x_0)f''(x_0)>0$?",
+      "opciones": [
+        "$x_0=2$, porque $f(2)=14$ y $f''(2)=20$",
+        "$x_0=1$, porque $f(1)=-5$ y $f''(1)=14$",
+        "$x_0=1.5$, porque $f(1.5)=2.375$",
+        "Ninguno, porque $f''$ cambia de signo"
+      ],
+      "correcta": 0,
+      "explicacion": "En $x_0=1$ el producto es $-70<0$ (no cumple); en $x_0=2$ es $14\\cdot 20=280>0$, por lo que Newton converge desde allí."
+    },
+    {
+      "enunciado": "Partiendo de $x_0=1$ y aplicando dos iteraciones de Newton a $f(x)=x^2-2$, ¿qué valor se obtiene en $x_3$?",
+      "opciones": [
+        "$x_3 \\approx 1.414216$",
+        "$x_3 = 1.5$",
+        "$x_3 \\approx 1.416667$",
+        "$x_3 \\approx 1.500000$"
+      ],
+      "correcta": 0,
+      "explicacion": "$x_1=1.5$, $x_2=1.416667$ y $x_3=1.416667-\\dfrac{1.416667^2-2}{2(1.416667)}\\approx 1.414216$."
+    },
+    {
+      "enunciado": "Si un método tiene convergencia cuadrática con $E_{n+1}\\approx 0.5\\,E_n^2$ y el error actual es $E_n=10^{-2}$, ¿cuál es el error siguiente?",
+      "opciones": [
+        "$E_{n+1}=5\\times 10^{-5}$",
+        "$E_{n+1}=5\\times 10^{-3}$",
+        "$E_{n+1}=5\\times 10^{-2}$",
+        "$E_{n+1}=5\\times 10^{-4}$"
+      ],
+      "correcta": 0,
+      "explicacion": "$E_{n+1}=0.5\\,(10^{-2})^2=0.5\\times 10^{-4}=5\\times 10^{-5}$: el número de cifras correctas casi se duplica."
+    }
+  ]
+}
