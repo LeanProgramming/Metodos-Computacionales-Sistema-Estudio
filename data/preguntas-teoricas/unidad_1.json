@@ -53,7 +53,7 @@
         "1. Desarrollo de un modelo, 2. Codificación, 3. Formulación del problema, 4. Validación"
       ],
       "correcta": 0,
-      "explicacion": "La cátedra establece el orden lógico: primero estudiar y formular el problema, luego desarrollar el modelo, validarlo y optimizarlo, y finalmente codificarlo y procesarlo."
+      "explicacion": "La formulación identifica variables, parámetros y relaciones; omitir alguno puede producir un error de abstracción. Luego se construye un modelo acorde con la precisión buscada, se valida y simplifica, y recién entonces se codifica y ejecuta."
     },
     {
       "enunciado": "¿Cómo se clasifican los modelos aproximados según la cátedra?",
@@ -67,15 +67,15 @@
       "explicacion": "Los modelos aproximados se dividen en métodos gráficos (dibujos a escala) y métodos numéricos (enumeración, tanteos, discretización, simulación, iterativos y recursivos)."
     },
     {
-      "enunciado": "¿Qué caracteriza a los métodos gráficos como técnica aproximada?",
+      "enunciado": "¿Qué es un ábaco o nomograma en el contexto de los métodos gráficos?",
       "opciones": [
-        "Son dibujos a escala rápidos, pero de poca precisión",
-        "Son los métodos más precisos disponibles para sistemas de gran escala",
-        "Garantizan convergencia cuadrática sin necesidad de escala",
-        "Requieren obligatoriamente el uso de números aleatorios"
+        "Un gráfico que permite obtener una solución aproximada mediante la lectura de escalas",
+        "Una tabla que solo registra valores experimentales y no permite estimar otros",
+        "Un diagrama de flujo que especifica el orden de ejecución de un programa",
+        "Una malla de puntos que se usa para simular un proceso aleatorio"
       ],
       "correcta": 0,
-      "explicacion": "Los métodos gráficos utilizan dibujos a escala (como gráficos logarítmicos para $y=cx^n$); son rápidos para visualizar, pero tienen poca precisión."
+      "explicacion": "La lectura de escalas permite resolver el problema gráficamente. Las escalas pueden ser decimales, logarítmicas o mixtas; la resolución de la lectura limita la precisión."
     },
     {
       "enunciado": "En el análisis basado en leyes de conservación, ¿cuándo se encuentra un sistema en estado estacionario?",
@@ -111,15 +111,15 @@
       "explicacion": "La optimización busca simplificar expresiones, descartar términos insignificantes, equilibrar exactitud frente a número de cálculos y evitar operaciones redundantes antes de codificar."
     },
     {
-      "enunciado": "En la etapa de diseño o 'problema inverso' (Chapra, Tabla 1.2), ¿qué se busca determinar?",
+      "enunciado": "¿Cómo se aplica un análisis de sensibilidad al modelo del paracaidista?",
       "opciones": [
-        "Los parámetros del sistema dado el comportamiento requerido",
-        "El comportamiento del sistema a partir de parámetros fijos sin iteración",
-        "La sintaxis del lenguaje de programación antes de formular el problema",
-        "El error de redondeo de la unidad aritmética del procesador"
+        "Se mantiene fija la masa y se comparan las velocidades predichas al variar el coeficiente de resistencia",
+        "Se reducen los pasos de tiempo sin modificar ningún parámetro físico",
+        "Se reescribe el mismo programa en otro lenguaje con idénticos datos",
+        "Se fija una velocidad objetivo y se despeja un coeficiente que la produzca"
       ],
       "correcta": 0,
-      "explicacion": "A diferencia del análisis directo (dados los parámetros, hallar la respuesta), el diseño o problema inverso determina qué parámetros producen el comportamiento deseado."
+      "explicacion": "El análisis de sensibilidad estudia cuánto cambia la respuesta al modificar las condiciones o parámetros. Fijar una respuesta objetivo y buscar el parámetro que la produce es un problema inverso."
     },
     {
       "enunciado": "¿Cuál de las siguientes NO es una propiedad de un algoritmo según la cátedra?",
@@ -141,7 +141,7 @@
         "Simbólicos, compilados e interpretados"
       ],
       "correcta": 0,
-      "explicacion": "La cátedra clasifica los algoritmos en directos (número fijo de pasos), indirectos (pasos desconocidos de antemano con repeticiones) e infinitos (no alcanzan el resultado final exacto pero producen aproximaciones convergentes)."
+      "explicacion": "Los directos tienen un número fijo de pasos; los indirectos repiten operaciones sin conocer de antemano cuántas veces; los infinitos no tienen un último paso teórico. Para ejecutarlos se fija una regla de parada y se acepta una aproximación."
     },
     {
       "enunciado": "¿Cuándo conviene utilizar el método de enumeración frente al de tanteos?",
@@ -177,15 +177,15 @@
       "explicacion": "Mientras la discretización es determinista sobre una malla o paso finito, la simulación (método de Monte Carlo) utiliza aleatoriedad para imitar un estado real."
     },
     {
-      "enunciado": "En un proceso iterativo $x_{k+1} = f(x_k)$, ¿cuál es el criterio habitual para detener las iteraciones?",
+      "enunciado": "Según el criterio de parada del compilado, ¿qué se puede concluir cuando $|x_{k+1}-x_k|<\\varepsilon$?",
       "opciones": [
-        "Cuando la diferencia entre soluciones sucesivas es menor o igual a una tolerancia previamente fijada",
-        "Cuando el valor de $x_k$ se hace negativo por primera vez",
-        "Exactamente después de realizar $3$ iteraciones sin importar el error",
-        "Cuando la función $f(x)$ deja de ser continua"
+        "Se cumple la regla de parada, pero eso por sí solo no garantiza que el error respecto de la solución sea menor que esa tolerancia",
+        "El error verdadero es necesariamente menor que $\\varepsilon$",
+        "La sucesión ya alcanzó exactamente su límite",
+        "La desigualdad demuestra que cualquier valor inicial converge"
       ],
       "correcta": 0,
-      "explicacion": "Las etapas de un proceso iterativo establecen detener la reaplicación sistemática cuando la diferencia entre aproximaciones sucesivas es $\\le$ tolerancia prefijada."
+      "explicacion": "La regla compara dos aproximaciones consecutivas. La definición de convergencia compara las aproximaciones con el valor buscado y exige que permanezcan arbitrariamente cerca de él a partir de cierto paso."
     },
     {
       "enunciado": "Al comparar Fibonacci recursivo e iterativo, ¿qué papel cumple el 'caso base' en la versión recursiva?",
@@ -199,15 +199,15 @@
       "explicacion": "Sin los casos base ($F_0=0, F_1=1$), la función recursiva se llamaría indefinidamente. El caso base asegura el final cierto."
     },
     {
-      "enunciado": "Respecto al costo computacional en Fibonacci, ¿por qué suele preferirse la implementación iterativa frente a la recursiva ingenua?",
+      "enunciado": "¿Qué diferencia hay entre diseñar en pseudocódigo, verificar el programa y validar el modelo?",
       "opciones": [
-        "Porque la iterativa tiene costo $O(n)$ en tiempo y $O(1)$ en espacio, mientras la recursiva ingenua tiene costo exponencial $O(2^n)$",
-        "Porque la iterativa tiene costo $O(2^n)$ y la recursiva $O(1)$",
-        "Porque la iterativa no requiere condición de parada",
-        "Porque la recursiva ingenua solo funciona para $n < 2$"
+        "El pseudocódigo describe el procedimiento; verificar comprueba la implementación y validar comprueba si el modelo representa el fenómeno",
+        "El pseudocódigo ejecuta el cálculo, verificar mide el fenómeno y validar corrige la sintaxis",
+        "Diseño, verificación y validación son nombres distintos para la misma etapa",
+        "Verificar significa contrastar con mediciones; validar significa comprobar que el programa siga el pseudocódigo"
       ],
       "correcta": 0,
-      "explicacion": "La recursión ingenua de Fibonacci recomputa múltiples veces los mismos subproblemas ($O(2^n)$), mientras que la versión iterativa con variables acumuladoras tarda $O(n)$."
+      "explicacion": "Se puede programar correctamente un modelo que represente mal el fenómeno. Por eso comprobar la implementación y evaluar la validez del modelo son tareas distintas."
     },
     {
       "enunciado": "Según la definición formal de convergencia de la cátedra, ¿cuándo converge una sucesión de aproximaciones $x_k$ a la respuesta correcta $v$?",

@@ -6,8 +6,8 @@
     {
       "id": 1,
       "titulo": "INTRODUCCIÓN",
-      "descripcion": "Los métodos numéricos como herramienta. Métodos exactos y aproximados. Forma de resolución de problemas. Análisis. Modelos. Optimización. Procesamiento. Tipos de algoritmos. Métodos de enumeración, tanteos, discretización y simulación. Procesos iterativos y recursivos. Algoritmos y convergencia.",
-      "tieneFormulario": false
+      "descripcion": "Métodos exactos y aproximados. Formulación, modelado, validación y optimización. Análisis de sensibilidad y verificación de programas. Tipos de algoritmos: enumeración, tanteos, discretización y simulación. Iteración, recursión, criterio de parada y convergencia.",
+      "tieneFormulario": true
     },
     {
       "id": 2,

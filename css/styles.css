@@ -114,3 +114,28 @@ main { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
 .result { font-weight: bold; margin-top: 0.5rem; }
 .formula-block { margin: 1rem 0; padding: 1rem; background: #f9f9f9; border-radius: 6px; }
 .empty { color: var(--muted); font-style: italic; }
+
+.finales-list { display: grid; gap: 0.75rem; }
+.finales-unidad {
+  background: var(--card);
+  border-left: 3px solid #2980b9;
+  border-radius: 4px;
+}
+.finales-unidad > summary {
+  padding: 0.8rem 1rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+.finales-unidad summary { cursor: pointer; }
+.finales-unidad summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.finales-unidad-contenido { padding: 0 1rem 1rem; line-height: 1.6; }
+.finales-nota { color: var(--muted); }
+.finales-consigna { max-width: 75ch; padding: 0.75rem 0; border-top: 1px solid #dce4ed; }
+.finales-consigna h4 { color: var(--primary); margin: 0; }
+.finales-consigna p { margin: 0.5rem 0; }
+.finales-ampliacion {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+}
+.finales-ampliacion > summary { color: var(--primary); font-weight: 600; }

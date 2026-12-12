@@ -32,12 +32,10 @@ A estos valores se los llama **raíces** o **ceros** de la ecuación/función (c
 - **Burden & Faires:** desarrolla un tratamiento teórico–algorítmico de los métodos de solución de ecuaciones en una variable (bisección, punto fijo, Newton, análisis de error y orden de convergencia, aceleración y ceros de polinomios), con teoremas, cotas de error y algoritmos.
 - **Chapra & Canale:** enfatiza la formulación de problemas de ingeniería, la interpretación gráfica, las búsquedas incrementales y el análisis práctico de convergencia, error y dificultades de implementación de métodos cerrados y abiertos.
 
-**Etapas generales para resolver \(f(x)=0\)** (cátedra, Presentación Tema 3 Parte I):
-1. **Acotación de las raíces** (determinar un intervalo que contenga las raíces de interés).
-2. **Comportamiento de las ecuaciones** (analizar signos, continuidad, monotonía y derivadas para comprender cuántas raíces puede haber y cómo se comportan).
-3. **Intervalo de acotación de las raíces** (establecer explícitamente el intervalo donde se buscarán las raíces).
-4. **Separación de las raíces** (particionar el intervalo en subintervalos con una sola raíz cada uno).
-5. **Aproximación de las raíces** (calcular valores numéricos con precisión prefijada).
+**Tres etapas para resolver \(f(x)=0\)** (TEMA 3, p. impresa 10; LSI, pp. 17–22):
+1. **Acotar:** determinar un intervalo abierto que contenga todas las raíces de interés. El intervalo es el resultado de esta etapa.
+2. **Separar:** estudiar signos, continuidad y monotonía para justificar qué tramos no tienen raíces y cuáles contienen exactamente una. Se conservan estos últimos. Un cambio de signo solo prueba existencia.
+3. **Aproximar:** calcular cada raíz separada con precisión prefijada. Los métodos generales sirven para ecuaciones algebraicas y trascendentes; los especiales para polinomios aprovechan su estructura.
 
 ---
 
@@ -45,10 +43,10 @@ A estos valores se los llama **raíces** o **ceros** de la ecuación/función (c
 
 ### 2.1. Articulación del punto del programa y relevancia práctica
 
-El punto del programa reúne dos ideas fundamentales para el estudio de raíces de ecuaciones algebraicas (polinomiales):
+**El teorema del programa es Abel-Ruffini.** LSI, p. 18 y DOCX «Teorema de Ruffini-Abel», lo enuncian explícitamente: desde el grado cinco no hay una fórmula que resuelva *todos* los polinomios del grado mediante operaciones aritméticas y extracción de radicales a partir de sus coeficientes. No afirma que falten raíces ni que todo caso particular requiera aproximación: \(2^5-32=0\). La ecuación trascendente \(\cos x-x+1=0\) también motiva el cálculo numérico, pero queda fuera del teorema. Conviene distinguir:
 
 1. **Ruffini (división sintética / esquema de Horner-Ruffini):** proporciona un procedimiento eficiente para dividir un polinomio por \((x-x_0)\), evaluar \(P(x_0)\) y, en extensiones relacionadas, apoyar la evaluación de derivadas y la deflación de raíces. Es una herramienta práctica para manipular y aproximar ceros de polinomios.
-2. **Abel-Ruffini:** **[complemento, formulación teórica general]** establece que no existe una fórmula general por radicales para resolver ecuaciones polinómicas generales de grado \(n \ge 5\). Esto no impide hallar raíces en casos particulares ni aproximarlas numéricamente, pero explica por qué para grados altos (y también en muchos casos no polinomiales) se recurre a métodos aproximados.
+2. **Abel-Ruffini:** resultado de imposibilidad general por radicales; Horner-Ruffini es un algoritmo distinto, conservado como aporte del libro.
 
 **Implicancia para la unidad:** aun cuando Ruffini/Horner facilita el trabajo algebraico-numérico con polinomios, la inexistencia de fórmulas generales cerradas para todos los casos (especialmente grado \(\ge 5\) y ecuaciones trascendentes) motiva el uso de métodos numéricos de acotación, separación y aproximación estudiados en este tema (cátedra, Parte I).
 
@@ -104,11 +102,10 @@ El punto del programa reúne dos ideas fundamentales para el estudio de raíces 
 
 ## 4. Comportamiento de las ecuaciones
 
-**Cátedra (Presentación Tema 3, Parte I), para \(f\) continua en \((a,b)\):**
+**Cátedra (Parte I; LSI, pp. 19–21, 24), para \(f\) continua en \([a,b]\) y extremos no nulos:**
 
-- **(I) Cambio de signo:** si \(f(a)\) y \(f(b)\) tienen signos distintos, \(f\) se anula al menos una vez en \((a,b)\) y, en general, un número impar de veces.
-- **(II) Igual signo:** si \(f(a)\) y \(f(b)\) tienen igual signo, o bien \(f\) se anula un número par de veces en \((a,b)\), o bien no tiene ninguna raíz.
-- **(III) Monotonía:** si \(f\) es monótona (por ejemplo, \(f'(x)\) mantiene signo constante) en \((a,b)\), entonces:
+- **(I–II) Signos:** signos opuestos garantizan al menos un cero. Si hay un número finito de ceros aislados, la paridad cuenta **cruces**: impar con signos opuestos, par (incluso cero) con signos iguales. Una tangencia como la raíz doble de la figura 4.4 no cambia el signo; por eso los signos solos no cuentan las raíces distintas. El punto de ensilladura señalado en esa figura recuerda que una tangente horizontal tampoco basta para identificar una raíz: hay que evaluar \(f\).
+- **(III) Monotonía:** si \(f\) es estrictamente monótona (por ejemplo, \(f'\) es positiva en todo el interior), entonces:
   - si \(\operatorname{sgn} f(a)\neq \operatorname{sgn} f(b)\), hay una sola raíz en el intervalo;
   - si los signos son iguales, no hay ninguna raíz.
 - **(IV) Relación con \(f'\):** entre cada par de raíces consecutivas de \(f'(x)\), \(f\) es monótona y, por tanto, puede tener una sola raíz o ninguna.
@@ -213,9 +210,9 @@ Sea \([a,b]=[a_1,b_1]\) el intervalo inicial con \(f(a)f(b)<0\) y \(f\in C[a,b]\
   según **Burden & Faires (Teorema 2.1)**. Es decir, el error absoluto de la aproximación (punto medio) está acotado por el **semiancho** del intervalo actual.
 - **Número de iteraciones para una tolerancia absoluta \(E_{a,d}\) (Chapra & Canale):** si \(\Delta x^0=b-a\),
   \[
-  n = \log_2\!\left(\frac{\Delta x^0}{E_{a,d}}\right)=\frac{\log(\Delta x^0/E_{a,d})}{\log 2}.
+  n\ge \log_2\!\left(\frac{\Delta x^0}{E_{a,d}}\right).
   \]
-  La cátedra presenta una estimación equivalente para garantizar \(E < (b-a)/2^n\).
+  Se redondea hacia arriba, con \(n\ge1\) para el primer punto medio: se exige \((b-a)/2^n\le E_{a,d}\). En la notación de los apuntes el intervalo inicial lleva índice 0: tras \(n\) cortes su ancho es \((b-a)/2^n\). Los extremos izquierdos crecen o se mantienen, los derechos decrecen o se mantienen y ambos tienen el mismo límite. Por continuidad y cambio de signo, ese límite es raíz, aunque ningún punto medio la alcance exactamente.
 - **Error aproximado relativo porcentual (Chapra):**
   \[
   \varepsilon_a = \left|\frac{x_r^{\text{nuevo}}-x_r^{\text{anterior}}}{x_r^{\text{nuevo}}}\right|100\%.
@@ -266,7 +263,7 @@ Sea \([a,b]=[a_1,b_1]\) el intervalo inicial con \(f(a)f(b)<0\) y \(f\in C[a,b]\
 
 - **Chapra & Canale (Ejemplo 5.6, Sec. 5.3.1):** para \(f(x)=x^{10}-1\) en \([0,1.3]\), bisección reduce el error verdadero de manera eficiente (tras 5 iteraciones, error verdadero < 2% en el ejemplo), mientras que la falsa posición converge muy lentamente por la curvatura de la función: tras 5 iteraciones el error verdadero sigue siendo del orden del 59% y se observa \(\varepsilon_a < e_t\) (error aproximado engañoso). Además, la gráfica muestra que uno de los extremos tiende a permanecer fijo (unilateralidad).
   - **Enseñanza principal:** la falsa posición no siempre supera a bisección; la forma de la función puede causar estancamiento y hacer poco confiable \(\varepsilon_a\). La falsa posición modificada mejora este comportamiento.
-- **Cátedra (Ejercicio resuelto 2):** para \(f(x)=2x^3-6x^2+7x-2\), se separa la menor raíz en \([-2.5,-2]\) y se aproxima por regula falsi con \(E<10^{-3}\), obteniendo \(x\approx -2.191747\) (según el desarrollo de la cátedra).
+- **Ejemplo comprobado (LSI, pp. 23–24, 28).** Para \(P(x)=-2.75x^3+18x^2-21x-12\), los tanteos de §7.1 se refinan con paso 0.1: \(P(2.1)=-2.18775\) (el apunte imprime −2.18875), \(P(2.2)=-0.362\), \(P(2.3)=1.46075\). Se retiene \([2.2,2.3]\). Si en cambio se aplica falsa posición desde el intervalo original \([2,2.5]\), se obtiene \(c_1=2.221453287\), \(P(c_1)\approx0.0298554>0\): se reemplaza el extremo derecho. Luego \(c_2=2.219812640\), \(P(c_2)\approx-0.00010333<0\): se reemplaza el izquierdo. El encierro es \([c_2,c_1]\) usando los valores sin redondear.
   - **Enseñanza principal:** aplicación práctica del método cerrado con actualización del extremo según el signo, buscando la precisión pedida.
 
 **Aporte de Burden & Faires:** en el Cap. 2 el énfasis principal está en bisección, punto fijo, Newton y secante (método abierto), más que en un desarrollo detallado de regula falsi; no obstante, el marco de métodos de encierro y comparación de convergencia/robustez es coherente con el análisis de métodos cerrados.
@@ -290,7 +287,7 @@ Sea \([a,b]=[a_1,b_1]\) el intervalo inicial con \(f(a)f(b)<0\) y \(f\in C[a,b]\
 - **Cátedra (Observación de Fourier, Parte II):** para \(f\in C^2\) en \((a,b)\), monótona y dos veces continuamente derivable, si se cumple
   1. \(f(a)f(b)<0\),
   2. \(f'(x)\neq 0\) para todo \(x\in(a,b)\),
-  3. \(f(x_0)f''(x_0)>0\) para el extremo/aproximación inicial \(x_0\) elegido en \((a,b)\),
+   3. \(f''\) mantiene signo constante distinto de cero en el intervalo; se elige el extremo \(x_0\) con \(f(x_0)f''(x_0)>0\) y derivadas definidas allí (LSI, p. 30),
   entonces, tomando \(x_0\) adecuado, Newton-Raphson converge a la única raíz \(r\) en el intervalo. La elección del punto inicial es determinante (puede converger desde un extremo y no desde otro).
 - **Burden & Faires (Teorema 2.6, Sec. 2.3):** si \(f\in C^2[a,b]\), existe \(p\in(a,b)\) con \(f(p)=0\) y \(f'(p)\neq 0\), entonces existe \(\delta>0\) tal que Newton genera una sucesión que converge a \(p\) para todo \(p_0\in[p-\delta,p+\delta]\). Es una condición de convergencia **local** (requiere \(p_0\) suficientemente cercano).
 - **Chapra & Canale (Sec. 6.2):** no hay garantía general de convergencia para cualquier \(x_0\); pueden aparecer dificultades por puntos de inflexión cercanos a la raíz, oscilaciones alrededor de mínimos/máximos locales, pendientes cercanas a cero (\(f'(x)\approx 0\)) que envían la iteración lejos, o raíces múltiples.
@@ -307,7 +304,7 @@ Sea \([a,b]=[a_1,b_1]\) el intervalo inicial con \(f(a)f(b)<0\) y \(f\in C[a,b]\
   g(x)=x-\frac{f(x)f'(x)}{[f'(x)]^2 - f(x)f''(x)},
   \]
   que restaura convergencia cuadrática en presencia de multiplicidad (a costa de evaluar \(f''\)).
-- **Cátedra:** utiliza criterios de paro como \(|x_{n+1}-x_n|\le E\) o \(|f(x_n)|\le E\), y presenta una cota de error asociada a la expansión de Taylor/Fourier; subraya la rapidez del método cuando las condiciones son favorables.
+- **Cota de un paso (TEMA 3, pp. impresas 13–14; LSI, pp. 31–32).** Si \(s=x_n\), \(s'=s-f(s)/f'(s)\), Taylor en la raíz da \(r-s'=-(r-s)^2f''(\xi)/(2f'(s))\), con \(\xi\) entre \(s\) y \(r\). Si ambos están en un intervalo de ancho \(h\) y \(|f''|\le K\) allí, entonces \(|r-s'|\le h^2K/(2|f'(s)|)\). Es una cota del error **en la abscisa**, distinta del paso y del residuo. En LSI p. 31 falta una resta en la fórmula aislada de \(a'\); la identidad de Taylor y la fórmula de p. 29 fijan el signo. La condición de Fourier es suficiente: incumplirla no prueba divergencia.
 
 #### 7.4.4. Ejemplos concretos de los libros y cátedra
 
@@ -339,6 +336,12 @@ Sea \([a,b]=[a_1,b_1]\) el intervalo inicial con \(f(a)f(b)<0\) y \(f\in C[a,b]\
 - **Chapra & Canale (Sec. 6.1):** presenta la iteración simple de punto fijo (sustitución sucesiva) \(x_{i+1}=g(x_i)\) con análisis gráfico de dos curvas y estimación del error aproximado \(\varepsilon_a=|(x_{i+1}-x_i)/x_{i+1}|100\%\).
 
 #### 7.5.2. Condiciones de convergencia y error
+
+**Por qué se comparan las pendientes** (TEMA 3, p. impresa 15; LSI, pp. 32–36). En cada paso se resuelve \(f_2(x_{n+1})=f_1(x_n)\) en la rama local donde \(f'_2(r)\ne0\). Restar \(f_1(r)=f_2(r)\) y aplicar el teorema del valor medio a cada diferencia da
+\[
+|x_{n+1}-r|=|x_n-r|\frac{|f'_1(\xi_1)|}{|f'_2(\xi_2)|},
+\]
+con \(\xi_1\) entre \(x_n,r\) y \(\xi_2\) entre \(x_{n+1},r\). Son puntos distintos. Si las derivadas son continuas y \(|f'_1(r)|<|f'_2(r)|\), el cociente queda acotado por un \(q<1\) en un entorno suficientemente pequeño. Pendientes del mismo signo producen escalera; de signos opuestos, espiral. Para \(f_2(x)=x\) resulta el punto fijo ordinario. Si \(|g'(r)|=1\), este criterio no decide. Reordenar tampoco asegura un punto fijo real: \(x=(x^2+3)/2\) es equivalente a \((x-1)^2+2=0\).
 
 - **Cátedra:** si en un entorno de la raíz se verifica una relación favorable entre pendientes (por ejemplo, \(|f_1'(x)|<|f_2'(x)|\) en la forma \(f_1=f_2\), o equivalentemente condiciones sobre \(g\)), el proceso converge. La interpretación gráfica distingue comportamientos tipo **escalera** y **espiral**.
 - **Chapra & Canale (Sec. 6.1.1):** la convergencia depende de \(|g'(x)|\) en la región de interés:

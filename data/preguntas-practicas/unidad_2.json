@@ -34,7 +34,7 @@
       "explicacion": "$E = 3.14159 - 3.14 = 0.00159 > 0$ (el aproximado subestima al real) y $E_a = |E| = 0.00159$."
     },
     {
-      "enunciado": "Si una aproximación tiene un error relativo porcentual aproximado $|e_a| = 0.03\\%$, ¿para qué valor máximo de $n$ cifras significativas se cumple el criterio de Scarborough $|e_a| < e_s$ donde $e_s = (0.5\\times 10^{2-n})\\%$?",
+      "enunciado": "Si $|e_a|=0.03\\%$, ¿para qué mayor entero $n$ se cumple la regla de parada $|e_a|<e_s$, con $e_s=(0.5\\times10^{2-n})\\%$?",
       "opciones": [
         "$n = 3$ ($e_s = 0.05\\%$)",
         "$n = 4$ ($e_s = 0.005\\%$)",
@@ -42,7 +42,7 @@
         "$n = 5$ ($e_s = 0.0005\\%$)"
       ],
       "correcta": 0,
-      "explicacion": "Para $n=3$: $e_s = 0.5\\times 10^{-1}\\% = 0.05\\%$. Como $0.03\\% < 0.05\\%$, se cumple. Para $n=4$, $e_s = 0.005\\%$ ya no se cumple."
+      "explicacion": "Para $n=3$, $e_s=0.05\\%$ y se cumple $0.03\\%<0.05\\%$. Para $n=4$ el umbral baja a $0.005\\%$ y ya no se cumple. El resultado solo caracteriza el cambio entre iteraciones; no certifica tres cifras correctas."
     },
     {
       "enunciado": "Aproximando $e^{0.5}$ con la serie de Maclaurin truncada a orden $n = 3$ ($1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!}$), ¿qué valor numérico se obtiene?",
@@ -56,7 +56,7 @@
       "explicacion": "$1 + 0.5 + \\frac{0.25}{2} + \\frac{0.125}{6} = 1 + 0.5 + 0.125 + 0.020833 = 1.645833$."
     },
     {
-      "enunciado": "En la aproximación de $e^{0.5}$ a orden $n=3$, ¿cuál es la estimación del primer término despreciado $\\frac{x^{n+1}}{(n+1)!}$?",
+      "enunciado": "En la aproximación de $e^{0.5}$ con el polinomio de grado $3$, ¿cuánto vale el primer término omitido $\\frac{0.5^4}{4!}$?",
       "opciones": [
         "$0.002604$",
         "$0.020833$",
@@ -89,7 +89,7 @@
       "explicacion": "$\\varepsilon = 10^{1-4} = 10^{-3}$. La cota para corte es $\\le \\varepsilon$ y para redondeo es $\\le \\varepsilon/2 = 0.5\\times 10^{-3}$."
     },
     {
-      "enunciado": "En un sistema de punto flotante con $4$ dígitos significativos, ¿qué resultado produce la operación $4000 + 0.0010$?",
+      "enunciado": "En un sistema decimal con $4$ dígitos significativos y redondeo al más próximo, ¿qué resultado produce $4000+0.0010$?",
       "opciones": [
         "$4000$ (pérdida total del sumando pequeño)",
         "$4000.0010$",
@@ -122,7 +122,7 @@
       "explicacion": "La forma anidada de Horner factoriza sucesivamente $x$: $((x - 6.1)x + 3.2)x + 1.5$, reduciendo multiplicaciones y errores de redondeo."
     },
     {
-      "enunciado": "Sean $\\tilde{x} = 2.00$ con cota $\\alpha = 0.01$ e $\\tilde{y} = 3.00$ con cota $\\beta = 0.02$. ¿Cuál es la cota del error para la resta $x - y$?",
+      "enunciado": "Sean los datos nominales $x=2.00$ e $y=3.00$, con cotas absolutas $\\alpha=0.01$ y $\\beta=0.02$. ¿Cuál es la cota del error de la resta $x-y$ sin considerar redondeo adicional?",
       "opciones": [
         "$0.03$",
         "$0.01$",
@@ -133,18 +133,18 @@
       "explicacion": "Para suma y resta las cotas absolutas se suman: $|\\Delta(x - y)| \\le \\alpha + \\beta = 0.01 + 0.02 = 0.03$."
     },
     {
-      "enunciado": "Con los mismos datos ($\\tilde{x} = 2.00$, $\\alpha = 0.01$; $\\tilde{y} = 3.00$, $\\beta = 0.02$), ¿cuál es la cota aproximada del error del producto $xy$ usando $|x|\\beta + |y|\\alpha$?",
+      "enunciado": "Con valores nominales $x=2.00$ e $y=3.00$ y cotas absolutas $\\alpha=0.01$ y $\\beta=0.02$, ¿cuál es la cota del error del producto que incluye el término de segundo orden?",
       "opciones": [
+        "$0.0702$",
         "$0.07$",
-        "$0.03$",
         "$0.08$",
         "$0.05$"
       ],
       "correcta": 0,
-      "explicacion": "$|x|\\beta + |y|\\alpha = 2.00(0.02) + 3.00(0.01) = 0.04 + 0.03 = 0.07$."
+      "explicacion": "$|x|\\beta+|y|\\alpha+\\alpha\\beta=0.04+0.03+0.0002=0.0702$. El valor $0.07$ solo incluye las contribuciones lineales."
     },
     {
-      "enunciado": "Con $\\tilde{x} = 2.00$ ($\\alpha = 0.01$) y $\\tilde{y} = 3.00$ ($\\beta = 0.02$), ¿qué cota se obtiene para el cociente $x/y$ aplicando $\\frac{|y|\\alpha + |x|\\beta}{|y|^2 - |y|\\beta}$?",
+      "enunciado": "Con valores nominales $x=2.00$ e $y=3.00$ y cotas $\\alpha=0.01$ y $\\beta=0.02$, ¿qué cota de error para el cociente da la fórmula $\\frac{|y|\\alpha+|x|\\beta}{|y|(|y|-\\beta)}$?",
       "opciones": [
         "$\\frac{0.07}{8.94} \\approx 0.00783$",
         "$\\frac{0.07}{9.00} \\approx 0.00778$",
@@ -166,15 +166,15 @@
       "explicacion": "$1.05 \\times 50 \\times 10^{-4} = 52.5 \\times 10^{-4} = 5.25\\times 10^{-3}$."
     },
     {
-      "enunciado": "Con $E_0 = 10^{-6}$ y $K = 1.1$, tras $n = 100$ pasos el crecimiento exponencial $|\\varepsilon(n)| \\approx K^n E_0$ alcanza aproximadamente $1.38\\times 10^4$, mientras el lineal da $1.1\\times 10^{-4}$. ¿Qué indica esto sobre el caso exponencial?",
+      "enunciado": "Con $E_0=10^{-6}$, $K=1.1$ y $n=100$, el factor $K^n$ vale aproximadamente $1.38\\times10^4$. ¿Cuál es el error estimado por el modelo exponencial?",
       "opciones": [
-        "Que el algoritmo es inestable porque el error crece sin control",
-        "Que el algoritmo es estable porque el error decrece",
-        "Que el error es puramente de abstracción",
-        "Que la función tiene número de condición igual a $1$"
+        "$1.38\\times10^{-2}$",
+        "$1.38\\times10^4$",
+        "$1.1\\times10^{-4}$",
+        "$1.38\\times10^{-10}$"
       ],
       "correcta": 0,
-      "explicacion": "Un crecimiento exponencial con $K > 1$ dispara el error en varios órdenes de magnitud, caracterizando a un algoritmo inestable."
+      "explicacion": "El error es $K^n E_0\\approx(1.38\\times10^4)\\times10^{-6}=1.38\\times10^{-2}$. El modelo lineal, en cambio, da $KnE_0=1.1\\times10^{-4}$."
     },
     {
       "enunciado": "Si en un algoritmo de propagación exponencial $|\\varepsilon(n)| \\approx K^n E_0$ se tiene $K = 0.9$ y $E_0 = 10^{-6}$, ¿qué sucede con el error al avanzar $n = 100$ pasos?",
@@ -188,26 +188,26 @@
       "explicacion": "Como $0 < K < 1$, el factor $0.9^{100} \\approx 2.66\\times 10^{-5}$ atenúa el error inicial: $2.66\\times 10^{-5} \\times 10^{-6} = 2.66\\times 10^{-11}$."
     },
     {
-      "enunciado": "Calculá el número de condición de $f(x) = \\sqrt{x}$ ($x > 0$) mediante $\\frac{x f'(x)}{f(x)}$:",
+      "enunciado": "Para $f(x)=1/x$, con $x>0$, ¿qué valor tiene $\\kappa(x)=\\left|xf'(x)/f(x)\\right|$ y en qué sentido cambia la salida si aumenta $x$?",
       "opciones": [
-        "$0.5$ (atenúa el error relativo a la mitad)",
-        "$2.0$ (duplica el error relativo)",
-        "$1.0$ (conserva el error relativo)",
-        "$\\infty$ (mal condicionada en todo $x > 0$)"
+        "$\\kappa=1$ y la salida disminuye",
+        "$\\kappa=-1$ y la salida disminuye",
+        "$\\kappa=1$ y la salida aumenta",
+        "$\\kappa=0$ y la salida no cambia"
       ],
       "correcta": 0,
-      "explicacion": "$f'(x) = \\frac{1}{2\\sqrt{x}}$, luego $\\frac{x \\cdot \\frac{1}{2\\sqrt{x}}}{\\sqrt{x}} = \\frac{1}{2} = 0.5$."
+      "explicacion": "Como $f'(x)=-1/x^2$, el cociente con signo es $x(-1/x^2)/(1/x)=-1$. El signo indica disminución; su magnitud, $1$, indica que a primer orden se conserva la magnitud del cambio relativo."
     },
     {
-      "enunciado": "Para la función $y = 3x^2$ evaluada en $x = 2$ con una cota de error $h = \\Delta x = 0.01$, ¿cuál es la estimación de propagación lineal del error $|\\Delta y| \\approx |f'(x)|\\,|h|$?",
+      "enunciado": "Para $f(x)=3x^2$, con $x=2$ y una perturbación $h=0.01$, ¿cuáles son el diferencial y el incremento finito?",
       "opciones": [
-        "$0.12$",
-        "$0.06$",
-        "$0.01$",
-        "$1.20$"
+        "$\\mathrm dy=0.12$ y $\\Delta y=0.1203$",
+        "$\\mathrm dy=0.1203$ y $\\Delta y=0.12$",
+        "$\\mathrm dy=0.12$ y $\\Delta y=0.12$",
+        "$\\mathrm dy=0.0003$ y $\\Delta y=0.12$"
       ],
       "correcta": 0,
-      "explicacion": "$f'(x) = 6x$. En $x=2$, $f'(2) = 12$. Por lo tanto, $|\\Delta y| \\approx 12 \\times 0.01 = 0.12$."
+      "explicacion": "$\\mathrm dy=f'(2)h=12(0.01)=0.12$. Al calcular el incremento exacto aparece además $3h^2$: $3(2.01)^2-3(2)^2=0.1203$. La aproximación lineal omite ese resto."
     },
     {
       "enunciado": "En la fórmula de deflexión de un mástil $y = \\frac{F L^4}{8 E I}$, ¿respecto a qué variable es más sensible el error absoluto $\\Delta y$ frente a un mismo error relativo en los datos?",

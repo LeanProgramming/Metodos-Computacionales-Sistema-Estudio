@@ -11,6 +11,7 @@ Sistema web estático (HTML/CSS/JS) para estudiar la materia.
 - `data/preguntas-teoricas/unidad_N.json` — 20 preguntas multiple-choice teóricas.
 - `data/preguntas-practicas/unidad_N.json` — 20 preguntas multiple-choice prácticas.
 - `data/formulas/unidad_N.json` — fórmulas en LaTeX.
+- `data/finales.json` — consignas abiertas de finales anteriores, agrupadas por unidad, con ampliaciones y preguntas de repaso. Unifica los bancos de `Apuntes/Pregunta de finales`, cotejados con el compilado de exámenes.
 
 ## Flujo
 1. Compilar una unidad con la skill `compilar-unidad` → genera `compilado_final_unidad_N.md`.

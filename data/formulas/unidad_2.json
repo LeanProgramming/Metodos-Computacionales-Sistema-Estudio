@@ -8,22 +8,27 @@
     {
       "nombre": "Error relativo porcentual verdadero",
       "latex": "e_t = \\frac{\\text{valor verdadero} - \\text{valor aproximado}}{\\text{valor verdadero}} \\times 100\\%",
-      "descripcion": "Expresa el error respecto del valor verdadero en términos porcentuales."
+      "descripcion": "Error con signo respecto del valor verdadero, que debe ser distinto de cero."
     },
     {
       "nombre": "Error relativo porcentual aproximado (iterativo)",
       "latex": "e_a = \\frac{\\text{aprox. actual} - \\text{aprox. anterior}}{\\text{aprox. actual}} \\times 100\\%",
-      "descripcion": "Estimación del error entre iteraciones sucesivas cuando se desconoce el valor verdadero."
+      "descripcion": "Cambio relativo entre iteraciones sucesivas; la aproximación actual debe ser distinta de cero."
     },
     {
       "nombre": "Criterio de paro de Scarborough",
       "latex": "|e_a| < e_s, \\quad e_s = \\left(0.5 \\times 10^{2-n}\\right)\\%",
-      "descripcion": "Tolerancia que garantiza al menos n cifras significativas correctas."
+      "descripcion": "Umbral de parada. Aplicarlo al cambio relativo entre iterados no certifica por sí solo cifras correctas ni proximidad al límite."
     },
     {
-      "nombre": "Resto de serie de Taylor / orden de truncamiento",
-      "latex": "R_n(x) = \\sum_{k=n+1}^{\\infty} \\frac{f^{(k)}(0)}{k!} x^k, \\quad E \\approx O(h^n)",
-      "descripcion": "Cuantificación del error por truncamiento al detener un proceso infinito en orden n."
+      "nombre": "Resto de la serie de Maclaurin de la exponencial",
+      "latex": "e^x-\\sum_{k=0}^{n}\\frac{x^k}{k!}=R_n(x)=\\sum_{k=n+1}^{\\infty}\\frac{x^k}{k!}",
+      "descripcion": "El error de truncamiento es toda la cola de la serie, no solo su primer término omitido."
+    },
+    {
+      "nombre": "Orden del error en el tamaño de paso",
+      "latex": "E(h)=O(h^r)\\quad\\Longleftrightarrow\\quad\\exists C,h_0>0:\\ |E(h)|\\le C|h|^r\\quad (0<|h|<h_0)",
+      "descripcion": "El exponente r describe la dependencia de la cota respecto del paso h."
     },
     {
       "nombre": "Representación en punto flotante normalizado",
@@ -33,7 +38,12 @@
     {
       "nombre": "Épsilon de la máquina y cotas de representación",
       "latex": "\\varepsilon = b^{1-t}, \\quad \\frac{|\\Delta x|}{|x|} \\le \\varepsilon \\; (\\text{corte}), \\quad \\frac{|\\Delta x|}{|x|} \\le \\frac{\\varepsilon}{2} \\; (\\text{redondeo})",
-      "descripcion": "Cota superior del error relativo de cuantificación para t dígitos en base b."
+      "descripcion": "Para números normales en rango. El épsilon es la distancia entre 1 y el siguiente número representable; su mitad es la cota relativa al redondear al más próximo."
+    },
+    {
+      "nombre": "Espaciado decimal y cotas absolutas de representación",
+      "latex": "q=10^{n-k},\\qquad |E_{\\text{corte}}|<q,\\qquad |E_{\\text{más próximo}}|\\le q/2",
+      "descripcion": "Para un número normalizado con mantisa de módulo entre 0,1 y 1, exponente decimal n y k cifras significativas. Si se conservan k posiciones después de la coma por corte, la cota absoluta es 10⁻ᵏ."
     },
     {
       "nombre": "Cota de error en suma y resta",
@@ -42,28 +52,38 @@
     },
     {
       "nombre": "Cota de error en el producto",
-      "latex": "|\\Delta(xy)| \\le |x|\\beta + |y|\\alpha + \\alpha\\beta \\approx |x|\\beta + |y|\\alpha",
-      "descripcion": "Cota de primer orden del error propagado en la multiplicación."
+      "latex": "|\\Delta(xy)| \\le |x|\\beta + |y|\\alpha + \\alpha\\beta",
+      "descripcion": "Cota rigurosa para la propagación de las cotas de los datos nominales, sin redondeo adicional. La estimación de primer orden omite el producto de las cotas."
     },
     {
       "nombre": "Cota de error en el cociente",
       "latex": "\\left|\\Delta\\!\\left(\\frac{x}{y}\\right)\\right| \\le \\frac{|y|\\alpha + |x|\\beta}{|y|^2 - |y|\\beta} \\quad (y \\neq 0,\\ |y| > \\beta)",
-      "descripcion": "Cota del error propagado en la división."
+      "descripcion": "Con datos nominales x e y y cotas α y β, se exige que el denominador perturbado no pueda anularse."
+    },
+    {
+      "nombre": "Propagación relativa en las operaciones elementales",
+      "latex": "r_{x\\pm y}=\\frac{x}{x\\pm y}r_x\\pm\\frac{y}{x\\pm y}r_y,\\qquad r_{xy}\\approx r_x+r_y,\\qquad r_{x/y}\\approx r_x-r_y",
+      "descripcion": "La primera identidad es exacta. Las de producto y cociente son de primer orden. Se supone que las entradas y salidas nominales son no nulas."
     },
     {
       "nombre": "Crecimiento del error (lineal vs. exponencial)",
       "latex": "|\\varepsilon(n)| \\approx K\\,n\\,E_0 \\; (\\text{lineal}), \\qquad |\\varepsilon(n)| \\approx K^n E_0 \\; (\\text{exponencial})",
-      "descripcion": "Criterio de estabilidad tras n pasos con error inicial E_0 y factor K."
+      "descripcion": "Modelos de crecimiento. En el exponencial, K elevado a n es el factor; hay que multiplicarlo por el error inicial y comparar el resultado con la tolerancia durante el cálculo."
     },
     {
       "nombre": "Número de condición",
-      "latex": "\\text{Número de condición} = \\frac{x\\,f'(x)}{f(x)}",
-      "descripcion": "Factor de amplificación del error relativo de los datos en f(x)."
+      "latex": "\\kappa(x)=\\left|\\frac{x\\,f'(x)}{f(x)}\\right|,\\qquad x\\ne0,\\quad f(x)\\ne0",
+      "descripcion": "Factor local de amplificación en magnitud para perturbaciones relativas pequeñas."
     },
     {
-      "nombre": "Propagación del error total",
-      "latex": "\\Delta y \\cong \\sum_{i=1}^{n} \\frac{\\partial f}{\\partial x_i} h_i, \\qquad |\\Delta y| \\le \\sum_{i=1}^{n} \\left|\\frac{\\partial f}{\\partial x_i}\\right| |h_i|",
-      "descripcion": "Fórmula fundamental de propagación de errores (h_i = Δx_i) y su cota superior."
+      "nombre": "Propagación lineal y cota del diferencial",
+      "latex": "\\Delta y\\approx\\mathrm dy=\\sum_{i=1}^{n}\\frac{\\partial f}{\\partial x_i}h_i,\\qquad |\\mathrm dy|\\le\\sum_{i=1}^{n}\\left|\\frac{\\partial f}{\\partial x_i}\\right||h_i|",
+      "descripcion": "Las derivadas se evalúan en los datos nominales. La desigualdad acota el diferencial, no el incremento finito."
+    },
+    {
+      "nombre": "Incremento finito en una variable",
+      "latex": "\\Delta y=f(x+h)-f(x)=f'(x)h+\\eta(h)h,\\qquad \\eta(h)\\to0\\quad(h\\to0)",
+      "descripcion": "El primer término es el diferencial. En el problema inverso, repartir la tolerancia entre contribuciones lineales solo controla el diferencial; para garantizar la tolerancia del incremento finito hay que acotar el resto."
     }
   ]
 }

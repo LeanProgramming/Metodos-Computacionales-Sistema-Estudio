@@ -1,0 +1,373 @@
+{
+  "unidades": [
+    {
+      "id": 1,
+      "titulo": "Introducción",
+      "notas": [
+        "No hay preguntas de esta unidad en el compilado. Conviene dominar sus conceptos para justificar elecciones de método en las otras unidades."
+      ],
+      "preguntas": [],
+      "sugeridas": [
+        {
+          "codigo": "1.S1",
+          "titulo": "Del problema al algoritmo",
+          "texto": [
+            "Sugerida · repaso. Explicá cuándo conviene usar una aproximación aunque exista una solución exacta. Describí las etapas de formulación, modelización, validación y optimización, codificación y procesamiento.",
+            "Usá el ejemplo del paracaidista para explicar cómo harías un análisis de sensibilidad. Distinguí entre verificar el programa y validar el modelo, y entre cumplir una regla de parada y demostrar convergencia.",
+            "Respaldo: programa, Tema 1; Compilado Unidad 1, secciones 1, 3, 4, 7, 10 y 11."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Aproximación y error",
+      "notas": [
+        "Un registro menciona «Errores» sin precisar qué puntos de la unidad se pidieron."
+      ],
+      "preguntas": [
+        {
+          "codigo": "2.1",
+          "titulo": "Truncamiento, redondeo y propagación",
+          "texto": [
+            "Definí y caracterizá los errores por truncamiento y por redondeo. Describí los tipos de redondeo. Definí el error total y explicá cómo se propagan los errores en los métodos numéricos. Desarrollá el concepto de estabilidad.",
+            "Variante. Explicá el condicionamiento del problema y distinguilo de la estabilidad del método."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Distinguí el corte hacia cero del truncamiento de una serie. Compará conservar cifras significativas con conservar posiciones decimales. Explicá por qué una resta de números cercanos puede amplificar el error relativo y distinguí el condicionamiento del problema de la estabilidad durante el cálculo.",
+            "Clase: Clase 3_Tema 2 y Tema 2_Segunda Parte."
+          ]
+        },
+        {
+          "codigo": "2.2",
+          "titulo": "Épsilon de la computadora y cálculo de errores",
+          "texto": [
+            "Definí el épsilon de la computadora. Enunciá y explicá la fórmula fundamental del cálculo de errores. Mostrá cómo se estiman errores mediante diferenciales o derivadas. Planteá el problema inverso del cálculo de errores y explicá qué se busca determinar en ese caso."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Explicá el épsilon como el espaciado entre 1 y el siguiente número representable. Deducí la fórmula de propagación de primer orden y distinguí el diferencial del incremento finito. En el problema inverso, explicá por qué se puede repartir la tolerancia de varias maneras y qué falta controlar para garantizarla en la variación finita.",
+            "Clase: Tema 2_Segunda Parte."
+          ]
+        }
+      ],
+      "sugeridas": [
+        {
+          "codigo": "2.S1",
+          "titulo": "Medidas de error, cotas y parada",
+          "texto": [
+            "Sugerida · alta. Distinguí exactitud de precisión y definí los errores absoluto, relativo y porcentual. Explicá cuándo no se puede usar el error relativo verdadero. Enunciá un criterio de parada basado en iteraciones sucesivas y discutí por qué no garantiza por sí solo una cota del error verdadero.",
+            "Respaldo: programa, Tema 2; Clase 3_Tema 2 y Tema 2_Segunda Parte. Complementa las preguntas sobre propagación y cálculo de errores."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Raíces de ecuaciones",
+      "notas": [],
+      "preguntas": [
+        {
+          "codigo": "3.1",
+          "titulo": "Interpolación lineal para raíces (regla falsa)",
+          "texto": [
+            "Explicá cómo se aproxima una raíz por interpolación lineal. Representá el método gráficamente, deducí su fórmula de forma analítica y justificá el procedimiento. Indicá las condiciones de aplicabilidad y compará sus ventajas y desventajas con las de otros métodos de características similares."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Enunciá y justificá la regla general para reemplazar un extremo sin perder el intervalo que encierra la raíz. Analizá el efecto de que un extremo quede fijo durante muchas iteraciones.",
+            "Clase: Tema 3_Parte 2."
+          ]
+        },
+        {
+          "codigo": "3.2",
+          "titulo": "Intervalo medio (bisección)",
+          "texto": [
+            "Deducí analíticamente la fórmula del método del intervalo medio para calcular una raíz y representá el procedimiento gráficamente. Enunciá las condiciones de aplicabilidad. Describí sus ventajas y desventajas frente a otros métodos de características similares."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Deducí cómo decrece la longitud del intervalo por iteración y obtené una cota general para el número de iteraciones en función de la tolerancia. Distinguí la longitud del intervalo de la cota para el error del punto medio.",
+            "Clase: Tema 3_Parte 1."
+          ]
+        },
+        {
+          "codigo": "3.3",
+          "titulo": "Newton–Raphson",
+          "texto": [
+            "Definí el método de Newton–Raphson y explicá cómo funciona. Representalo gráficamente, deducí analíticamente su fórmula de iteración y enunciá las condiciones de aplicación. Compará sus ventajas y desventajas con las de otros métodos de cálculo de raíces.",
+            "Variante. Deducí la fórmula a partir del esquema de la tangente y analizá la convergencia."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Justificá la elección del punto inicial y analizá qué pasa cerca de una derivada nula o de una raíz múltiple. Distinguí entre parar por cambio del iterado y parar por residuo pequeño.",
+            "Clase: Tema 3_Parte 2."
+          ]
+        }
+      ],
+      "sugeridas": [
+        {
+          "codigo": "3.S1",
+          "titulo": "Acotación y separación de raíces",
+          "texto": [
+            "Sugerida · alta. Distinguí acotar las raíces de aislar una raíz en un subintervalo. Justificá qué permite concluir un cambio de signo con continuidad y qué agrega la monotonía. Explicá por qué una raíz de multiplicidad par puede pasar inadvertida y cómo se relaciona la separación con las hipótesis de bisección y regla falsa.",
+            "Respaldo: programa, Tema 3; Tema 3_Parte 1. Es el paso previo a dos métodos ya registrados."
+          ]
+        },
+        {
+          "codigo": "3.S2",
+          "titulo": "Punto fijo y convergencia",
+          "texto": [
+            "Sugerida · media. Explicá la formulación general x = g(x) para resolver f (x) = 0. Interpretá geométricamente la iteración, enunciá una condición suficiente de convergencia en un intervalo y justificá por qué la convergencia depende del despeje. Distinguí la secante de la regla falsa por el modo en que actualizan los puntos.",
+            "Respaldo: punto fijo en el programa y en Tema 3_Parte 3; secante en Tema 3_Parte 2. Dejá ∆2 de Aitken para el repaso del programa si ya dominás punto fijo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Sistemas de ecuaciones",
+      "notas": [],
+      "preguntas": [
+        {
+          "codigo": "4.1",
+          "titulo": "Sistemas no homogéneos y Gauss–Seidel",
+          "texto": [
+            "Definí qué es un sistema de ecuaciones lineales no homogéneo. Desarrollá el método de Gauss–Seidel para resolverlo. Enunciá las ventajas y desventajas del método."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Deducí el esquema general de actualización e identificá qué valores recién calculados intervienen. Enunciá la condición suficiente de dominancia diagonal estricta y distinguí la diferencia entre iterados del residuo b − Ax como criterios de parada.",
+            "Clase: Tema 4 Parte 2."
+          ]
+        },
+        {
+          "codigo": "4.2",
+          "titulo": "Sistemas no homogéneos y eliminación de Gauss",
+          "texto": [
+            "Definí qué es un sistema de ecuaciones lineales no homogéneo. Desarrollá el método de eliminación de Gauss. Indicá sus ventajas y desventajas."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Discutí la existencia y unicidad mediante los rangos de la matriz y de la ampliada. Separá eliminación y sustitución regresiva; justificá el pivoteo parcial cuando un pivote es nulo o muy pequeño.",
+            "Clase: Tema 4 Parte 1."
+          ]
+        },
+        {
+          "codigo": "4.3",
+          "titulo": "Sistemas homogéneos y método de las potencias",
+          "texto": [
+            "Definí los sistemas de ecuaciones lineales homogéneos. Desarrollá el método de las potencias: explicá qué permite determinar y cómo se aplica. Enunciá sus ventajas y desventajas."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Relacioná el método con (A − λI)v = 0. Justificá la normalización y analizá qué se requiere del vector inicial y cómo influye la separación entre los módulos de los dos autovalores mayores.",
+            "Clase: Tema 4_Sistemas Homogéneos."
+          ]
+        },
+        {
+          "codigo": "4.4",
+          "titulo": "Sistemas homogéneos y método de Faddeev–LeVerrier",
+          "texto": [
+            "Definí los sistemas de ecuaciones lineales homogéneos y describí sus características. Explicá en qué consiste el método de Faddeev–LeVerrier, desarrollá su aplicación e indicá sus ventajas y desventajas.",
+            "Variante. Compará con otros métodos, en especial con el método de las potencias."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Enunciá la recurrencia basada en la traza para obtener los coeficientes del polinomio característico. Separá conceptualmente la construcción del polinomio, la obtención de sus raíces y la determinación de los autovectores. Compará qué información da el método frente al de las potencias.",
+            "Clase: Tema 4_Sistemas Homogéneos."
+          ]
+        },
+        {
+          "codigo": "4.5",
+          "titulo": "Factorización LU",
+          "texto": [
+            "Explicá en qué consiste la factorización LU y cómo se usa para resolver un sistema lineal. El registro solo dice «Factorización LU»; no especifica si se pedía una deducción o resolver un sistema concreto."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Explicá cómo se relacionan los factores con los multiplicadores de la eliminación. Justificá por qué la factorización reduce el problema a dos sistemas triangulares y qué se reutiliza al cambiar b. Explicá el papel de la matriz de permutación cuando hay intercambio de filas.",
+            "Clase: Tema 4 Parte 1 para pivoteo y Tema 4 Parte 2 para LU."
+          ]
+        }
+      ],
+      "sugeridas": [
+        {
+          "codigo": "4.S1",
+          "titulo": "Gauss–Jordan frente a Gauss y LU",
+          "texto": [
+            "Sugerida · media. Mostrá cómo cambian las operaciones respecto de Gauss, explicá cómo obtener la inversa de una matriz no singular y compará qué conviene para un único término independiente o para varios con la misma matriz.",
+            "Respaldo: programa, Tema 4; Tema 4 Parte 1. Comparación directa con dos métodos ya registrados."
+          ]
+        },
+        {
+          "codigo": "4.S2",
+          "titulo": "Jacobi frente a Gauss–Seidel",
+          "texto": [
+            "Sugerida · repaso. Compará los esquemas generales de actualización indicando qué valores usa cada método. Enunciá una condición suficiente de convergencia y explicá por qué no se debe dar por garantizada para cualquier matriz.",
+            "Respaldo: Jacobi está en el programa; Tema 4 Parte 2 respalda la mitad de la comparación dedicada a Gauss–Seidel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Interpolación numérica",
+      "notas": [],
+      "preguntas": [
+        {
+          "codigo": "5.1",
+          "titulo": "Newton–Gregory ascendente",
+          "texto": [
+            "Planteá y desarrollá el problema de la interpolación numérica. Deducí la fórmula de Newton–Gregory ascendente y explicá cómo se usa."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Definí las diferencias avanzadas y justificá el papel de los nodos equidistantes, del paso y del cambio de variable. Deducí los casos lineal y cuadrático de la fórmula general e indicá desde qué extremo conviene comenzar según la posición del punto a interpolar.",
+            "Clase: 1. Interpolación_Newton Gregory."
+          ]
+        },
+        {
+          "codigo": "5.2",
+          "titulo": "Interpolación de Lagrange",
+          "texto": [
+            "Explicá en qué consiste la interpolación de Lagrange y enunciá su fórmula general. El registro solo dice «Interpolación con Lagrange»; no precisa si se pedía deducir la fórmula u otro desarrollo."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Deducí la fórmula general de Lagrange y justificá la propiedad de los polinomios de base en los nodos. Explicá por qué basta con que los nodos sean distintos y no hace falta que sean equidistantes.",
+            "Clase: 2. Lagrange y Parabólica progresiva."
+          ]
+        }
+      ],
+      "sugeridas": [
+        {
+          "codigo": "5.S1",
+          "titulo": "Newton–Gregory descendente",
+          "texto": [
+            "Sugerida · alta. Definí las diferencias atrasadas y deducí la fórmula general para nodos equidistantes. Comparala con la ascendente, indicando el punto base y cuándo conviene usar cada una.",
+            "Respaldo: programa, Tema 5; 1. Interpolación_Newton Gregory. Es la variante más cercana a una pregunta registrada y también se usa en diferenciación."
+          ]
+        },
+        {
+          "codigo": "5.S2",
+          "titulo": "Interpolación parabólica progresiva e inversa",
+          "texto": [
+            "Sugerida · media. Describí el esquema general de la interpolación parabólica progresiva y comparalo con Lagrange cuando se incorpora un nodo. Definí la interpolación inversa y discutí cuándo puede haber más de una respuesta.",
+            "Respaldo: programa, Tema 5; 2. Lagrange y Parabólica progresiva. Amplía la pregunta registrada sobre Lagrange."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Diferenciación e integración numérica",
+      "notas": [
+        "Un registro pide deducir la fórmula de Simpson, indicar cuándo se aplica y explicar qué hacer si no se cumple alguna condición. No especifica si se refiere a 1/3 o 3/8."
+      ],
+      "preguntas": [
+        {
+          "codigo": "6.1",
+          "titulo": "Diferenciación a partir de Newton–Gregory",
+          "texto": [
+            "Explicá para qué sirve la diferenciación numérica. Desarrollá cómo obtener una fórmula de derivación diferenciando la fórmula de interpolación de Newton–Gregory.",
+            "Variante. Algunos registros admiten partir de la fórmula ascendente o de la descendente; otros piden específicamente la ascendente."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Justificá el factor 1/h mediante la regla de la cadena. Explicá cómo se obtiene la fórmula general al diferenciar el interpolante y discutí el efecto de reducir h sobre los errores de truncamiento y redondeo.",
+            "Clase: 3. Derivación numérica."
+          ]
+        },
+        {
+          "codigo": "6.2",
+          "titulo": "Regla de Simpson 1/3",
+          "texto": [
+            "Deducí y explicá la fórmula de Simpson 1/3. Indicá para qué se usa, en qué condiciones puede aplicarse y cuáles son sus limitaciones. Si no se cumplen las condiciones, explicá cómo integrarías la función.",
+            "Variante. Incluí un gráfico y compará las ventajas y desventajas con otros métodos de integración.",
+            "Variante. Explicá cómo combinar la regla de Simpson 1/3 con otros métodos de integración."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Separá la regla simple de dos subintervalos iguales de la compuesta, que exige un número par de subintervalos iguales. Compará el error de ambas formas con el de trapecios y explicá el papel de la regularidad del integrando.",
+            "Clase: 4. Integración numérica y 5. Fórmulas de Simpson."
+          ]
+        },
+        {
+          "codigo": "6.3",
+          "titulo": "Regla de Simpson 3/8",
+          "texto": [
+            "Realizá el desarrollo y obtené la fórmula de Simpson 3/8. Explicá para qué sirve, en qué condiciones se aplica y qué restricciones tiene. Si no se puede aplicar, indicá qué se puede hacer para integrar la función."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Separá la regla simple de tres subintervalos iguales de la compuesta, que exige un múltiplo de tres. Enunciá las condiciones generales para combinar 1/3 y 3/8 y explicá por qué las fórmulas usuales no se trasladan directamente a nodos no equiespaciados.",
+            "Clase: 5. Fórmulas de Simpson."
+          ]
+        },
+        {
+          "codigo": "6.4",
+          "titulo": "Regla de los trapecios",
+          "texto": [
+            "Enunciá la fórmula de los trapecios y explicá cómo se usa para calcular una integral numéricamente. Los registros solo mencionan la regla o su fórmula; no precisan si se pedía su forma simple, la compuesta, una deducción o un cálculo."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Deducí la regla integrando el interpolante lineal. Pasá de la forma simple a la compuesta, indicá cómo sumar trapecios si los anchos son distintos y explicá cómo cambia el error de la regla compuesta al reducir un paso uniforme.",
+            "Clase: 4. Integración numérica."
+          ]
+        }
+      ],
+      "sugeridas": [
+        {
+          "codigo": "6.S1",
+          "titulo": "Romberg a partir de trapecios",
+          "texto": [
+            "Sugerida · alta. Deducí la primera extrapolación a partir de las expresiones generales con pasos h y h/2. Explicá qué término de error se cancela, bajo qué hipótesis y cómo se construye en general la recurrencia de Romberg.",
+            "Respaldo: programa, Tema 6; 4. Integración numérica. Profundiza una regla ya tomada y sirve para comparar estrategias de integración."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "Ecuaciones diferenciales ordinarias",
+      "notas": [],
+      "preguntas": [
+        {
+          "codigo": "7.1",
+          "titulo": "Método de Euler",
+          "texto": [
+            "Desarrollá la fórmula del método de Euler y explicá sus ventajas y desventajas."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Deducí la fórmula con una tangente o con Taylor. Identificá el dato necesario para arrancar y distinguí el error local del global. Explicá cómo afecta el paso a la precisión y cuándo un paso demasiado grande puede amplificar errores.",
+            "Clase: EDO I."
+          ]
+        },
+        {
+          "codigo": "7.2",
+          "titulo": "Método modificado de Euler",
+          "texto": [
+            "Enunciá la forma general de un problema de valores iniciales y desarrollá el esquema general del método modificado de Euler. Clasificá el método, explicá qué significa que comience por sí mismo y analizá el error. Algunos registros solo mencionan el método."
+          ],
+          "ampliacion": [
+            "Ampliación teórica. Escribí el predictor y el corrector. Distinguí una sola corrección de la variante iterada: explicá qué pendiente se vuelve a evaluar y qué controla la tolerancia entre correcciones. Compará los errores local y global con los de Euler.",
+            "Clase: EDO I y EDO II."
+          ]
+        }
+      ],
+      "sugeridas": [
+        {
+          "codigo": "7.S1",
+          "titulo": "Milne y métodos que necesitan valores de arranque",
+          "texto": [
+            "Sugerida · alta. Desarrollá el predictor y el corrector de Milne, relacionándolos con las reglas de cuadratura. Indicá cuántos valores iniciales requiere y cómo obtener los adicionales. Compará con Euler modificado qué se predice y corrige, cómo se controla la iteración y qué es error local frente a propagación.",
+            "Respaldo: programa, Tema 7; EDO III. Es el método nombrado explícitamente en el programa y se conecta con Euler modificado y Simpson."
+          ]
+        },
+        {
+          "codigo": "7.S2",
+          "titulo": "Runge–Kutta de segundo y cuarto orden",
+          "texto": [
+            "Sugerida · media. Explicá qué representa cada etapa. Relacioná RK2 con una corrección de Euler y describí el esquema general del RK4 clásico. Compará número de evaluaciones, error local y requisitos de arranque frente a Euler y Milne.",
+            "Respaldo: EDO II lo desarrolla; EDO III lo usa como opción para iniciar Milne. El programa consultado no nombra Runge–Kutta explícitamente."
+          ]
+        },
+        {
+          "codigo": "7.S3",
+          "titulo": "Hamming y estabilidad relativa",
+          "texto": [
+            "Sugerida · repaso. Compará Hamming con Milne: identificá qué predictor comparten y qué cambia en el corrector. Explicá cómo influye h y distinguí que la perturbación disminuya de que disminuya en relación con el tamaño de la solución.",
+            "Respaldo: el programa incluye estabilidad y estabilidad relativa; Hamming se desarrolla en EDO III."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -185,3 +185,12 @@ Sintetizar en prosa docente en español. Conservar como cita textual solo las de
 - Chapra & Canale 5ed: modelación matemática, leyes de conservación, método de Euler, aplicaciones de ingeniería.
 
 **Material faltante / parcial:** los libros son extensos; se extrajeron las secciones del capítulo 1 relevantes. No se incluyeron ejercicios completos de los libros (marcados como [complemento] si se agregan). Algunas fórmulas de los PDFs de cátedra con notación dañada se transcribieron en LaTeX según interpretación.
+
+### Nota de actualización — `../Apuntes/TEMA 1-1.pdf`
+
+El relevamiento también incluye `apunte final metodos.pdf` («Resumen Tema 1», pp. 1–4) y `LSI-Métodos Computacionales-Apuntes Final` (DOCX y PDF, «Tema 1. Introducción»). El primero explica la construcción de la red de tareas y el origen de $x_0$; el segundo distingue los tipos de problemas, el análisis de sensibilidad y las etapas de diseño, implementación y verificación. Los detalles por página que siguen corresponden a `TEMA 1-1.pdf`.
+
+- **Pág. 1 — Del problema al modelo.** Una relación mal identificada entre variables puede introducir un error de abstracción antes del cálculo. Validar exige contrastar el modelo con el fenómeno y comprobar las muestras artificiales; optimizar consiste en simplificar el modelo para acelerar su procesamiento.
+- **Pág. 2 — Algoritmos.** En un algoritmo directo se conoce de antemano el número de pasos; en uno indirecto, no. Un proceso infinito solo ofrece aproximaciones intermedias, de modo que se necesita un criterio de parada para usarlo en la práctica. Al operar con números aproximados, el orden de las operaciones puede afectar la precisión.
+- **Pág. 3 — Elección del método.** Un nomograma permite leer rápidamente un resultado en escalas, con precisión limitada. La enumeración examina todas las alternativas o se concentra en un subconjunto crítico; el tanteo ensaya valores y la discretización puede sustituir una curva por un número finito de segmentos.
+- **Pág. 4 — Simulación, iteración y convergencia.** La simulación puede usar números pseudoaleatorios para imitar el fenómeno. Al iterar $x_i=f(x_{i-1})$, la prueba $|x_i-x_{i-1}|<E$ compara dos aproximaciones y sirve para detener el cálculo. La convergencia a la solución $v$ exige algo distinto: para todo $E>0$, a partir de cierto índice se cumple $|x_k-v|<E$ para todo $k$ posterior. El grado de convergencia describe la rapidez de ese acercamiento.

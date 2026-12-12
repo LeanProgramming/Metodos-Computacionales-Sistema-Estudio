@@ -23,3 +23,10 @@ Problemas menores restantes:
 1. **Fórmula duplicada en §6(a).** *Dónde:* §6 "Optimización", sub-punto (a). *Qué está mal:* se afirma que el modelo (1.8) $\frac{dv}{dt}=g-\frac{c}{m}v$ "se puede reescribir como (1.9)" con la misma expresión $\frac{dv}{dt}=g-\frac{c}{m}v$, por lo que no se muestra ninguna simplificación real. *Cómo corregir:* o bien mostrar la simplificación efectiva (p. ej. agrupar $k=c/m$ y escribir $\frac{dv}{dt}=g-kv$) o eliminar la referencia a (1.8)/(1.9) y dejar solo el ejemplo de precalcular $k=c/m$ del párrafo siguiente.
 
 **Veredicto: APROBADO**
+
+## Revisión puntual del compilado final — TEMA 1-1
+
+La nota final del borrador refleja el apunte (págs. 1–4). Quedan dos correcciones para el Escritor:
+
+1. **§§10–11:** $|x_{n+1}-x_n|<\varepsilon$ permite detener el cálculo, pero por sí solo no garantiza que el error respecto de la solución sea menor que $\varepsilon$. Conservar la definición formal de §11: para todo $\varepsilon>0$, desde cierto índice en adelante se cumple $|x_k-v|<\varepsilon$. Sustituir «en cada paso, aproximaciones mejores»: la convergencia no exige que el error disminuya en cada paso.
+2. **Fuentes y menciones del apunte:** citar *TEMA I: Introducción* (`Apuntes/TEMA 1-1.pdf`) a nombre de **Florencia Lanari Zubiaur**, que firma las cuatro páginas. Distinguir ese apunte de las clases de la cátedra.

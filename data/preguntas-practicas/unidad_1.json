@@ -25,13 +25,13 @@
     {
       "enunciado": "Usando la solución analítica exacta del paracaidista $v(t) = \\frac{g}{k}(1 - e^{-kt})$ con $g=9.8$, $k=c/m \\approx 0.1836\\ \\text{s}^{-1}$, ¿cuál es la velocidad exacta aproximada en $t=2\\ \\text{s}$?",
       "opciones": [
-        "$16.41\\ \\text{m/s}$",
+        "$16.40\\ \\text{m/s}$",
         "$19.60\\ \\text{m/s}$",
         "$12.50\\ \\text{m/s}$",
         "$53.39\\ \\text{m/s}$"
       ],
       "correcta": 0,
-      "explicacion": "$v(2) = \\frac{9.8}{0.1836}(1 - e^{-0.1836 \\times 2}) \\approx 53.38 \\times (1 - e^{-0.3672}) \\approx 53.38 \\times (1 - 0.6927) \\approx 16.41\\ \\text{m/s}$."
+      "explicacion": "$v(2) = \\frac{9.8}{0.1836}(1 - e^{-0.3672}) \\approx 16.40427\\ \\text{m/s}$, que redondeado a dos decimales da $16.40\\ \\text{m/s}$."
     },
     {
       "enunciado": "Si se tienen los datos discretos $v(0)=0$ y $v(2)=18.5\\ \\text{m/s}$, ¿cuál es la aproximación por diferencia finita de $\\frac{dv}{dt}$ en el intervalo $[0, 2]$?",
@@ -78,15 +78,15 @@
       "explicacion": "Precalcular constantes como $k = c/m$ evita $1000$ divisiones redundantes dentro del bucle, optimizando el procesamiento."
     },
     {
-      "enunciado": "En un gráfico logarítmico ($\\log y$ vs $\\log x$), la relación potencial $y = c\\,x^n$ se representa como:",
+      "enunciado": "En un gráfico con ambos ejes logarítmicos, ¿qué pendiente tiene la recta que representa $y=3x^2$, para $x>0$?",
       "opciones": [
-        "Una línea recta",
-        "Una parábola cóncava hacia arriba",
-        "Una curva sinusoidal periódica",
-        "Una hipérbola asintótica al eje vertical"
+        "$2$",
+        "$3$",
+        "$\\log 3$",
+        "$6$"
       ],
       "correcta": 0,
-      "explicacion": "Al aplicar logaritmos, $\\log y = \\log c + n\\log x$, que tiene la forma lineal $Y = b + nX$, por lo que se visualiza como una recta."
+      "explicacion": "Al tomar logaritmos en la misma base en ambos ejes se obtiene $\\log y=\\log 3+2\\log x$. El coeficiente de $\\log x$ es la pendiente; $\\log 3$ es la ordenada al origen en esas coordenadas."
     },
     {
       "enunciado": "Para una red PERT mínima con dos caminos posibles de A hacia D: Camino 1 (A→B→D) con duraciones $2$ y $5$; Camino 2 (A→C→D) con duraciones $4$ y $4$. Aplicando enumeración, ¿cuál es el camino crítico y su duración?",
@@ -135,13 +135,13 @@
     {
       "enunciado": "Para calcular $s = \\sum_{i=0}^{3} \\frac{1}{i!}$ mediante un algoritmo iterativo, ¿qué resultado exacto se obtiene?",
       "opciones": [
-        "$2.6667$ ($8/3$)",
-        "$1.6667$ ($5/3$)",
-        "$2.5000$ ($5/2$)",
-        "$2.7083$ ($65/24$)"
+        "$8/3$",
+        "$5/3$",
+        "$5/2$",
+        "$65/24$"
       ],
       "correcta": 0,
-      "explicacion": "$\\frac{1}{0!} + \\frac{1}{1!} + \\frac{1}{2!} + \\frac{1}{3!} = 1 + 1 + 0.5 + \\frac{1}{6} = 2.6667$."
+      "explicacion": "$\\frac{1}{0!}+\\frac{1}{1!}+\\frac{1}{2!}+\\frac{1}{3!}=1+1+\\frac12+\\frac16=\\frac83$."
     },
     {
       "enunciado": "Si un proceso iterativo definido por $x_{k+1} = \\frac{1}{2}\\left(x_k + \\frac{4}{x_k}\\right)$ parte de $x_0 = 1$, ¿cuáles son los valores de $x_1$ y $x_2$?",
@@ -155,7 +155,7 @@
       "explicacion": "$x_1 = \\frac{1}{2}(1 + 4/1) = 2.5$; $x_2 = \\frac{1}{2}(2.5 + 4/2.5) = \\frac{1}{2}(2.5 + 1.6) = 2.05$."
     },
     {
-      "enunciado": "Dada la sucesión $x_k = \\frac{1}{k}$ que converge al valor verdadero $v = 0$, ¿a partir de qué valor mínimo $d$ se cumple la definición formal de convergencia $|x_k - v| < \\varepsilon$ para $\\varepsilon = 0.01$?",
+      "enunciado": "Para la sucesión $x_k=1/k$ ($k\\ge 1$), ¿cuál es el menor entero $d$ tal que $|x_k-0|<0.01$ para todo $k>d$?",
       "opciones": [
         "$d = 100$ (para todo $k > 100$)",
         "$d = 10$ (para todo $k > 10$)",
@@ -177,15 +177,15 @@
       "explicacion": "Sin el caso base $F(0)=1$, $F(0)$ llamaría a $F(-1), F(-2), \\dots$ indefinidamente, incumpliendo el final cierto."
     },
     {
-      "enunciado": "¿Cuál de los siguientes algoritmos corresponde a la categoría de 'algoritmo directo'?",
+      "enunciado": "En la iteración del paracaidista $v_1=v_0+(g-kv_0)\\Delta t$, tomá $v_0=10$, $g=9.8$ y $\\Delta t=2$. ¿Cuánto disminuye $v_1$ si $k$ pasa de $0.1$ a $0.2$ y el resto se mantiene fijo?",
       "opciones": [
-        "Resolver una ecuación lineal $ax + b = 0$ ($a \\neq 0$) calculando $x = -b/a$",
-        "Aproximar $\\pi$ sumando términos de la serie alternante de Leibniz hasta lograr tolerancia",
-        "Aplicar el método de Newton-Raphson iterativamente hasta $|x_{k+1} - x_k| < 10^{-5}$",
-        "Simular $N$ lanzamientos aleatorios de Monte Carlo"
+        "$2\\ \\text{m/s}$",
+        "$1\\ \\text{m/s}$",
+        "$4\\ \\text{m/s}$",
+        "$0\\ \\text{m/s}$"
       ],
       "correcta": 0,
-      "explicacion": "Un algoritmo directo alcanza el resultado final tras un número fijo y determinado de pasos (como despejar $x = -b/a$)."
+      "explicacion": "Con $k=0.1$ resulta $v_1=10+(9.8-1)2=27.6$; con $k=0.2$, resulta $v_1=10+(9.8-2)2=25.6$. Comparar ambas respuestas variando solo $k$ es un análisis de sensibilidad."
     },
     {
       "enunciado": "Si en el método de Euler se reduce el tamaño de paso $\\Delta t$ a la mitad (de $2\\ \\text{s}$ a $1\\ \\text{s}$) para simular un intervalo fijo de $0$ a $10\\ \\text{s}$, ¿cómo cambia la cantidad de pasos requeridos?",
@@ -210,15 +210,15 @@
       "explicacion": "La fórmula del resto de Taylor es $R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1}$. Para $n=2$, resulta $\\frac{f^{(3)}(\\xi)}{3!}(x-x_0)^3$."
     },
     {
-      "enunciado": "Si necesitás hallar la raíz positiva de $x^3 - 2x - 5 = 0$ sin disponer de una fórmula cerrada simple, ¿qué técnica numérica de la Unidad 1 aplicarías inicialmente para acotarla?",
+      "enunciado": "Un método entrega $x_k=1.240$ y $x_{k+1}=1.245$, con tolerancia de parada $\\varepsilon=0.01$. Si el valor buscado es $v=1.300$, ¿qué indican la regla de parada y el error verdadero?",
       "opciones": [
-        "Método de tanteos (barrido con un paso pequeño buscando cambios de signo)",
-        "Método de enumeración combinatoria de grafos PERT",
-        "Simulación estocástica de Monte Carlo sin evaluar la función",
-        "Método analítico directo despejando $x = -b/a$"
+        "Se cumple la regla de parada, pero el error verdadero es $0.055$, mayor que la tolerancia",
+        "No se cumple la regla de parada porque el error verdadero supera la tolerancia",
+        "Se cumple la regla de parada y el error verdadero es $0.005$",
+        "Se cumple la regla de parada y el error verdadero es cero"
       ],
       "correcta": 0,
-      "explicacion": "Los tanteos permiten barrer un intervalo y detectar cambios de signo en $f(x)$ para localizar y separar raíces cuando no hay solución analítica simple."
+      "explicacion": "El cambio entre pasos es $|1.245-1.240|=0.005<0.01$. En cambio, la distancia al valor buscado es $|1.245-1.300|=0.055$. La regla de parada compara iterados, no mide el error verdadero."
     }
   ]
 }

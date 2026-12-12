@@ -13,12 +13,22 @@
     {
       "nombre": "Sucesión iterativa de punto fijo",
       "latex": "x_{k+1} = f(x_k)",
-      "descripcion": "Esquema general de un proceso iterativo aplicado sistemáticamente desde un valor inicial x_0."
+      "descripcion": "Esquema de iteración desde una aproximación inicial x₀, elegida por medición, estimación o de manera arbitraria."
+    },
+    {
+      "nombre": "Criterio de parada por cambio entre iterados",
+      "latex": "|x_{k+1}-x_k|<\\varepsilon",
+      "descripcion": "Se detiene el cálculo si dos aproximaciones consecutivas difieren en menos que la tolerancia. Por sí solo no acota el error verdadero."
     },
     {
       "nombre": "Definición formal de convergencia",
-      "latex": "|x_k - v| < \\varepsilon \\quad \\forall k > d(\\varepsilon)",
-      "descripcion": "Condición bajo la cual la sucesión de aproximaciones x_k tiende al valor verdadero v."
+      "latex": "\\forall\\varepsilon>0\\;\\exists\\,d(\\varepsilon):\\quad |x_k-v|<\\varepsilon\\quad\\text{para todo }k>d(\\varepsilon)",
+      "descripcion": "Las aproximaciones permanecen tan cerca del valor buscado como se desee a partir de cierto paso."
+    },
+    {
+      "nombre": "Relación potencial en escalas logarítmicas",
+      "latex": "y=cx^n\\quad\\Longrightarrow\\quad \\log y=\\log c+n\\log x,\\qquad x,c>0",
+      "descripcion": "Con la misma base logarítmica en ambos ejes, la gráfica es una recta de pendiente n y ordenada al origen log c."
     }
   ]
 }
